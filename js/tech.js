@@ -12,19 +12,20 @@ window.initPage = function () {
   function cols(n) { var c = '<colgroup>'; for (var i = 0; i < n; i++) c += '<col>'; return c + '</colgroup>'; }
 
   /* 머리: 글은 종이 칸, 사진은 옆 칸 */
-  h += '<section class="page-head" style="--banner:url(\'' + t.banner + '\')"><div class="wrap"><div>' +
+  h += '<section class="page-head" style="--banner:url(\'' + new URL(hd(t.banner), location.href).href + '\')"><div class="wrap"><div>' +
     '<nav class="crumb" aria-label="현재 위치"><a href="index.html">홈</a><span><a href="tech.html?id=roof">기술공법</a></span><span>' + t.name + '</span></nav>' +
     '<h1 class="rv-h"><small>' + t.en.toUpperCase() + ' · ' + t.area + '</small>' + t.name + '</h1>' +
     '<p class="lead rv-h">' + esc(t.lead) + '</p>' +
     '<p class="define">' + t.define + '</p></div></div></section>';
 
   /* 페이지 안 목차 */
-  var toc = [['why', '왜 문제인가'], ['method', '공법 개요'], ['keys', '핵심 기술'], ['process', '시공 과정'], ['cases', '적용 사례'], ['perf', '성능 · 특허']];
-  h += '<nav class="toc" aria-label="이 페이지 목차"><div class="wrap"><ul>' + toc.map(function (x) { return '<li><a href="#' + x[0] + '">' + x[1] + '</a></li>'; }).join('') + '</ul></div></nav>';
+  var toc = [['why', '문제 원인'], ['method', '공법 개요'], ['keys', '핵심 기술'], ['process', '시공 과정'], ['cases', '적용 사례'], ['perf', '성능 · 특허']];
+  var LOGO = { roof: 1, wall: 2, penter: 3, road: 4, poly: 5 };      // 원래 사이트의 공법 로고(images/tech-logo/logoN.svg)
+  h += '<nav class="toc" aria-label="이 페이지 목차"><div class="wrap">' + (LOGO[t.id] ? '<span class="toc-logo"><img src="images/tech-logo/logo' + LOGO[t.id] + '.svg" alt="' + esc(t.name) + ' 로고" height="34"></span>' : '') + '<ul>' + toc.map(function (x) { return '<li><a href="#' + x[0] + '">' + x[1] + '</a></li>'; }).join('') + '</ul></div></nav>';
 
   /* 왜 문제인가 */
   var p = t.problem;
-  h += '<section class="sec" id="why"><div class="wrap why' + (p.photos.length ? '' : ' why-solo') + '"><div class="rv">' + eb('왜 문제인가') +
+  h += '<section class="sec" id="why"><div class="wrap why' + (p.photos.length ? '' : ' why-solo') + '"><div class="rv">' + eb('문제 원인') +
     '<h2 class="h2">' + esc(p.title) + '</h2><p class="lead">' + esc(p.text) + '</p>' +
     '<p class="causes-label" style="margin-top:28px;font-weight:800">' + esc(p.label) + '</p>' +
     '<ol class="causes" style="margin-top:10px">' + p.items.map(function (c, i) {
@@ -58,7 +59,7 @@ window.initPage = function () {
   h += '<section class="sec" id="keys"><div class="wrap"><div class="sec-head rv" style="margin-bottom:28px"><div>' + eb('핵심 기술') +
     '<h2 class="h2">' + t.name + ' 핵심 기술 요소<small class="en">(Key Technology)</small></h2>' +
     '<p class="fields-line">적용 분야: ' + esc(md.fields) + '</p></div></div>';
-  if (md.diagram) h += '<figure class="diagram rv">' + ph(md.image[0], md.image[1], 'diagram') + '</figure>';
+  if (md.diagram) h += '<figure class="diagram rv">' + ph((window.LANG === 'en' && md.imageEn) || md.image[0], md.image[1], 'diagram') + '</figure>';
   h += '<div class="keys">' + t.keys.map(function (k) {
       return '<article class="key rv"><h3>' + esc(k[0]) + '<small>(' + esc(k[1]) + ')</small></h3>' +
         '<ul class="dots">' + k[2].map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></article>';
@@ -122,7 +123,7 @@ window.initPage = function () {
     }).join('') + '</div></div></section>';
 
   /* 상담 띠 */
-  h += '<section class="cta"><div class="wrap"><div><h2>' + esc(t.cta) + '</h2><p>현장 상태를 보고 ' + t.name + '가 맞는지부터 정직하게 말씀드립니다.</p></div>' +
+  h += '<section class="cta" style="--cta-img:url(\'' + new URL(hd(t.banner), location.href).href + '\')"><div class="wrap"><div><h2>' + esc(t.cta) + '</h2><p>현장 상태를 보고 ' + t.name + '가 맞는지부터 정직하게 말씀드립니다.</p></div>' +
     '<div class="btns"><a class="btn btn-light" href="contact.html?tech=' + t.id + '#inquiry">' + t.name + ' 견적 문의 <span class="arr">→</span></a>' +
     '<a class="btn btn-line" href="spec.html">시방서</a></div></div></section>';
 
@@ -218,8 +219,8 @@ function initProc(t) {
     var photo = it.done
       ? '<div class="pv-photo n' + it.imgs.length + '">' + it.imgs.map(function (u) {
           return '<button type="button" class="pv-img" data-zoom data-src="' + esc(u) + '" data-cap="' + esc(it.label) + '" data-group="pv" aria-label="사진 크게 보기"><img src="' + esc(u) + '" alt="' + esc(it.label) + '"></button>';
-        }).join('') + '<span class="pv-badge done">' + esc(it.tag) + '</span></div>'
-      : '<button type="button" class="pv-photo" data-next aria-label="다음 단계 사진 보기"><img src="' + esc(it.imgs[0]) + '" alt="' + esc(it.tag + ' ' + it.label) + '"><span class="pv-badge">' + esc(it.tag) + '</span></button>';
+        }).join('') + '</div>'
+      : '<button type="button" class="pv-photo" data-next aria-label="다음 단계 사진 보기"><img src="' + esc(it.imgs[0]) + '" alt="' + esc(it.tag + ' ' + it.label) + '"></button>';
     box.innerHTML = groups + '<div class="procview"><div>' +
       '<div class="pv-cap" aria-live="polite"><b>' + esc(it.label) + '</b><span>' + (i + 1) + ' / ' + items.length + '</span></div>' + photo +
       '<div class="pv-nav"><button class="btn btn-line btn-sm" data-prev' + (i === 0 ? ' disabled style="opacity:.35"' : '') + '>← 이전</button>' +

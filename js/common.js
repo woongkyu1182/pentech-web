@@ -63,7 +63,7 @@ function buildChrome() {
   head.className = 'head';
   head.innerHTML = '<div class="wrap">' + logoHTML() +
     '<nav aria-label="주 메뉴" style="height:100%"><ul class="gnb">' + gnb + '</ul></nav>' +
-    '<div class="head-cta"><a class="tel-pill" href="tel:' + PHONE + '" aria-label="상담 전화 ' + PHONE + '">' + ICON.phone + PHONE + '</a>' +
+    '<div class="head-cta"><a class="tel-pill" href="contact.html#inquiry">견적 · 협약 문의 <span class="arr">→</span></a>' +
     '<div class="lang" role="group" aria-label="언어 선택"><button type="button" data-l="ko" aria-pressed="' + (LANG === 'ko') + '" lang="ko">KR</button><span aria-hidden="true"></span><button type="button" data-l="en" aria-pressed="' + (LANG === 'en') + '" lang="en">EN</button></div></div>' +
     '<button class="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button></div>';
 
@@ -86,6 +86,15 @@ function buildChrome() {
     '<p class="disc"><b>비공식 리디자인 시안</b> — 웹 수업 과제로 (주)펜테크 사이트의 내용을 그대로 두고 구성과 디자인만 새로 짠 화면입니다. 글과 사진의 저작권은 (주)펜테크에 있으며, 이 페이지의 문의 폼은 실제로 아무것도 보내지 않습니다. 원본: <a href="https://www.pentech.kr/kor/main/" target="_blank" rel="noopener">pentech.kr</a></p>' +
     '</div>';
   document.body.appendChild(foot);
+
+  /* 빠른 메뉴: 맨 위로 버튼 위에 자료실 · 진단문의 · 전화 (PC 만, 휴대폰은 아래 띠가 대신) */
+  var quick = document.createElement('nav');
+  quick.className = 'quick'; quick.setAttribute('aria-label', '빠른 메뉴');
+  quick.innerHTML =
+    '<a href="spec.html"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>자료실</span></a>' +
+    '<a href="contact.html#inquiry"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.5h-9l-4.5 3.5v-3.5h-1.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>진단문의</span></a>' +
+    '<a href="contact.html#call"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 3.8l2.4.4 1.2 3.7-1.9 1.6a12.5 12.5 0 0 0 5.6 5.6l1.6-1.9 3.7 1.2.4 2.4c.1.9-.6 1.7-1.5 1.8C10.6 19.2 4.8 13.4 5.4 5.3c.1-.9.9-1.6 1.8-1.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>전화</span></a>';
+  document.body.appendChild(quick);
 
   var top = document.createElement('button');
   top.className = 'to-top'; top.setAttribute('aria-label', '맨 위로'); top.innerHTML = ICON.up;
@@ -112,8 +121,8 @@ function buildChrome() {
 
   // 페이지 맨 위에서는 헤더를 투명하게 해서 배너 사진과 이어 보이게, 조금만 내려도 흰 헤더로
   function topState() {
-    var home = document.body.getAttribute('data-page') === 'home';     // 홈은 흰 헤더 아래에 둥근 사진이 놓이는 구성이라 항상 흰색
-    head.classList.toggle('is-top', window.scrollY < 10 && !home && !document.body.classList.contains('menu-open'));
+    var home = document.body.getAttribute("data-page") === "home";     // 모든 페이지가 흰 헤더 아래에 둥근 배너가 놓이는 구성이라 헤더는 항상 흰색
+    head.classList.toggle('is-top', false && window.scrollY < 10 && !home && !document.body.classList.contains('menu-open'));
     head.classList.toggle('scrolled', window.scrollY > 6);
   }
   window.addEventListener('scroll', topState, { passive: true });
@@ -207,6 +216,32 @@ function patentBtn(x, group, techName) {
     '<b>' + esc(x[1]) + '</b><em>특허증 보기 →</em></span></button>';
 }
 
+/* 특허증 전체 목록: 공법별 특허 + PATENT_EXTRA(영문 특허증은 같은 번호 뒤에, 에어레카 특허는 맨 뒤). 각 항목 [번호, 이름, 사진, 공법 이름] */
+function allPatents() {
+  var extra = typeof PATENT_EXTRA !== 'undefined' ? PATENT_EXTRA : [], out = [];
+  TECH.forEach(function (t) {
+    (t.patents || []).forEach(function (x) {
+      out.push([x[0], x[1], x[2], t.name]);
+      extra.forEach(function (e) { if (e[3] === t.id && e[0] === x[0]) out.push([e[0], e[1], e[2], t.name]); });
+    });
+  });
+  extra.forEach(function (e) { if (!e[3]) out.push([e[0], e[1], e[2], e[4] || '']); });
+  return out;
+}
+
+/* 특허증이 옆으로 천천히 흐르는 띠 (메인 · 특허 및 인증). 똑같은 줄을 두 번 이어 붙여 끊김 없이 돎, 누르면 크게 보기 */
+function certRoll(el) {
+  if (!el || typeof TECH === 'undefined') return;
+  var pats = allPatents();
+  function row(copy) {
+    return '<div class="cr-set"' + (copy ? ' aria-hidden="true"' : '') + '>' + pats.map(function (x) {
+      return '<button type="button" class="cr-item" data-lightbox data-src="' + esc(x[2]) + '" data-cap="' + esc('제 ' + x[0] + ' 호 · ' + x[1]) + '" data-group="cert-roll' + (copy ? '-b' : '') + '"' + (copy ? ' tabindex="-1"' : '') + '>' +
+        '<img src="' + esc(x[2]) + '" alt="' + (copy ? '' : esc(x[1])) + '" loading="lazy" width="120" height="170"></button>';
+    }).join('') + '</div>';
+  }
+  el.innerHTML = '<div class="cr-track">' + row(false) + row(true) + '</div>';
+}
+
 /* 영상 카드 */
 function vcard(id, showCat) {
   var v = videoById(id);
@@ -229,7 +264,7 @@ function strataHTML(t, compact) {
   var n = t.layers.length;
   var items = t.layers.map(function (name, i) {
     var depth = i === 0 ? 0 : i / (n - 1);          // 0 = 바탕, 1 = 마감
-    var mix = Math.round(14 + depth * 74);
+    var mix = Math.round(14 + depth * 86);          // 맨 위(마감) = 100% → 로고 남색 그대로
     var cls = i === 0 ? 'base' : (mix > 58 ? 'dark' : '');
     return '<li class="' + cls + '" style="--m:' + mix + '%"><em>' + (i === 0 ? '—' : i) + '</em>' + esc(name) + '</li>';
   }).reverse().join('');
@@ -279,3 +314,11 @@ document.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('.lang button');
   if (b && b.getAttribute('aria-pressed') !== 'true') setLang(b.getAttribute('data-l'));
 });
+
+/* 배너 사진(--banner)이 상대 주소면 css/ 폴더 기준으로 풀려서 안 보임 → 페이지 기준 절대 주소로 바꿔 둔다 */
+(function () {
+  document.querySelectorAll('[style*="--banner"]').forEach(function (el) {
+    var m = /url\(['"]?([^'")]+)/.exec(el.style.getPropertyValue('--banner'));
+    if (m && !/^[a-z][a-z0-9+.-]*:/i.test(m[1])) el.style.setProperty('--banner', "url('" + new URL(m[1], location.href).href + "')");
+  });
+})();

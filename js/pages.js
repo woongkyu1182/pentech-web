@@ -58,36 +58,62 @@ function initAbout() {
   }).join('');
   }
 
-  // 연혁: 세로 타임라인 (왼쪽에 시기 이름이 따라오고, 오른쪽에 연도별 내용 + 알맞은 사진)
+  // 연혁: 원래 펜테크 연혁 모양 — 왼쪽에 시기 탭(따라옴), 가운데 선을 두고 연도와 내용이 좌우로 번갈아 놓임
   if ($('#eraAll')) {
-    var tvPic = {
-      '2007': '<img class="tv-logo" src="images/hist/pentech-logo.png" alt="(주)펜테크 Paint Technology 로고" loading="lazy">',
-      '2012': '<img class="tv-patent" src="images/hist/patent.webp" alt="노출식 차열방수복합공법 특허증" loading="lazy">',
-      '2013': '<img class="tv-logo" src="images/hist/roof-guard.svg" alt="루프가드 ROOF GUARD 상표" loading="lazy">',
-      '2018': '<img class="tv-logo" src="images/hist/road-guard.svg" alt="로드가드 ROAD GUARD 상표" loading="lazy">',
-      '2023': '<img class="tv-ph" src="images/hd/s03_05.webp" alt="폴리우레아 시스템 시공 모습" loading="lazy">',
-      '2024': '<img class="tv-ph" src="images/hd/s03_02.webp" alt="월터가드 시공 모습" loading="lazy">',
-      '2025': '<img class="tv-ph" src="images/aireka-drone.webp" alt="에어레카 진단 드론" loading="lazy">'
-    };
-    $('#eraAll').innerHTML = '<div class="wrap"><div class="tv">' + HISTORY.map(function (e, i) {
-      var years = e.list.map(function (y) {
-        var pic = tvPic[y[0]] || '';
-        return '<article class="tv-yr rv"><b>' + y[0] + '</b><div class="tv-row' + (pic ? ' has-pic' : '') + '"><ul>' + y[1].map(function (m) {
-          return '<li><em>' + m[0] + '월</em><div>' + m.slice(1).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div></li>';
-        }).join('') + '</ul>' + (pic ? '<div class="tv-pic">' + pic + '</div>' : '') + '</div></article>';
-      }).join('');
-      return '<section class="tv-era" id="era-' + i + '" aria-label="' + esc(e.era) + '">' +
-        '<div class="tv-ms"><small>PENTECH</small><h2>' + e.era + '</h2><p class="tv-years">' + e.years.replace(' ~ ', ' – ') + '</p><h3>' + esc(e.title) + '</h3></div>' +
-        '<div class="tv-nodecol"><i class="tv-node"></i></div>' +
-        '<div class="tv-list">' + years + '</div></section>';
+    $('#eraAll').innerHTML = '<div class="wrap hx"><nav class="hx-tab" aria-label="시기 선택"><ul>' + HISTORY.map(function (e, i) {
+      return '<li' + (i ? '' : ' class="on"') + '><a href="#era-' + i + '">' + e.years + '</a></li>';
+    }).join('') + '</ul></nav><div class="hx-wrap"><i class="hx-bar" aria-hidden="true"></i>' + HISTORY.map(function (e, i) {
+      return '<section class="hx-group" id="era-' + i + '" aria-label="' + esc(e.years) + '"><h3 class="hx-tit rv"><strong>PENTECH ' + e.era + '</strong><br>' + esc(e.title) + '</h3><div class="hx-content">' +
+        e.list.map(function (y) {
+          return '<div class="hx-item rv"><div class="hx-year">' + y[0] + '</div><div class="hx-desc"><ul>' + y[1].map(function (m) {
+            return '<li><span class="hx-m">' + m[0] + '</span><dl>' + m.slice(1).map(function (t) { return '<dd>' + esc(t) + '</dd>'; }).join('') + '</dl></li>';
+          }).join('') + '</ul></div></div>';
+        }).join('') + '</div></section>';
     }).join('') + '</div></div>';
+    var hxTabs = document.querySelectorAll('.hx-tab li'), hxGroups = document.querySelectorAll('.hx-group');
+    var hxOn = function () {
+      var cur = 0, line = window.innerHeight * 0.4;
+      hxGroups.forEach(function (g, i) { if (g.getBoundingClientRect().top < line) cur = i; });
+      hxTabs.forEach(function (li, i) { li.classList.toggle('on', i === cur); });
+    };
+    window.addEventListener('scroll', hxOn, { passive: true });
+    hxOn();
   }
 
-  // 특허: 공법 페이지에 적힌 특허를 모두 모음
+  // 특허: 공법 페이지에 적힌 특허 + 원래 사이트 인증 페이지에만 있는 특허증(영문 특허증 · 에어레카)
   if ($('#patentAll')) {
-  $('#patentAll').innerHTML = TECH.map(function (t) {
-    return t.patents.map(function (x) { return patentBtn(x, 'pat-all', t.name); }).join('');
-  }).join('');
+  $('#patentAll').innerHTML = allPatents().map(function (x) { return patentBtn(x, 'pat-all', x[3]); }).join('');
+  certRoll($('#certRoll'));   // 표 아래 특허증 흐르는 띠
+
+  // 특허증 · 상표등록증 · 환경표지 인증서 탭. 문서를 누르면 크게 보기
+  if (typeof CERT_DOCS !== 'undefined' && $('#docTabs')) {
+    var en = window.LANG === 'en';
+    var docType = { tm: en ? 'trademark registration' : '상표등록증', eco: en ? 'eco-label certificate' : '환경표지 인증서' };
+    ['tm', 'eco'].forEach(function (k) {
+      $('#' + k + 'Grid').innerHTML = CERT_DOCS[k].map(function (d) {
+        var num = en ? d[1] : d[0], name = en ? d[3] : d[2], sub = en ? d[5] : d[4];
+        var cap = name + ' ' + docType[k] + ' (' + num + ')';
+        return '<button type="button" class="doc" data-lightbox data-src="' + esc(d[6]) + '" data-cap="' + esc(cap) + '" data-group="doc-' + k + '">' +
+          '<span class="doc-im"><img src="' + esc(d[6]) + '" alt="' + esc(cap) + '" loading="lazy"></span>' +
+          '<small>' + esc(num) + '</small><b>' + esc(name) + '</b><em>' + esc(sub) + '</em></button>';
+      }).join('');
+    });
+    var dTabs = $('#docTabs');
+    var pick = function (b, focus) {
+      $$('[role=tab]', dTabs).forEach(function (x) {
+        var on = x === b;
+        x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+        $('#' + x.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) b.focus();
+    };
+    dTabs.addEventListener('click', function (e) { var b = e.target.closest('[role=tab]'); if (b) pick(b); });
+    dTabs.addEventListener('keydown', function (e) {
+      var list = $$('[role=tab]', dTabs), i = list.indexOf(document.activeElement), n = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (i < 0 || !n) return;
+      e.preventDefault(); pick(list[(i + n + list.length) % list.length], true);
+    });
+  }
   }
 
   // 회사 위치: 지도 + 네이버 지도
@@ -99,7 +125,7 @@ function initAbout() {
   function showOffice(i) {
     var o = OFFICES[i], q = encodeURIComponent(o.addr.replace('서해구', '서구'));
     $$('.office', offBox).forEach(function (b, bi) { b.setAttribute('aria-pressed', bi === i); });
-    map.src = 'https://maps.google.com/maps?q=' + q + '&z=16&output=embed&hl=ko';
+    map.src = 'https://maps.google.com/maps?q=' + q + '&z=16&output=embed&hl=' + (window.LANG === 'en' ? 'en' : 'ko');   // 영어 화면은 지도 글자도 영어
     map.title = T(o.name + ' 위치 지도');
     $('#naverLink').href = 'https://map.naver.com/p/search/' + encodeURIComponent(o.addr);
     $('#kakaoLink').href = 'https://map.kakao.com/?q=' + encodeURIComponent(o.addr);
@@ -233,7 +259,7 @@ function initSpec() {
 
   /* 시방서 미리보기: 우리 사이트에 둔 PDF 를 PDF.js 로 쪽마다 그려 창 안에서 바로 보여 줌.
      (브라우저에 PDF 보기 기능이 없어도 되고, PDF.js 를 못 받아 오면 원래 사이트 파일을 새 창으로 엶) */
-  var pdfDlg = $('#pdfDlg'), pdfBody = $('#pdfBody'), pdfStatus = $('#pdfStatus'), pdfToken = 0;
+  var pdfDlg = $('#pdfDlg'), pdfBody = $('#pdfBody'), pdfStatus = $('#pdfStatus'), pdfToken = 0, pdfUrl = '', pdfKeep = -1;
   var PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
   function loadPdfJs(ok, fail) {
     if (window.pdfjsLib) return ok();
@@ -257,6 +283,7 @@ function initSpec() {
           cv.style.width = Math.floor(vp.width / dpr) + 'px'; cv.style.height = Math.floor(vp.height / dpr) + 'px';
           cv.setAttribute('aria-label', i + ' / ' + n);
           pdfBody.appendChild(cv);
+          if (pdfKeep >= 0) { var goal = pdfKeep * pdfBody.scrollHeight; if (goal <= pdfBody.scrollHeight - pdfBody.clientHeight || i === n) { pdfBody.scrollTop = goal; pdfKeep = -1; } }
           pdfStatus.textContent = i + ' / ' + n;
           return page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise.then(function () { i++; next(); });
         });
@@ -269,13 +296,57 @@ function initSpec() {
     var url = b.getAttribute('data-preview'), title = b.getAttribute('data-title'), orig = b.getAttribute('data-orig');
     $('#pdfOpen').href = url; $('#pdfDl').href = url; $('#pdfDl').setAttribute('download', title.replace(/[\\/:*?"<>|]/g, '') + '.pdf');
     $('#pdfTitle').textContent = title;
+    pdfUrl = url; pdfKeep = -1; pdfDlg.classList.remove('is-max'); pdfDlg.removeAttribute('style'); setMaxLabel();
     pdfBody.innerHTML = ''; pdfBody.scrollTop = 0; pdfStatus.textContent = T('불러오는 중…');
     var token = ++pdfToken;
     if (pdfDlg.showModal) pdfDlg.showModal(); else pdfDlg.setAttribute('open', '');
     loadPdfJs(function () { renderPdf(url, token); }, function () { window.open(orig, '_blank', 'noopener'); pdfDlg.close(); });
   });
-  pdfDlg.addEventListener('click', function (e) { if (e.target === pdfDlg || e.target.closest('[data-close]')) pdfDlg.close(); });
+  var pdfJustDragged = false, pdfDownOut = false;
+  pdfDlg.addEventListener('pointerdown', function (e) { pdfDownOut = e.target === pdfDlg; });
+  pdfDlg.addEventListener('click', function (e) { if (pdfJustDragged) { pdfJustDragged = false; return; } if ((e.target === pdfDlg && pdfDownOut) || e.target.closest('[data-close]')) pdfDlg.close(); });
   pdfDlg.addEventListener('close', function () { pdfToken++; pdfBody.innerHTML = ''; });
+
+  /* 미리보기 창 옮기기 · 크기 바꾸기 (PC): 위쪽 제목 줄을 끌면 이동, 오른쪽 아래 모서리를 끌면 크기 조절, 버튼으로 크게 / 원래 크기 */
+  var pdfMax = $('#pdfMax'), pdfGrip = document.createElement('span');
+  pdfGrip.className = 'pdf-grip'; pdfGrip.setAttribute('aria-hidden', 'true'); pdfDlg.appendChild(pdfGrip);
+  function setMaxLabel() { var on = pdfDlg.classList.contains('is-max'), t = T(on ? '원래 크기' : '창 크게'); pdfMax.setAttribute('aria-label', t); pdfMax.title = t; pdfMax.classList.toggle('on', on); }
+  function pdfRedraw() {
+    if (!pdfUrl || !window.pdfjsLib) return;
+    pdfKeep = pdfBody.scrollHeight ? pdfBody.scrollTop / pdfBody.scrollHeight : 0;
+    pdfBody.innerHTML = ''; renderPdf(pdfUrl, ++pdfToken);
+  }
+  function pdfDrag(e, mode) {
+    if (e.button !== 0 || window.matchMedia('(max-width: 760px)').matches) return;
+    e.preventDefault();
+    var r = pdfDlg.getBoundingClientRect(), sx = e.clientX, sy = e.clientY, w0 = r.width;
+    pdfDlg.classList.remove('is-max'); setMaxLabel();
+    pdfDlg.style.cssText = 'margin:0;right:auto;bottom:auto;left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+    pdfDlg.classList.add('is-dragging');
+    function mv(ev) {
+      var dx = ev.clientX - sx, dy = ev.clientY - sy;
+      if (mode === 'move') {
+        pdfDlg.style.left = Math.min(Math.max(r.left + dx, 100 - r.width), innerWidth - 100) + 'px';
+        pdfDlg.style.top = Math.min(Math.max(r.top + dy, 0), innerHeight - 70) + 'px';
+      } else {
+        pdfDlg.style.width = Math.min(Math.max(r.width + dx, 420), innerWidth - r.left - 8) + 'px';
+        pdfDlg.style.height = Math.min(Math.max(r.height + dy, 320), innerHeight - r.top - 8) + 'px';
+      }
+    }
+    function up() {
+      removeEventListener('pointermove', mv); removeEventListener('pointerup', up);
+      pdfDlg.classList.remove('is-dragging');
+      pdfJustDragged = true; setTimeout(function () { pdfJustDragged = false; }, 0);
+      if (mode === 'size' && Math.abs(pdfDlg.getBoundingClientRect().width - w0) > 20) pdfRedraw();
+    }
+    addEventListener('pointermove', mv); addEventListener('pointerup', up);
+  }
+  $('.pdf-head', pdfDlg).addEventListener('pointerdown', function (e) { if (!e.target.closest('a, button')) pdfDrag(e, 'move'); });
+  pdfGrip.addEventListener('pointerdown', function (e) { pdfDrag(e, 'size'); });
+  pdfMax.addEventListener('click', function () {
+    var on = !pdfDlg.classList.contains('is-max');
+    pdfDlg.removeAttribute('style'); pdfDlg.classList.toggle('is-max', on); setMaxLabel(); pdfRedraw();
+  });
 }
 
 
