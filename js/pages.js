@@ -17,7 +17,11 @@ function initCases() {
   var cats = ['all', 'roof', 'wall', 'floor'];
   bar.innerHTML = cats.map(function (c) {
     var n = c === 'all' ? VIDEOS.length : VIDEOS.filter(function (v) { return v[0] === c; }).length;
-    return '<button class="chip" aria-pressed="false" data-cat="' + c + '">' + (c === 'all' ? '전체' : VIDEO_CATS[c].split(' (')[0]) + '<span class="n">' + n + '</span></button>';
+    var name = c === 'all' ? '전체' : VIDEO_CATS[c].split(' (')[0];
+    // 휴대폰(760px 이하)에서 두 줄로 보여 줄 이름 (한국어만. PC · 영어는 원래 이름)
+    var mob = window.LANG !== 'en' && c === 'wall' ? '외벽<br>보수 · 방수' : '';
+    return '<button class="chip' + (mob ? ' has-m' : '') + '" aria-pressed="false" data-cat="' + c + '"><span class="cn">' + name + '</span>' +
+      (mob ? '<b class="cn-m" aria-hidden="true">' + mob + '</b>' : '') + '<span class="n">' + n + '</span></button>';
   }).join('');
   function render(cat) {
     $$('.chip', bar).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-cat') === cat); });
@@ -83,6 +87,38 @@ function initAbout() {
   // 특허: 공법 페이지에 적힌 특허 + 원래 사이트 인증 페이지에만 있는 특허증(영문 특허증 · 에어레카)
   if ($('#patentAll')) {
   $('#patentAll').innerHTML = allPatents().map(function (x) { return patentBtn(x, 'pat-all', x[3]); }).join('');
+  // 특허증이 많아 쪽을 나눔: 한 쪽에 2줄(한 줄 2장이면 3줄, 휴대폰 한 줄 1장이면 5장). 크게 보기에서 ‹ › 로는 전체 특허증을 계속 넘김
+  (function () {
+    var grid = $('#patentAll'), pager = $('#patPager'), items = [].slice.call(grid.children), per = 0, page = 1;
+    if (!pager) return;
+    function perPage() {
+      var cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+      return cols >= 3 ? cols * 2 : cols === 2 ? 6 : 5;
+    }
+    function go(p, scroll) {
+      var pages = Math.ceil(items.length / per);
+      page = Math.min(Math.max(1, p), pages);
+      items.forEach(function (it, i) { it.hidden = i < (page - 1) * per || i >= page * per; });
+      var h = '<button type="button" aria-label="이전 쪽" ' + (page === 1 ? 'disabled' : '') + ' data-p="' + (page - 1) + '">‹</button>';
+      for (var i = 1; i <= pages; i++) h += '<button type="button" data-p="' + i + '"' + (i === page ? ' aria-current="page"' : '') + '>' + i + '</button>';
+      h += '<button type="button" aria-label="다음 쪽" ' + (page === pages ? 'disabled' : '') + ' data-p="' + (page + 1) + '">›</button>';
+      pager.innerHTML = h;
+      pager.hidden = pages < 2;
+      if (scroll) {
+        var tabs = $('#docTabs'), top = tabs.getBoundingClientRect().top;
+        if (top < 0) window.scrollTo({ top: top + window.scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head-h')) || 80) - 70, behavior: 'smooth' });
+      }
+    }
+    function fit() {
+      items.forEach(function (it) { it.hidden = false; });
+      var np = perPage();
+      if (np !== per) { var first = (page - 1) * per; per = np; go(Math.floor(first / per) + 1); }
+      else go(page);
+    }
+    pager.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && !b.disabled) go(+b.getAttribute('data-p'), true); });
+    window.addEventListener('resize', fit);
+    fit();
+  })();
   certRoll($('#certRoll'));   // 표 아래 특허증 흐르는 띠
 
   // 특허증 · 상표등록증 · 환경표지 인증서 탭. 문서를 누르면 크게 보기
@@ -397,10 +433,14 @@ function initPartners() {
   // '서울 금천구'는 서울로 묶음
   var order = ['서울', '인천', '경기도', '대전', '대구', '울산', '부산', '충청북도', '충청남도', '경상북도', '경상남도', '전라북도'];
   function region(p) { return p[0].indexOf('서울') === 0 ? '서울' : p[0]; }
+  var RG_KO = { '경기도': '경기', '충청북도': '충북', '충청남도': '충남', '경상북도': '경북', '경상남도': '경남', '전라북도': '전북' };
+  var RG_EN = { '전체': 'All', '서울': 'Seoul', '인천': 'Incheon', '경기도': 'Gyeonggi', '대전': 'Daejeon', '대구': 'Daegu', '울산': 'Ulsan', '부산': 'Busan', '충청북도': 'Chungbuk', '충청남도': 'Chungnam', '경상북도': 'Gyeongbuk', '경상남도': 'Gyeongnam', '전라북도': 'Jeonbuk' };
   var regs = order.filter(function (r) { return PARTNERS.some(function (p) { return region(p) === r; }); });
   bar.innerHTML = ['전체'].concat(regs).map(function (r) {
     var n = r === '전체' ? PARTNERS.length : PARTNERS.filter(function (p) { return region(p) === r; }).length;
-    return '<button class="chip" aria-pressed="' + (r === '전체') + '" data-r="' + r + '">' + r + '<span class="n">' + n + '</span></button>';
+    // 휴대폰(760px 이하)에서는 짧은 이름(경기 · 충북 …)을 이름 위 · 업체 수 아래로 보여 줌 (PC는 원래 이름)
+    var sh = (window.LANG === 'en' ? RG_EN : RG_KO)[r] || r;
+    return '<button class="chip" aria-pressed="' + (r === '전체') + '" data-r="' + r + '"><span class="rg">' + r + '</span><b class="rg-m" aria-hidden="true">' + sh + '</b><span class="n">' + n + '</span></button>';
   }).join('');
   /* PC: 검색 칸의 바로 윗줄 맨 끝 칩 두 개(예: 충청남도 · 경상북도)의 왼쪽 끝 ~ 오른쪽 끝과 같은 폭 · 같은 자리에 맞춤.
      (검색 칸이 칩 줄 맨 끝에 같이 있든, 아래 줄에 따로 있든 같은 규칙. 윗줄에 칩이 둘 미만이면 기본 260px) */

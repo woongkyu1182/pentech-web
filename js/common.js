@@ -110,7 +110,7 @@ function buildChrome() {
   var burger = $('.burger', head);
   function setMenu(open) {
     burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', T(open ? '메뉴 닫기' : '메뉴 열기'));
-    mnav.classList.toggle('open', open); document.body.style.overflow = open ? 'hidden' : '';
+    if (open) mnav.scrollTop = 0; mnav.classList.toggle('open', open); document.documentElement.style.overflow = open ? 'hidden' : '';   // 스크롤 잠금은 html 에 (body 에 걸면 위에 붙는 머리글이 같이 밀려 올라감)
     document.body.classList.toggle('menu-open', open); topState();
     document.documentElement.style.setProperty('--note-h', '0px');   // 맨 위 안내 띠를 뺐으므로 0
   }
@@ -176,14 +176,14 @@ function buildModal() {
   });
 }
 function openModal() { lastFocus = document.activeElement; modal.classList.add('open'); document.body.style.overflow = 'hidden'; setTimeout(function () { $('.modal-x', modal).focus(); }, 10); }
-function closeModal() { modal.classList.remove('open', 'photo'); placeX(); modalBox.innerHTML = ''; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+function closeModal() { modal.classList.remove('open', 'photo', 'wide'); placeX(); modalBox.innerHTML = ''; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
 function showImg(i) {
   gIndex = (i + gallery.length) % gallery.length;
   var b = gallery[gIndex];
   var nav = gallery.length > 1 ? '<button class="modal-nav prev" aria-label="이전 사진">' + ICON.prev + '</button><button class="modal-nav next" aria-label="다음 사진">' + ICON.next + '</button>' : '';
   modalBox.innerHTML = '<img' + (b.hasAttribute('data-lightbox') ? ' class="cert"' : '') + ' src="' + esc(b.getAttribute('data-src')) + '" alt="' + esc(b.getAttribute('data-cap')) + '">' + nav +
     '<p class="modal-cap">' + esc(b.getAttribute('data-cap')) + (gallery.length > 1 ? '<small>' + (gIndex + 1) + ' / ' + gallery.length + '</small>' : '') + '</p>';
-  modal.classList.add('photo'); placeX();
+  modal.classList.add('photo'); modal.classList.toggle('wide', !!b.closest('.diagram')); placeX();
 }
 /* 닫기(X)는 사진의 오른쪽 위 모서리 안쪽에 얹는다 (영상일 때는 위쪽 바깥) */
 function placeX() {
@@ -293,7 +293,7 @@ function tocSpy() {
     secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
     links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
     var act = links[cur]; if (act && act.parentNode.parentNode.scrollWidth > act.parentNode.parentNode.clientWidth) {
-      var ul = act.parentNode.parentNode; ul.scrollLeft = act.offsetLeft - 40;
+      var ul = act.parentNode.parentNode; ul.scrollLeft += act.getBoundingClientRect().left - ul.getBoundingClientRect().left - 16;   // ul 기준 위치로 계산 (로고가 앞에 있어도 지금 탭이 가려지지 않게)
     }
   }
   window.addEventListener('scroll', on, { passive: true }); on();

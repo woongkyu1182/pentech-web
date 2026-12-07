@@ -112,7 +112,8 @@ window.initPage = function () {
   /* 특허: 성능과 같은 구역 안에 (따로 두면 한 줄짜리 구역이 생겨 허전함) */
   h += '<div class="sec-head rv" id="patent" style="margin:76px 0 30px"><h3 class="h3">' + t.name + ' 관련 특허 ' + t.patents.length + '건</h3>' +
     '<a class="link-arrow" href="cert.html">특허 및 인증 전체 →</a></div>' +
-    '<div class="patents rv">' + t.patents.map(function (x) { return patentBtn(x, 'pat-' + t.id); }).join('') + '</div>';
+    '<div class="patents rv">' + t.patents.map(function (x) { return patentBtn(x, 'pat-' + t.id); }).join('') + '</div>' +
+    '<div class="pat-more rv"><a class="link-arrow" href="cert.html">특허 및 인증 전체 →</a></div>';   // 휴대폰: 제목 옆 링크 대신 특허 상자 오른쪽 아래에 (같은 밑줄 글자)
   h += '</div></section>';
 
   /* 다른 공법 */
@@ -214,7 +215,7 @@ function initProc(t) {
     var items = procItems(t.process[g]), it = items[i], last = i === items.length - 1;
     if (pre !== g) { pre = g; items.forEach(function (s) { s.imgs.forEach(function (u) { new Image().src = u; }); }); }   // 이 그룹 사진을 미리 받아 둠
     var groups = t.process.length > 1 ? '<div class="pv-groups" role="tablist" aria-label="시공 종류">' + t.process.map(function (p, pi) {
-      return '<button class="chip" role="tab" aria-selected="' + (pi === g) + '" data-g="' + pi + '">' + esc(p.title) + '</button>';
+      return '<button class="chip" role="tab" aria-selected="' + (pi === g) + '" data-g="' + pi + '">' + esc(p.title).replace(/ · /g, ' · ') + '</button>';   // 가운뎃점이 줄 맨 앞으로 가지 않게 (휴대폰에서 이름이 두세 줄로 나뉠 때)
     }).join('') + '</div>' : '';
     var photo = it.done
       ? '<div class="pv-photo n' + it.imgs.length + '">' + it.imgs.map(function (u) {

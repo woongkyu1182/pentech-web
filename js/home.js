@@ -3,9 +3,18 @@ window.initPage = function () {
   initHero();
 
   var tabs = $('#finderTabs'), panel = $('#finderPanel');
+  // 휴대폰 한 줄 5칸용 짧은 이름: '옥상 · 지붕' → 옥상/지붕, '지하주차장' → 지하/주차장, '수조 · 특수 시설' → 수조/특수시설
+  // 영어는 이름이 길어 칸 폭에 맞게 줄을 나눔 (두세 줄)
+  var EN_SHORT = { roof: 'Rooftops<br>&amp; Roofs', wall: 'Exterior<br>Walls', penter: 'Under-<br>ground<br>Parking', road: 'Roads &amp;<br>Walkways', poly: 'Tanks &amp;<br>Special<br>Facilities' };
+  function shortWhere(w, id) {
+    if (window.LANG === 'en' && EN_SHORT[id]) return EN_SHORT[id];
+    var p = w.split(' · ');
+    if (p.length === 1 && w.length >= 4) p = [w.slice(0, 2), w.slice(2)];
+    return p.map(function (x) { return esc(x.replace(/\s+/g, '')); }).join('<br>');
+  }
   tabs.innerHTML = TECH.map(function (t, i) {
     return '<button role="tab" id="ft-' + t.id + '" aria-controls="finderPanel" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '" data-id="' + t.id + '" style="--c:' + t.color + '">' +
-      '<span class="no">0' + (i + 1) + '</span><span><b>' + t.where + '</b><span>' + t.name + ' · ' + t.area + '</span></span><i class="sw" aria-hidden="true"></i></button>';
+      '<span class="no">0' + (i + 1) + '</span><span><b>' + t.where + '</b><b class="ft-m" aria-hidden="true">' + shortWhere(t.where, t.id) + '</b><span>' + t.name + ' · ' + t.area + '</span></span><i class="sw" aria-hidden="true"></i></button>';
   }).join('');
 
   function show(id, focus) {
