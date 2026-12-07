@@ -65,7 +65,8 @@ function initAbout() {
   // 연혁: 원래 펜테크 연혁 모양 — 왼쪽에 시기 탭(따라옴), 가운데 선을 두고 연도와 내용이 좌우로 번갈아 놓임
   if ($('#eraAll')) {
     $('#eraAll').innerHTML = '<div class="wrap hx"><nav class="hx-tab" aria-label="시기 선택"><ul>' + HISTORY.map(function (e, i) {
-      return '<li' + (i ? '' : ' class="on"') + '><a href="#era-' + i + '">' + e.years + '</a></li>';
+      // PC는 연도(2024~2026), 휴대폰(760px 이하)은 시기 이름(Infinity …)
+      return '<li' + (i ? '' : ' class="on"') + '><a href="#era-' + i + '"><span class="hx-y">' + e.years + '</span><span class="hx-e" lang="en">' + e.era + '</span></a></li>';
     }).join('') + '</ul></nav><div class="hx-wrap"><i class="hx-bar" aria-hidden="true"></i>' + HISTORY.map(function (e, i) {
       return '<section class="hx-group" id="era-' + i + '" aria-label="' + esc(e.years) + '"><h3 class="hx-tit rv"><strong>PENTECH ' + e.era + '</strong><br>' + esc(e.title) + '</h3><div class="hx-content">' +
         e.list.map(function (y) {
@@ -156,7 +157,7 @@ function initAbout() {
   if ($('#offices')) {
   var offBox = $('#offices'), map = $('#mapFrame');
   offBox.innerHTML = OFFICES.map(function (o, i) {
-    return '<button class="office" aria-pressed="' + (i === 0) + '" data-i="' + i + '"><b>' + o.name + '</b><span>' + o.addr + '</span></button>';
+    return '<button class="office" aria-pressed="' + (i === 0) + '" data-i="' + i + '"><b>' + o.name + '</b><span>' + addrText(o.addr) + '</span></button>';
   }).join('');
   function showOffice(i) {
     var o = OFFICES[i], q = encodeURIComponent(o.addr.replace('서해구', '서구'));
@@ -433,15 +434,24 @@ function initPartners() {
   // '서울 금천구'는 서울로 묶음
   var order = ['서울', '인천', '경기도', '대전', '대구', '울산', '부산', '충청북도', '충청남도', '경상북도', '경상남도', '전라북도'];
   function region(p) { return p[0].indexOf('서울') === 0 ? '서울' : p[0]; }
-  var RG_KO = { '경기도': '경기', '충청북도': '충북', '충청남도': '충남', '경상북도': '경북', '경상남도': '경남', '전라북도': '전북' };
-  var RG_EN = { '전체': 'All', '서울': 'Seoul', '인천': 'Incheon', '경기도': 'Gyeonggi', '대전': 'Daejeon', '대구': 'Daegu', '울산': 'Ulsan', '부산': 'Busan', '충청북도': 'Chungbuk', '충청남도': 'Chungnam', '경상북도': 'Gyeongbuk', '경상남도': 'Gyeongnam', '전라북도': 'Jeonbuk' };
   var regs = order.filter(function (r) { return PARTNERS.some(function (p) { return region(p) === r; }); });
   bar.innerHTML = ['전체'].concat(regs).map(function (r) {
     var n = r === '전체' ? PARTNERS.length : PARTNERS.filter(function (p) { return region(p) === r; }).length;
-    // 휴대폰(760px 이하)에서는 짧은 이름(경기 · 충북 …)을 이름 위 · 업체 수 아래로 보여 줌 (PC는 원래 이름)
-    var sh = (window.LANG === 'en' ? RG_EN : RG_KO)[r] || r;
-    return '<button class="chip" aria-pressed="' + (r === '전체') + '" data-r="' + r + '"><span class="rg">' + r + '</span><b class="rg-m" aria-hidden="true">' + sh + '</b><span class="n">' + n + '</span></button>';
+    return '<button class="chip" aria-pressed="' + (r === '전체') + '" data-r="' + r + '">' + r + '<span class="n">' + n + '</span></button>';
   }).join('');
+  /* 휴대폰(760px 이하): 지역 버튼 대신 검색 칸 왼쪽의 지역 선택창 (PC는 버튼 그대로) */
+  var en = window.LANG === 'en';
+  var RG_EN = { '서울': 'Seoul', '인천': 'Incheon', '경기도': 'Gyeonggi', '대전': 'Daejeon', '대구': 'Daegu', '울산': 'Ulsan', '부산': 'Busan', '충청북도': 'North Chungcheong', '충청남도': 'South Chungcheong', '경상북도': 'North Gyeongsang', '경상남도': 'South Gyeongsang', '전라북도': 'North Jeolla' };
+  var sel = document.createElement('select');
+  sel.id = 'pRegionSel'; sel.className = 'region-sel'; sel.setAttribute('aria-label', en ? 'Filter by region' : '지역 선택');
+  sel.innerHTML = ['전체'].concat(regs).map(function (r) {
+    var n = r === '전체' ? PARTNERS.length : PARTNERS.filter(function (p) { return region(p) === r; }).length;
+    var name = r === '전체' ? (en ? 'All regions' : '지역 전체') : (en ? (RG_EN[r] || r) : r);
+    return '<option value="' + r + '">' + name + ' (' + n + ')</option>';
+  }).join('');
+  var searchLab = document.querySelector('.partner-tools .search');
+  if (searchLab) searchLab.parentNode.insertBefore(sel, searchLab);
+  sel.addEventListener('change', function () { var b = bar.querySelector('[data-r="' + sel.value + '"]'); if (b) b.click(); });
   /* PC: 검색 칸의 바로 윗줄 맨 끝 칩 두 개(예: 충청남도 · 경상북도)의 왼쪽 끝 ~ 오른쪽 끝과 같은 폭 · 같은 자리에 맞춤.
      (검색 칸이 칩 줄 맨 끝에 같이 있든, 아래 줄에 따로 있든 같은 규칙. 윗줄에 칩이 둘 미만이면 기본 260px) */
   function fitPartnerSearch() {
@@ -499,6 +509,7 @@ function initPartners() {
     var b = e.target.closest('.chip'); if (!b) return;
     cur = b.getAttribute('data-r'); page = 1;
     $$('.chip', bar).forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    sel.value = cur;
     render();
   });
   q.addEventListener('input', function () { page = 1; render(); });

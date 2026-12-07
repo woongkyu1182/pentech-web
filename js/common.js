@@ -20,6 +20,8 @@ document.documentElement.classList.add('js');
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function $(s, el) { return (el || document).querySelector(s); }
 function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
+/* 주소 화면 표시용: '27-1' 같은 번지가 '-' 뒤에서 줄이 나뉘지 않게 보이지 않는 연결 글자(U+2060)를 끼움. 복사 · 지도 검색에는 원래 주소를 씀 */
+function addrText(a) { var wj = String.fromCharCode(0x2060); return a.replace(/(\d)-(\d)/g, '$1' + wj + '-' + wj + '$2'); }
 function techById(id) { for (var i = 0; i < TECH.length; i++) if (TECH[i].id === id) return TECH[i]; return null; }
 function ytThumb(id) { return 'https://img.youtube.com/vi/' + id + '/hqdefault.jpg'; }
 function videoById(id) { for (var i = 0; i < VIDEOS.length; i++) if (VIDEOS[i][2] === id) return VIDEOS[i]; return null; }
@@ -80,7 +82,7 @@ function buildChrome() {
   foot.className = 'foot';
   foot.innerHTML = '<div class="wrap">' +
     '<div>' + logoHTML() + '<p style="margin-top:16px;max-width:360px">건물의 상처를 발견하고, 치유하며, 오래도록 지켜냅니다. 지붕부터 외벽, 바닥, 지하주차장까지 — 건설보수 전문 기업 (주)펜테크.</p></div>' +
-    '<div><h4>찾아오시는 곳</h4><ul>' + OFFICES.map(function (o) { return '<li><b>' + o.name + '</b><br>' + o.addr + '</li>'; }).join('') + '</ul></div>' +
+    '<div><h4>찾아오시는 곳</h4><ul>' + OFFICES.map(function (o) { return '<li><b>' + o.name + '</b><br>' + addrText(o.addr) + '</li>'; }).join('') + '</ul></div>' +
     '<div><h4>고객 문의</h4><a class="big-tel" href="tel:' + PHONE + '">' + PHONE + '</a><ul><li><a href="contact.html#inquiry">견적 문의</a> · <a href="faq.html">자주 묻는 질문</a></li>' +
     '<li><a href="' + BLOG + '" target="_blank" rel="noopener">네이버 블로그</a> · <a href="' + YOUTUBE + '" target="_blank" rel="noopener">유튜브 옥상남TV</a></li></ul></div>' +
     '<p class="disc"><b>비공식 리디자인 시안</b> — 웹 수업 과제로 (주)펜테크 사이트의 내용을 그대로 두고 구성과 디자인만 새로 짠 화면입니다. 글과 사진의 저작권은 (주)펜테크에 있으며, 이 페이지의 문의 폼은 실제로 아무것도 보내지 않습니다. 원본: <a href="https://www.pentech.kr/kor/main/" target="_blank" rel="noopener">pentech.kr</a></p>' +
@@ -118,6 +120,19 @@ function buildChrome() {
   mnav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
 
   window.addEventListener('scroll', function () { top.classList.toggle('show', window.scrollY > 500); }, { passive: true });
+
+  // 휴대폰 아래 전화 · 견적 문의 바: 아래로 읽어 내려갈 때는 숨기고, 위로 조금 올리거나 맨 위 · 맨 끝 근처에서는 다시 보여줌
+  var lastY = window.scrollY, barHidden = false;
+  function setBar(h) { if (h === barHidden) return; barHidden = h; bar.classList.toggle('hide', h); document.body.classList.toggle('mbar-hidden', h); }
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY, d = y - lastY;
+    var nearEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 80;
+    if (y < 120 || nearEnd) setBar(false);
+    else if (d > 6) setBar(true);
+    else if (d < -6) setBar(false);
+    if (Math.abs(d) > 6 || y < 120 || nearEnd) lastY = y;   // 아주 작은 흔들림은 무시
+  }, { passive: true });
+  bar.addEventListener('focusin', function () { setBar(false); });   // 키보드로 들어오면 항상 보이게
 
   // 페이지 맨 위에서는 헤더를 투명하게 해서 배너 사진과 이어 보이게, 조금만 내려도 흰 헤더로
   function topState() {
@@ -284,19 +299,48 @@ function reveal() {
 
 /* 페이지 안 목차: 지금 보는 구역 표시 */
 function tocSpy() {
-  var links = $$('.toc a');
+  var links = $$('.toc a').filter(function (a) { return !a.closest('.toc-tech'); });   // 공법 고르기 목록(휴대폰)은 구역 표시에서 뺌
   if (!links.length) return;
   var secs = links.map(function (a) { var h = a.getAttribute('href'); return h.charAt(0) === '#' ? document.getElementById(h.slice(1)) : null; });   // 다른 페이지로 가는 링크는 건너뜀
   var first = 0; for (var k = 0; k < secs.length; k++) { if (secs[k]) { first = k; break; } }
+  /* 휴대폰 펼침 목차(기술공법): ∨ 단추로 목록 열고 닫기, 항목을 누르거나 바깥을 누르면 닫힘 */
+  var drop = document.querySelector('.toc-drop'), curBtn = drop && drop.querySelector('.toc-cur'), curLab = curBtn && curBtn.querySelector('span');
+  var tech = drop && drop.querySelector('.toc-tech'), techBtn = tech && tech.querySelector('.toc-tbtn');
+  // 펼친 목록 글자를 지금 항목 이름 글자 바로 아래에 맞춤 (이름이 칸 가운데에 있어 이름이 바뀌면 시작점도 바뀜 → 그때마다 다시 잼)
+  function alignList() { if (drop && curLab) drop.style.setProperty('--cur-x', Math.round(curLab.getBoundingClientRect().left - drop.getBoundingClientRect().left) + 'px'); }
+  function setOpen(v) {
+    if (!drop) return;
+    if (v) alignList();
+    drop.classList.toggle('open', v); curBtn.setAttribute('aria-expanded', v); if (v) setTech(false); }
+  function setTech(v) {
+    if (!tech) return;
+    if (v) drop.style.setProperty('--tech-x', Math.round(techBtn.querySelector('span').getBoundingClientRect().left - drop.getBoundingClientRect().left) + 'px');   // 공법 목록 글자도 공법 이름 글자 바로 아래에서 시작
+    tech.classList.toggle('open', v); techBtn.setAttribute('aria-expanded', v); if (v) setOpen(false); }
+  if (curBtn) {
+    curBtn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!drop.classList.contains('open')); });
+    drop.querySelector('#tocList').addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    if (techBtn) techBtn.addEventListener('click', function (e) { e.stopPropagation(); setTech(!tech.classList.contains('open')); });
+    document.addEventListener('click', function (e) { if (!drop.contains(e.target)) { setOpen(false); setTech(false); } });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (drop.classList.contains('open')) { setOpen(false); curBtn.focus(); }
+      if (tech && tech.classList.contains('open')) { setTech(false); techBtn.focus(); }
+    });
+  }
   function on() {
     var y = window.scrollY + window.innerHeight * 0.3, cur = first;
     secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
     links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+    if (curLab && links[cur]) { curLab.textContent = links[cur].textContent; alignList(); }   // 휴대폰 펼침 목차: 지금 항목 이름
     var act = links[cur]; if (act && act.parentNode.parentNode.scrollWidth > act.parentNode.parentNode.clientWidth) {
       var ul = act.parentNode.parentNode; ul.scrollLeft += act.getBoundingClientRect().left - ul.getBoundingClientRect().left - 16;   // ul 기준 위치로 계산 (로고가 앞에 있어도 지금 탭이 가려지지 않게)
     }
   }
-  window.addEventListener('scroll', on, { passive: true }); on();
+  // 스크롤이 멈춘 뒤 · 사진이 다 뜬 뒤에도 한 번 더 맞춤 (한 번에 멀리 이동하거나 사진이 늦게 떠 위치가 밀릴 때 대비)
+  var _ts = 0;
+  window.addEventListener('scroll', function () { on(); clearTimeout(_ts); _ts = setTimeout(on, 150); }, { passive: true });
+  window.addEventListener('load', on); window.addEventListener('resize', on);
+  on();
 }
 
 document.addEventListener('DOMContentLoaded', function () {

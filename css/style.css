@@ -2570,7 +2570,13 @@ body[data-page="home"] .hero .hero-50 .hero-copy .btns { margin-top: 28px; }
   /* 연혁 연도 탭(4개): 위에 붙어 다니므로 줄바꿈 대신 한 줄에 다 들어가게 */
   .hx-tab ul { justify-content: space-between; gap: 6px; overflow: visible; }
   .hx-tab a { font-size: min(15px, 3.8vw); }
+  /* 연도 대신 시기 이름(Infinity · Revolution · Evolution · Genesis), 위아래 · 좌우 간격 넉넉하게 */
+  .hx-tab { padding-top: 18px; padding-bottom: 18px; }
+  .hx-tab ul { justify-content: space-around; gap: 14px; }
+  .hx-tab a .hx-y { display: none; }
+  .hx-tab a .hx-e { display: inline; letter-spacing: .01em; }
 }
+.hx-tab .hx-e { display: none; }   /* PC: 연도만 */
 
 /* 특허 및 인증: 특허증 목록 쪽 나누기 (1 · 2 · 3 …) — 숨긴 쪽의 특허증은 보이지 않게 */
 .patent[hidden] { display: none; }
@@ -2666,7 +2672,7 @@ body[data-page="home"] .hero .hero-50 .hero-copy .btns { margin-top: 28px; }
   .procview .pv-nav { order: 4; justify-content: flex-end; margin-top: 0; }
   .procview .pv-steps li { display: flex; min-width: 0; }
   .procview .pv-steps button { width: 100%; min-width: 0; justify-content: center; padding: 10px 2px; border-radius: 14px; }
-  .procview .pv-steps button[aria-current="step"] { border-radius: 14px; }
+  .procview .pv-steps button[aria-current="step"] { border-radius: 14px; box-shadow: none; border-color: #171c61; }   /* 선택된 단계도 테두리 1.5px 한 겹만 (안쪽 그림자 겹침 없앰) */
   .procview .pv-steps .tg { font-size: min(14px, 3.5vw); white-space: nowrap; letter-spacing: -.04em; }
   html[lang="en"] .procview .pv-steps .tg { font-size: min(12.5px, 3.1vw); white-space: normal; line-height: 1.15; text-align: center; }
 }
@@ -2699,19 +2705,18 @@ body[data-page="home"] .hero .hero-50 .hero-copy .btns { margin-top: 28px; }
 /* 사진 칸(누르면 크게 보기 단추): 단추는 안 내용을 세로 가운데에 두는 성질이 있어, 옆 칸 이름이 두 줄이면 한 줄짜리 칸의 사진이 아래로 밀려 보였음 → 늘 위부터 붙임 */
 button.ph { display: flex; flex-direction: column; justify-content: flex-start; }
 
-/* ─────────── 협력기업 지역 버튼: PC는 원래 이름만, 휴대폰(760px 이하)은 13개를 같은 크기 7칸 × 2줄로
-   (짧은 이름 위 · 업체 수 아래. 영어는 이름이 길어 4칸) ─────────── */
-#pRegion .chip .rg-m { display: none; }
+/* ─────────── 협력기업 지역: PC는 지역 버튼 그대로, 휴대폰(760px 이하)은 버튼 대신
+   검색 칸 왼쪽에 둥근 네모 지역 선택창(오른쪽 꺾쇠) — 검색 칸도 같은 모양 상자로 나란히 ─────────── */
+.region-sel { display: none; }
 @media (max-width: 760px) {
-  #pRegion { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; width: 100%; align-self: stretch; }
-  #pRegion .chip { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; padding: 8px 0; border-radius: 14px; line-height: 1.25; }
-  #pRegion .chip .rg { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* 눈에는 짧은 이름, 화면 읽기 프로그램은 원래 이름 */
-  #pRegion .chip { position: relative; }
-  #pRegion .chip .rg-m { display: block; font-size: min(14.5px, 3.7vw); letter-spacing: -.03em; white-space: nowrap; }
-  #pRegion .chip .n { margin: 1px 0 0; font-size: min(12.5px, 3.2vw); }
-  html[lang="en"] #pRegion { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  html[lang="en"] #pRegion .chip:first-child { grid-column: 1 / -1; }
-  html[lang="en"] #pRegion .chip .rg-m { font-size: min(13px, 3.2vw); letter-spacing: -.02em; }
+  #pRegion { display: none !important; }
+  .partner-tools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: stretch; }
+  .region-sel { display: block; width: 100%; min-width: 0; height: 52px; margin: 0; padding: 0 34px 0 14px; font: inherit; font-size: min(15.5px, 4.4vw); font-weight: 600; color: var(--ink); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23111827' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; border: 1px solid var(--line); border-radius: 16px; -webkit-appearance: none; appearance: none; text-overflow: ellipsis; cursor: pointer; }
+  .region-sel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .partner-tools .search { flex: none; width: auto !important; margin: 0 !important; }
+  .partner-tools .search input { height: 52px; padding: 0 12px 0 40px; border: 1px solid var(--line); border-radius: 16px; background: #fff; font-size: 15px; }
+  .partner-tools .search input:focus { border-color: var(--accent); }
+  .partner-tools .search svg { left: 14px; }
 }
 
 /* ─────────── 시공 사례 분류 버튼(전체 · 지붕방수 · 외벽보수 · 방수 · 바닥재): 휴대폰(760px 이하)은 같은 크기 4칸 한 줄
@@ -2724,4 +2729,224 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
   #videoFilter .chip.has-m .cn { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* 눈에는 '외벽 / 보수 · 방수', 화면 읽기 프로그램은 원래 이름 */
   #videoFilter .chip .cn-m { display: block; font: inherit; white-space: nowrap; }
   html[lang="en"] #videoFilter .chip { font-size: min(13px, 3.2vw); letter-spacing: -.02em; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; }
+}
+
+/* ─────────── 문의 페이지 전화 상자: 휴대폰(760px 이하)은 동그란 전화 아이콘 바로 옆에 전화번호, 그 아래 안내 글 · 전화 버튼 (PC는 그대로) ─────────── */
+@media (max-width: 760px) {
+  .inq-call { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px 16px; }
+  .inq-call .call-text { display: contents; }
+  .inq-call .call-text b { grid-column: 2; grid-row: 1; font-size: min(36px, 9.6vw); white-space: nowrap; }
+  .inq-call .call-text small { grid-column: 1 / -1; grid-row: 2; }
+  .inq-call .btn { grid-column: 1 / -1; grid-row: 3; margin-top: 4px; }
+}
+
+/* ─────────── 자주 묻는 질문 분류 버튼(전체 · 루프가드 … · 공통 7개): 휴대폰(760px 이하)은 4칸 × 2줄 격자
+   (7개 모두 같은 크기, 둘째 줄 끝 한 칸은 비움) — 이름 위 · 질문 수 아래 (PC는 그대로) ─────────── */
+@media (max-width: 760px) {
+  #faqFilter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; align-self: stretch; margin: 0; padding: 0; overflow: visible; flex-wrap: nowrap; }
+  #faqFilter .chip { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; padding: 8px 2px; border-radius: 14px; line-height: 1.25; text-align: center; font-size: min(14.5px, 3.6vw); letter-spacing: -.03em; word-break: keep-all; }
+  #faqFilter .chip .n { margin: 1px 0 0; font-size: min(12.5px, 3.2vw); letter-spacing: 0; }
+  html[lang="en"] #faqFilter .chip { font-size: min(13px, 3.2vw); letter-spacing: -.02em; }
+}
+@media (max-width: 760px) {
+  /* 자주 묻는 질문: 검색 칸은 오른쪽 끝으로, 질문 유형 상자(루프가드 · 경사지붕)는 질문 글 위 한 줄에 따로 */
+  .faq-tools #faqSearch { text-align: left; }
+  .faq-tools .search { margin-left: auto; }
+  .faq summary small { display: block; width: fit-content; margin: 0 0 8px; vertical-align: 0; }
+}
+@media (max-width: 760px) {
+  /* 자주 묻는 질문: 오른쪽 + 표시를 질문 칸 높이의 가운데로 */
+  .faq summary .pm { align-self: center; margin-top: 0; }
+}
+@media (max-width: 760px) {
+  /* 기술공법 하자 목록: '01 균열 Crack' 처럼 영어를 단어 아래가 아닌 바로 옆에, 설명은 그 아래 */
+  .causes b small { display: inline; margin: 0 0 0 8px; font-size: 14.5px; }
+  .causes li { align-items: baseline; }
+}
+@media (max-width: 760px) {
+  .causes b small::before { content: "("; }
+  .causes b small::after { content: ")"; }
+}
+@media (max-width: 760px) {
+  /* 기술공법 '○○ 핵심 기술 요소' 아래 (Key Technology): 제목 글자의 왼쪽 줄에 맞춤 (줄바꿈되며 생기던 왼쪽 10px 여백 없앰) */
+  #keys .h2 small.en { display: block; margin: 6px 0 0; }
+}
+@media (max-width: 760px) {
+  /* 기술공법 핵심 기술(함침 · 보강시트 …): 한 줄로 쌓일 때 맨 위만 진한 선, 나머지는 모두 같은 옅은 선
+     (PC 두 칸일 때 첫 줄 두 개를 진하게 하던 색 규칙이 둘째 항목에 남아 있던 것을 바로잡음) */
+  .key:nth-child(2) { border-top-color: var(--line); }
+}
+
+/* ─────────── 기술공법 페이지 목차: 휴대폰(760px 이하)은 로고 + 지금 보는 항목 하나 + ∨ 단추, 누르면 아래로 전체 목록 (PC는 탭 줄 그대로) ─────────── */
+.toc-cur { display: none; }
+@media (max-width: 760px) {
+  .toc-drop .toc-cur { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; padding: 15px 4px 14px 8px; font: inherit; font-size: 16px; font-weight: 800; color: var(--ink); background: none; border: 0; text-align: left; cursor: pointer; }
+  .toc-drop .toc-cur span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .toc-drop .toc-cur svg { flex: none; transition: transform .2s; }
+  .toc-drop.open .toc-cur svg { transform: rotate(180deg); }
+  .toc-drop ul { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; padding: 6px 0 10px; overflow: visible; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 14px 24px -16px rgba(15,27,61,.35); -webkit-mask-image: none; mask-image: none; }
+  .toc-drop.open #tocList, .toc-tech.open ul { display: flex; }
+  .toc-drop ul a { padding: 13px 20px; border: 0; font-size: 16px; }
+  .toc-drop ul a.on { color: var(--accent); border: 0; }
+}
+@media (max-width: 760px) {
+  /* 기술공법 '다른 곳도 문제인가요?': 사진 아래 글씨를 아주 옅은 남색 상자로 받쳐 사진과 한 덩어리로 */
+  .solutions.four .solution { background: #f4f6fa; border: 1px solid #e9ecf3; }
+  .solutions.four .solution div { background: #f4f6fa; padding: 14px 14px 16px; }
+  .solutions.four .solution b { padding-top: 4px; }
+}
+
+/* 기술공법 목차(휴대폰): 로고 → 공법 이름 ∨ (다른 공법 페이지 목록) → 지금 구역 ∨. PC에서는 공법 고르기 숨김 */
+.toc-tech { display: none; }
+@media (max-width: 760px) {
+  .toc-drop .toc-tech { display: flex; flex: none; align-self: stretch; align-items: center; border-right: 1px solid var(--line); }
+  .toc-tbtn { display: flex; align-items: center; gap: 5px; height: 100%; padding: 0 10px 0 8px; font: inherit; font-size: 16px; font-weight: 800; color: var(--ink); background: none; border: 0; cursor: pointer; white-space: nowrap; }
+  .toc-tbtn svg { flex: none; transition: transform .2s; }
+  .toc-tech.open .toc-tbtn svg { transform: rotate(180deg); }
+  .toc-drop .toc-cur { font-weight: 700; color: var(--ink-2, #3a4256); padding-left: 12px; }
+  .toc-tech ul a { display: flex; align-items: baseline; gap: 10px; }
+  .toc-tech ul a small { font-size: 13.5px; font-weight: 500; color: var(--ink-3); }
+  .toc-tech ul a.on { color: var(--accent); }
+  .toc-logo { margin-right: 0; }
+}
+@media (max-width: 360px) {
+  .toc-tbtn, .toc-drop .toc-cur { font-size: 15px; }
+  .toc-tbtn { padding: 0 8px 0 6px; }
+  .toc-drop .toc-cur { padding-left: 8px; }
+}
+
+/* 기술공법 목차(휴대폰): 항목 사이 간격을 고르게, 공법 이름 뒤 선도 로고 뒤 선처럼 짧게 */
+@media (max-width: 760px) {
+  .toc-drop .toc-logo { padding-right: 16px; }
+  .toc-drop .toc-tech { border-right: 0; }
+  .toc-drop .toc-tbtn { position: relative; }
+  .toc-drop .toc-tbtn::after { content: ""; position: absolute; right: 0; top: 50%; height: 26px; margin-top: -13px; border-right: 1px solid var(--line); }
+  .toc-tbtn { padding: 0 16px; }
+  .toc-drop .toc-cur { padding-left: 16px; }
+}
+@media (max-width: 360px) {
+  .toc-drop .toc-logo { padding-right: 11px; }
+  .toc-tbtn { padding: 0 11px; }
+  .toc-drop .toc-cur { padding-left: 11px; }
+}
+
+/* 기술공법 목차(휴대폰): 로고 │ 공법 이름 ∨ │ 구역 ∨ 묶음을 가운데로, 선 양옆 간격은 모두 같게 */
+@media (max-width: 760px) {
+  .toc-drop .wrap { justify-content: center; }
+  .toc-drop .toc-cur { flex: none; padding-right: 0; }
+  .toc-drop .toc-cur span { min-width: 4.2em; }   /* 스크롤로 항목 이름이 바뀌어도 줄이 좌우로 흔들리지 않게 (가장 긴 '성능 · 특허' 폭) */
+}
+
+/* 기술공법 목차(휴대폰) 펼침 목록: 공법 목록은 가운데에 (글자 시작점은 같게), 구역 목록은 지금 항목 이름 아래로.
+   목록이 목차 아래 선을 덮지 않게 선 바로 아래에서 시작 */
+@media (max-width: 760px) {
+  .toc-drop ul { top: calc(100% + 1px); }
+  .toc-drop.open #tocList, .toc-tech.open ul { display: grid; }
+  .toc-tech ul { justify-content: center; }
+  .toc-tech ul a { padding-left: 0; padding-right: 0; }
+  .toc-drop #tocList a { padding-left: var(--cur-x, 20px); }
+}
+
+/* 기술공법 목차(휴대폰): 로고 │ 공법 이름 │ 구역 — 세 칸을 같은 폭으로, 칸마다 내용은 한가운데. 공법 이름 칸이 화면 정중앙 */
+@media (max-width: 760px) {
+  .toc-drop .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; padding-left: 8px; padding-right: 8px; }
+  .toc-drop .toc-logo { position: relative; justify-content: center; height: auto; padding: 0; margin: 0; border-right: 0; }
+  .toc-drop .toc-tech { justify-content: center; min-width: 0; }
+  .toc-drop .toc-tbtn { padding: 0 6px; }
+  .toc-drop .toc-tbtn::after { content: none; }
+  .toc-drop .toc-cur { position: relative; justify-content: center; padding: 15px 6px 14px; min-width: 0; }
+  .toc-drop .toc-cur span { min-width: 0; }
+  /* 칸 사이 짧은 세로선: 첫째 칸 오른쪽, 셋째 칸 왼쪽 */
+  .toc-drop .toc-logo::after, .toc-drop .toc-cur::before { content: ""; position: absolute; top: 50%; height: 26px; margin-top: -13px; border-left: 1px solid var(--line); }
+  .toc-drop .toc-logo::after { right: 0; }
+  .toc-drop .toc-cur::before { left: 0; }
+}
+@media (max-width: 360px) {
+  .toc-drop .toc-tbtn { padding: 0 4px; }
+  .toc-drop .toc-cur { padding-left: 4px; padding-right: 4px; }
+}
+
+/* 협력기업(휴대폰): 지역 선택창은 가장 긴 항목('지역 전체 (89)')만큼만, 나머지 폭은 검색창에 — 검색창 안내 글씨가 다 보이게 */
+@media (max-width: 760px) {
+  .partner-tools { grid-template-columns: auto minmax(0, 1fr); }
+  .region-sel { width: auto; padding: 0 30px 0 12px; background-position: right 10px center; }
+  .partner-tools .search input { padding-right: 8px; }
+}
+@media (max-width: 360px) {
+  .partner-tools .search input { padding-left: 36px; font-size: 14px; }
+  .partner-tools .search svg { left: 12px; }
+}
+@media (max-width: 360px) {
+  .partner-tools { gap: 6px; }
+  .region-sel { padding: 0 26px 0 10px; background-position: right 8px center; }
+  .partner-tools .search input { padding-left: 34px; padding-right: 6px; font-size: 13.5px; }
+  .partner-tools .search svg { left: 11px; }
+}
+
+/* 자주 묻는 질문(휴대폰): 검색창을 화면 폭에 꽉 차게 — 아래 질문 목록 선과 양끝이 맞게 */
+@media (max-width: 760px) {
+  .faq-tools .search { flex: 1 1 100%; width: 100%; margin-left: 0; }
+}
+
+/* 휴대폰 아래 전화 · 견적 문의 바: 얇고 가볍게 + 아래로 읽을 때는 숨고, 위로 올리거나 끝에 닿으면 다시 나옴 */
+@media (max-width: 760px) {
+  .mbar { grid-template-columns: auto 1fr; align-items: center; gap: 6px; padding: 8px 14px calc(8px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--line); transition: transform .28s ease; will-change: transform; }
+  .mbar.hide { transform: translateY(calc(100% + 1px)); }
+  .mbar .btn.btn { height: 40px; font-size: 15px; }
+  .mbar .btn-line.btn-line { border: 0; background: none; padding: 0 16px 0 8px; color: var(--ink); }
+  .mbar .btn-line svg { width: 17px; height: 17px; }
+  .mbar .btn-blue.btn-blue { padding: 0 18px; }
+  /* 위로 가기 단추: 바가 있으면 바 위에, 바가 숨으면 아래로 내려옴 */
+  .to-top { bottom: 70px; transition: opacity .2s, visibility .2s, transform .2s, bottom .28s ease; }
+  body.mbar-hidden .to-top { bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .foot { padding-bottom: 96px; }
+}
+
+/* 기술공법 '다른 곳도 문제인가요?'(휴대폰): 카드의 회색 '다른 공법 · ○○' 글씨는 빼고 공법 이름만 */
+@media (max-width: 760px) {
+  .solutions.four .solution small { display: none; }
+  .solutions.four .solution b { padding-top: 0; }
+}
+
+/* '다른 공법 ·' 말머리는 따로 감쌈 (영어 번역이 조각마다 되도록 띄어쓰기는 여백으로) — 휴대폰에서는 말머리만 숨기고 '외벽' 등은 그대로 */
+.so-pre { margin-right: .3em; }
+@media (max-width: 760px) {
+  .solutions.four .solution small { display: block; }
+  .solutions.four .solution b { padding-top: 4px; }
+  .solutions.four .solution .so-pre { display: none; }
+}
+
+/* 휴대폰 아래 바: 전화도 견적 문의처럼 둥근 테두리 단추로 (조금 더 넓게), 단추 높이 살짝 키움 */
+@media (max-width: 760px) {
+  .mbar { grid-template-columns: 1fr 1.5fr; gap: 8px; padding-top: 9px; padding-bottom: calc(9px + env(safe-area-inset-bottom)); }
+  .mbar .btn.btn { height: 44px; }
+  .mbar .btn-line.btn-line { border: 1.5px solid var(--ink); background: #fff; padding: 0 14px; }
+  .to-top { bottom: 76px; }
+}
+
+/* 기술공법 목차(휴대폰): ∨ 까지 묶어서가 아니라 글자 자체가 칸 한가운데 오도록 — 왼쪽에 ∨ 폭(16px)+간격만큼 보이지 않는 여백을 더 줌
+   (아주 좁은 화면 340px 이하에서는 ∨ 가 칸 경계선에 닿으므로 예전처럼 ∨ 와 함께 가운데) */
+@media (min-width: 341px) and (max-width: 760px) {
+  .toc-drop .toc-tbtn { padding-left: 27px; }
+  .toc-drop .toc-cur { padding-left: 28px; }
+}
+@media (min-width: 341px) and (max-width: 360px) {
+  .toc-drop .toc-tbtn { padding-left: 25px; }
+  .toc-drop .toc-cur { padding-left: 26px; }
+}
+/* ∨ 를 조금 작게(14px) 해서 긴 이름('폴리우레아')도 칸 경계선과 여유를 둠 — 왼쪽 여백도 그만큼 맞춤 */
+@media (min-width: 341px) and (max-width: 760px) {
+  .toc-drop .toc-tbtn svg, .toc-drop .toc-cur svg { width: 14px; height: 14px; }
+  .toc-drop .toc-tbtn { padding-left: 25px; }
+  .toc-drop .toc-cur { padding-left: 26px; }
+}
+@media (min-width: 341px) and (max-width: 360px) {
+  .toc-drop .toc-tbtn { padding-left: 23px; }
+  .toc-drop .toc-cur { padding-left: 24px; }
+}
+
+/* 기술공법 목차(휴대폰) 공법 목록: 화면 가운데가 아니라 위 공법 이름 글자 시작점에 맞춰 (구역 목록과 같은 방식) */
+@media (max-width: 760px) {
+  .toc-tech ul { justify-content: stretch; }
+  .toc-drop .toc-tech ul a { padding-left: var(--tech-x, 20px); padding-right: 12px; }
 }

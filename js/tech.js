@@ -21,7 +21,14 @@ window.initPage = function () {
   /* 페이지 안 목차 */
   var toc = [['why', '문제 원인'], ['method', '공법 개요'], ['keys', '핵심 기술'], ['process', '시공 과정'], ['cases', '적용 사례'], ['perf', '성능 · 특허']];
   var LOGO = { roof: 1, wall: 2, penter: 3, road: 4, poly: 5 };      // 원래 사이트의 공법 로고(images/tech-logo/logoN.svg)
-  h += '<nav class="toc" aria-label="이 페이지 목차"><div class="wrap">' + (LOGO[t.id] ? '<span class="toc-logo"><img src="images/tech-logo/logo' + LOGO[t.id] + '.svg" alt="' + esc(t.name) + ' 로고" height="34"></span>' : '') + '<ul>' + toc.map(function (x) { return '<li><a href="#' + x[0] + '">' + x[1] + '</a></li>'; }).join('') + '</ul></div></nav>';
+  // 휴대폰(760px 이하): 로고 + 지금 보는 항목 이름 하나 + ∨ 단추. 누르면 아래로 전체 목록이 펼쳐짐 (PC는 탭 줄 그대로)
+  var CHEV = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  h += '<nav class="toc toc-drop" aria-label="이 페이지 목차"><div class="wrap">' + (LOGO[t.id] ? '<span class="toc-logo"><img src="images/tech-logo/logo' + LOGO[t.id] + '.svg" alt="' + esc(t.name) + ' 로고" height="34"></span>' : '') +
+    // 휴대폰: 로고 옆 공법 이름 + ∨ → 다른 공법 페이지로 가는 목록 (PC에서는 숨김)
+    '<div class="toc-tech"><button type="button" class="toc-tbtn" aria-expanded="false" aria-controls="tocTech" aria-label="공법 선택: ' + esc(t.name) + '"><span>' + esc(t.name) + '</span>' + CHEV + '</button>' +
+    '<ul id="tocTech">' + TECH.map(function (x) { return '<li><a href="tech.html?id=' + x.id + '"' + (x.id === t.id ? ' class="on" aria-current="page"' : '') + '>' + esc(x.name) + '<small>' + esc(x.area) + '</small></a></li>'; }).join('') + '</ul></div>' +
+    '<button type="button" class="toc-cur" aria-expanded="false" aria-controls="tocList"><span>' + toc[0][1] + '</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' +
+    '<ul id="tocList">' + toc.map(function (x) { return '<li><a href="#' + x[0] + '">' + x[1] + '</a></li>'; }).join('') + '</ul></div></nav>';
 
   /* 왜 문제인가 */
   var p = t.problem;
@@ -120,7 +127,7 @@ window.initPage = function () {
   h += '<section class="sec tight"><div class="wrap"><div class="sec-head rv" style="margin-bottom:30px"><h2 class="h3">다른 곳도 문제인가요?</h2></div>' +
     '<div class="solutions four rv" aria-label="다른 공법">' +
     TECH.filter(function (x) { return x.id !== t.id; }).map(function (x) {
-      return '<a class="solution" href="tech.html?id=' + x.id + '" style="--c:' + x.color + '"><img src="' + x.card + '" alt="" loading="lazy"><div><small>다른 공법 · ' + x.where + '</small><b>' + x.name + '</b></div></a>';
+      return '<a class="solution" href="tech.html?id=' + x.id + '" style="--c:' + x.color + '"><img src="' + x.card + '" alt="" loading="lazy"><div><small><span class="so-pre">다른 공법 ·</span>' + x.where + '</small><b>' + x.name + '</b></div></a>';
     }).join('') + '</div></div></section>';
 
   /* 상담 띠 */
