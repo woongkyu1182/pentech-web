@@ -209,7 +209,9 @@ function placeX() {
     var box = x.parentNode, w = im.offsetWidth, h = im.offsetHeight, r = im.naturalWidth && im.naturalHeight ? im.naturalWidth / im.naturalHeight : w / h;
     var vw = w / h > r ? h * r : w, vh = w / h > r ? h : w / r;
     var left = im.offsetLeft + (w - vw) / 2, top = im.offsetTop + (h - vh) / 2;
-    x.style.top = (top + 12) + 'px'; x.style.right = (box.clientWidth - left - vw + 12) + 'px';
+    var gapR = box.clientWidth - left - vw, xw = x.offsetWidth || 42, xh = x.offsetHeight || 42;
+    if (gapR >= xw + 10) { x.style.top = (top - xh - 6) + 'px'; x.style.right = (gapR - xw - 6) + 'px'; }   // 넓은 화면: 사진 바깥 오른쪽 위 대각선
+    else { x.style.top = (top - xh - 10) + 'px'; x.style.right = gapR + 'px'; }                              // 좁은 화면: 사진 바깥 위, 오른쪽 끝에 맞춤
   }
   if (im.complete && im.naturalWidth) set(); else im.addEventListener('load', set);
 }
