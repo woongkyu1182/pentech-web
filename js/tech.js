@@ -218,8 +218,37 @@ function initProc(t) {
   var box = document.getElementById('procBox');
   if (!box) return;
   var g = 0, i = 0, pre = -1;
+  /* 휴대폰(760px 이하) · 모든 공법: 사진 위 '1차 공정 | 단계 이름', 사진 아래 '< 단계 점 >' 한 줄 → 단계 설명 → 넓은 '다음 단계' 단추.
+     이 방식에서는 사진 위 예전 제목줄 · 이전/다음 · 선택창을 CSS로 숨김. PC에서는 pv-stage · pv-pic 이 display: contents 라 예전 그대로 */
+  var OVL = true, PHONE = window.matchMedia('(max-width: 760px)');
+  var ARR = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function stepName(s) {   // '1차 공정 | 단계 이름' (완료 사진은 '시공 완료')
+    return '<b>' + (s.done ? '시공 완료' : esc(s.tag)) + (/차$/.test(s.tag) ? '<span class="gj"> 공정</span>' : '') + '</b>' + (s.done ? '' : '<i></i><span class="lb">' + esc(s.label) + '</span>');
+  }
+  function headHtml(it) { return '<div class="pv-head"><div class="pv-ov">' + stepName(it) + '</div></div>'; }
+  function underHtml(it, items) {   // 사진 아래: < 점 > (지금 단계는 긴 남색 막대, 점을 누르면 그 단계로) → 설명 → 다음 단계 단추
+    var n = items.length, note = t.stepNotes && t.stepNotes[it.done ? '완료' : it.label], nx = items[i + 1];
+    var dots = '<div class="pv-dotrow"><button type="button" class="pv-arr prev" data-prev aria-label="이전 단계"' + (i === 0 ? ' disabled' : '') + '>' + ARR + '</button><div class="pv-dots">';
+    for (var k = 0; k < n; k++) dots += '<button type="button" data-i="' + k + '"' + (k === i ? ' aria-current="step"' : '') + ' aria-label="' + (k + 1) + ' / ' + n + '"></button>';
+    dots += '</div><button type="button" class="pv-arr next" data-next aria-label="다음 단계"' + (nx ? '' : ' disabled') + '>' + ARR + '</button></div>';
+    // 다음 단계 띠 (남색): 왼쪽 다음 단계 작은 사진 · '다음 단계' / 단계 이름 · 오른쪽 >. 마지막 장에서는 첫 단계 사진 · '처음부터 다시'
+    var to = nx || items[0];
+    var go = '<button type="button" class="pv-go' + (nx ? '' : ' again') + '" data-next><img class="th" src="' + esc(to.imgs[0]) + '" alt="">' +
+      '<span class="tx"><small>' + (nx ? '다음 단계' : '시공 완료') + '</small><span class="nm">' + (nx ? stepName(nx) : '<b>처음부터 다시 ↺</b>') + '</span></span>' + ARR + '</button>';
+    return dots + (note ? '<p class="pv-note">' + esc(note) + '</p>' : '') + go;
+  }
+  var shown = null;   // 바로 전에 그린 { g, i } — 휴대폰 단계 전환 효과의 방향을 정함
+  var CALM = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function slideIn(dir) {   // 휴대폰 루프가드: 단계 이름 · 사진 · 설명이 넘긴 방향에서 살짝 밀려 들어오며 나타남
+    if (!box.animate) return;
+    [].forEach.call(box.querySelectorAll('.pv-stage .pv-ov, .pv-stage .pv-photo, .pv-stage .pv-note'), function (el, k) {
+      el.animate([{ opacity: 0, transform: 'translateX(' + (dir * 18) + 'px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 260, delay: k * 25, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+    });
+  }
   function draw() {
     var items = procItems(t.process[g]), it = items[i], last = i === items.length - 1;
+    var from = shown && shown.g === g ? shown.i : -1; shown = { g: g, i: i };
     if (pre !== g) { pre = g; items.forEach(function (s) { s.imgs.forEach(function (u) { new Image().src = u; }); }); }   // 이 그룹 사진을 미리 받아 둠
     var groups = t.process.length > 1 ? '<div class="pv-groups" role="tablist" aria-label="시공 종류">' + t.process.map(function (p, pi) {
       return '<button class="chip" role="tab" aria-selected="' + (pi === g) + '" data-g="' + pi + '">' + esc(p.title).replace(/ · /g, ' · ') + '</button>';   // 가운뎃점이 줄 맨 앞으로 가지 않게 (휴대폰에서 이름이 두세 줄로 나뉠 때)
@@ -230,16 +259,24 @@ function initProc(t) {
         }).join('') + '</div>'
       : '<button type="button" class="pv-photo" data-next aria-label="다음 단계 사진 보기"><img src="' + esc(it.imgs[0]) + '" alt="' + esc(it.tag + ' ' + it.label) + '"></button>';
     box.innerHTML = groups + '<div class="procview"><div>' +
-      '<div class="pv-cap" aria-live="polite"><b>' + esc(it.label) + '</b><span>' + (i + 1) + ' / ' + items.length + '</span></div>' + photo +
-      '<div class="pv-nav"><button class="btn btn-line btn-sm" data-prev' + (i === 0 ? ' disabled style="opacity:.35"' : '') + '>← 이전</button>' +
+      '<div class="pv-cap" aria-live="polite"><b>' + esc(it.label) + '</b><span>' + (i + 1) + ' / ' + items.length + '</span></div>' + (OVL ? '<div class="pv-stage">' + headHtml(it) + '<div class="pv-pic">' + photo + (it.done ? '' :   // 사진 오른쪽 위 돋보기: 누르면 크게 보기
+      '<button type="button" class="pv-zoom" data-zoom data-src="' + esc(it.imgs[0]) + '" data-cap="' + esc(it.tag + ' · ' + it.label) + '" aria-label="사진 크게 보기"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M10.5 7.8v5.4M7.8 10.5h5.4"/></g></svg></button>') + '</div>' + underHtml(it, items) + '</div>' : photo) +
+      // 휴대폰: 단계 단추 줄 대신 단계 선택창 (이전 · 다음 단추 왼쪽). 사진이 바뀔 때마다 다시 그려지므로 늘 지금 단계가 선택돼 있음
+      '<div class="pv-nav"><select class="pv-sel" aria-label="시공 단계 선택">' + items.map(function (s, si) {
+        return '<option value="' + si + '"' + (si === i ? ' selected' : '') + '>' + esc(s.tag) + '</option>';
+      }).join('') + '</select>' +
+      '<button class="btn btn-line btn-sm" data-prev' + (i === 0 ? ' disabled style="opacity:.35"' : '') + '>← 이전</button>' +
       '<button class="btn btn-ink btn-sm" data-next>' + (last ? '처음으로' : '다음 단계 →') + '</button></div></div>' +
       '<ol class="pv-steps' + (items.length <= 5 ? ' few' : '') + '">' + items.map(function (s, si) {
         return '<li class="' + (s.done ? 'done' : '') + '"><button data-i="' + si + '"' + (si === i ? ' aria-current="step"' : '') + '><span class="tg">' + esc(s.tag) + '</span><span class="lb">' + esc(s.label) + '</span></button></li>';
       }).join('') + '</ol></div>';
     fitProc();
+    if (OVL && PHONE.matches && !CALM.matches && from >= 0 && from !== i) slideIn(i > from ? 1 : -1);
   }
   /* PC: 오른쪽 단계 표를 왼쪽 사진과 같은 위 · 아래 줄(같은 높이)에 맞춤 (사진 위 제목줄 · 아래 버튼줄은 비워 둠) */
   function fitProc() {
+    var ov = box.querySelector('.pv-ov'), lb = ov && ov.querySelector('.lb'), tg = ov && ov.querySelector('b');
+    if (lb && tg) { ov.classList.remove('wrapped'); ov.classList.toggle('wrapped', lb.offsetTop > tg.offsetTop + 4); }   // 단계 이름이 둘째 줄로 내려가면 줄 끝에 남는 | 막대를 숨김
     var pv = box.querySelector('.procview'), steps = pv && pv.querySelector('.pv-steps'), photo = pv && pv.querySelector('.pv-photo');
     if (!steps || !photo) return;
     steps.style.marginTop = ''; steps.style.height = ''; steps.style.alignSelf = ''; steps.style.gridAutoRows = '';
@@ -256,9 +293,21 @@ function initProc(t) {
   box.addEventListener('click', function (e) {
     var items = procItems(t.process[g]), c;
     if ((c = e.target.closest('[data-g]'))) { g = +c.getAttribute('data-g'); i = 0; draw(); return; }
-    if ((c = e.target.closest('[data-i]'))) { i = +c.getAttribute('data-i'); draw(); return; }
-    if (e.target.closest('[data-prev]')) { if (i > 0) { i--; draw(); } return; }
-    if (e.target.closest('[data-next]')) { i = (i + 1) % items.length; draw(); }
+    if ((c = e.target.closest('[data-i]'))) { var dot = !!c.closest('.pv-dots'); i = +c.getAttribute('data-i'); draw(); if (dot) { var f = box.querySelector('.pv-dots [aria-current]'); if (f) f.focus(); } return; }
+    var arr = e.target.closest('.pv-arr');
+    if (e.target.closest('[data-prev]')) { if (i > 0) { i--; draw(); } }
+    else if (e.target.closest('[data-next]')) {
+      if (OVL && e.target.closest('.pv-photo') && PHONE.matches) return;   // 휴대폰 루프가드: 사진을 눌러도 넘어가지 않음 (넘기기는 < > · 점 · 다음 단계 단추로)
+      i = (i + 1) % items.length; draw();
+    }
+    else return;
+    if (arr) { var f = box.querySelector('.pv-arr.' + (arr.classList.contains('prev') ? 'prev' : 'next') + ':not(:disabled)') || box.querySelector('.pv-arr:not(:disabled)'); if (f) f.focus(); }   // < > 단추로 넘긴 뒤에도 단추에 머물게 (끝에 닿아 흐려진 단추면 반대쪽으로)
+    else if (e.target.closest('.pv-go')) { var gb = box.querySelector('.pv-go'); if (gb) gb.focus({ preventScroll: true }); }
+  });
+  box.addEventListener('change', function (e) {
+    if (!e.target.matches('.pv-sel')) return;
+    i = +e.target.value; draw();
+    var s = box.querySelector('.pv-sel'); if (s) s.focus();   // 다시 그린 뒤에도 선택창에 머물게
   });
   draw();
 }
