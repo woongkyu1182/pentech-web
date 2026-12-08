@@ -349,6 +349,7 @@ function initProc(t) {
       }).join('') + '</ol>' + (PCCARD ? '<div class="pv-ind" aria-hidden="true"></div>' : '') + '</div>';
     fitProc();
     placeInd(oldInd); crossFade(oldSrc); fixNote();
+    if (grpChanged) [].forEach.call(box.querySelectorAll('.pv-tabs'), function (tm) { tm.classList.add('sw'); });   // 책갈피를 바꾼 직후에만 선택 선이 늘어나며 나타남 (단계만 넘길 때는 그대로)
     if (grpChanged && cardOn() && box.animate && !CALM.matches) {   // 책갈피를 바꾸면 카드(PC는 단계 목록 · 선택 표시도)가 살짝 떠오르며 나타남
       var fx = PHONE.matches ? [].slice.call((box.querySelector('.pv-stage') || {}).children || []) : [].slice.call(box.querySelectorAll('.pv-card, .pv-steps li, .pv-ind'));
       fx.forEach(function (el, k) { el.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: PHONE.matches ? 0 : Math.min(k, 8) * 18, easing: 'ease-out', fill: 'backwards' }); });

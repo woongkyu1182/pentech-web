@@ -3603,3 +3603,21 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
   .procview .pv-tabs-m.n1 button { flex: 0 0 auto; padding-left: 26px; padding-right: 26px; cursor: default; }
   .procview .pv-tabs-m.n1 + .pv-stage { border-top-right-radius: 22px; }
 }
+
+/* 휴대폰 루프가드(시안) — 선택된 책갈피 바닥에 짧은 남색 선: 폭은 아래 '1차 공정 | 하도 도포' 정도(138px), 좁은 화면에선 양쪽 12px 이상 비움 */
+@media (max-width: 760px) {
+  .procview.pc-card .pv-tabs-m button[aria-selected="true"]::after { content: ""; position: absolute; left: 50%; bottom: 2px; width: min(138px, calc(100% - 24px)); height: 3px; border-radius: 99px; background: #171c61; transform: translateX(-50%); }
+  .procview.pc-card .pv-tabs-m.sw button[aria-selected="true"]::after { animation: pvTabLine .3s cubic-bezier(.3,.7,.2,1); }
+}
+@keyframes pvTabLine { from { transform: translateX(-50%) scaleX(.3); opacity: 0; } to { transform: translateX(-50%) scaleX(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .procview.pc-card .pv-tabs-m.sw button[aria-selected="true"]::after { animation: none; } }
+
+/* PC 루프가드 — 남색 진행 막대를 리스트 오른쪽(사진 쪽)으로, 선택된 책갈피 바닥에 짧은 남색 선 (휴대폰과 같은 모양) */
+@media (min-width: 981px) {
+  .procview.pc-card .pv-ind { box-shadow: inset -4px 0 0 #171c61; }
+  .procview.pc-card .pv-steps li.past > button { box-shadow: inset -4px 0 0 #171c61; }
+  .procview.pc-card .pv-steps li > button::after { right: 20px; }
+  .procview.pc-card .pv-tabs:not(.pv-tabs-m) button[aria-selected="true"]::after { content: ""; position: absolute; left: 50%; bottom: 2px; width: min(120px, calc(100% - 32px)); height: 3px; border-radius: 99px; background: #171c61; transform: translateX(-50%); }
+  .procview.pc-card .pv-tabs.sw:not(.pv-tabs-m) button[aria-selected="true"]::after { animation: pvTabLine .3s cubic-bezier(.3,.7,.2,1); }
+}
+@media (min-width: 981px) and (prefers-reduced-motion: reduce) { .procview.pc-card .pv-tabs.sw:not(.pv-tabs-m) button[aria-selected="true"]::after { animation: none; } }

@@ -69,6 +69,15 @@ function initHero() {
 
   ticks.forEach(function (b, j) { b.addEventListener('click', function () { user(j); }); });
   vp.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') { e.preventDefault(); user(i - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); user(i + 1); } });
+  // 아무 곳에도 초점이 없을 때(본문)도: 첫 화면 슬라이드가 화면의 절반 이상을 차지하면 ← → 로 넘김 (입력칸 · 크게 보기 창에서는 그대로)
+  document.addEventListener('keydown', function (e) {
+    if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+    if (e.target !== document.body && e.target !== document.documentElement) return;
+    if (document.querySelector('.modal.open')) return;
+    var r = vp.getBoundingClientRect(), vis = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+    if (vis < innerHeight * 0.5 && vis < r.height * 0.5) return;
+    e.preventDefault(); user(i + (e.key === 'ArrowRight' ? 1 : -1));
+  });
   vp.addEventListener('mouseenter', function () { hover = true; });
   vp.addEventListener('mouseleave', function () { hover = false; });
 
