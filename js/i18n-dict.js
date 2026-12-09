@@ -1,5 +1,12 @@
 /* 영어 문구 (한국어 문장 → 영어). 자동 생성 */
 window.EN_DICT = {
+"이벤트": "Event",
+"회사 소개": "About us",
+"AI 외벽 진단": "AI facade inspection",
+"외벽 전용 설계": "Built for facades",
+"특허 · 인증": "Patents and certifications",
+"전문 공법": "Specialist methods",
+"협약사": "Partner firms",
 "시공 완료": "Completed",
 "갈라진 틈에 백업제를 채우고 퍼티로 메워, 균열을 먼저 막고 벽면을 평평하게 고릅니다.": "Backer material fills the cracks and putty smooths them over, sealing the cracks first and leveling the wall.",
 "벽면에 하도를 발라, 위에 올릴 도막과 시트가 외벽에 단단히 붙도록 바탕을 만듭니다.": "A primer goes on the wall so the coatings and sheet above bond firmly to the facade.",

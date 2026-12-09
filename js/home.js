@@ -56,14 +56,26 @@ function initHero() {
   if (!vp || !slides.length) return;
   var n = slides.length, i = 0, timer = null, startX = 0, startY = 0, dx = 0, drag = false, moved = false, hover = false;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 휴대폰: 아래 오른쪽 '1 / 4' 번호 + 지금 화면 막대가 차오르면(7초) 다음 화면으로. 손가락을 대고 있는 동안은 멈춤
+  var PH = window.matchMedia('(max-width: 760px)');
+  var count = document.createElement('div'); count.className = 'hero-count'; count.setAttribute('aria-hidden', 'true');
+  count.innerHTML = '<b>1</b> / ' + n; vp.appendChild(count);
+  var tickBox = $('.hero-ticks');
+  if (tickBox) tickBox.addEventListener('animationend', function (e) { if (e.animationName === 'heroFill' && PH.matches && !reduce) go(i + 1); });
+  function hold(on) { vp.classList.toggle('hold', on); }
+  vp.addEventListener('touchstart', function () { hold(true); }, { passive: true });
+  vp.addEventListener('touchend', function () { hold(false); });
+  vp.addEventListener('touchcancel', function () { hold(false); });
 
   function go(k) {
     i = (k + n) % n;
     track.style.transition = ''; track.style.transform = 'translateX(' + (-i * 100) + '%)';
-    ticks.forEach(function (b, j) { b.classList.toggle('on', j === i); b.setAttribute('aria-selected', j === i); });
+    ticks.forEach(function (b, j) { b.classList.remove('on'); b.setAttribute('aria-selected', j === i); });
+    if (ticks[i]) { void ticks[i].offsetWidth; ticks[i].classList.add('on'); }   // 막대 차오름을 처음부터 다시
+    count.firstChild.textContent = i + 1;
     slides.forEach(function (s, j) { s.classList.toggle('active', j === i); if ('inert' in s) s.inert = j !== i; });
   }
-  function play() { stop(); if (!reduce) timer = setInterval(function () { if (!hover && !drag && !document.hidden) go(i + 1); }, 7000); }
+  function play() { stop(); if (!reduce) timer = setInterval(function () { if (!hover && !drag && !document.hidden && !PH.matches) go(i + 1); }, 7000); }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
   function user(k) { go(k); play(); }
 
