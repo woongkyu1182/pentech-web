@@ -92,16 +92,22 @@ function initHero() {
   }
   setScale(); window.addEventListener('resize', setScale);
   fitEv(); window.addEventListener('resize', fitEv); window.addEventListener('load', fitEv);
-  // PC: 1번 배너 제목(에어레카 프로젝트 50)을 2 ~ 4번 배너 제목과 같은 높이에 (글 묶음을 위아래로 옮김, 2027은 제목 위에 붙어 함께 이동)
+  // PC: 1번 배너 제목 두 줄(2027 / 에어레카 프로젝트 50)을 2 ~ 4번 배너 제목 두 줄과 같은 높이에 (글 묶음을 위아래로 옮김, 2027은 제목 위에 붙어 함께 이동)
   function alignS1() {
     var c1 = document.querySelector('.hero-50'), other = document.querySelector('.hero-card:not(.hero-50)');
     if (!c1 || !other) return;
     var copy = c1.querySelector('.hero-copy');
-    copy.style.setProperty('--s1-shift', '0px');
+    copy.style.setProperty('--s1-shift', '0px'); copy.style.setProperty('--s1-line', '0px');
     if (!window.matchMedia('(min-width: 981px)').matches) return;
-    var t1 = c1.querySelector('.hero-words').getBoundingClientRect().top - c1.getBoundingClientRect().top;
-    var t2 = other.querySelector('.hero-words').getBoundingClientRect().top - other.getBoundingClientRect().top;
-    copy.style.setProperty('--s1-shift', Math.round(t2 - t1) + 'px');
+    var first = c1.querySelector('.ev-year') || c1.querySelector('.hero-words'); // 2027이 제목 첫 줄
+    var ch = c1.querySelector('.ev-chips'), st = other.querySelector('.hero-stats');
+    var top = function (el, card) { return el.getBoundingClientRect().top - card.getBoundingClientRect().top; };
+    var shift = 0, line = 0;
+    // 숫자 줄 간격을 먼저 맞추면 글 묶음 높이가 바뀌므로 두 번 반복해 제목 · 숫자 줄을 모두 맞춤
+    for (var k = 0; k < 2; k++) {
+      if (ch && st) { line += Math.round(top(st, other) - top(ch, c1)); copy.style.setProperty('--s1-line', line + 'px'); }
+      shift += Math.round(top(other.querySelector('.hero-words'), other) - top(first, c1)); copy.style.setProperty('--s1-shift', shift + 'px');
+    }
   }
   alignS1(); window.addEventListener('resize', alignS1); window.addEventListener('load', alignS1);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignS1);

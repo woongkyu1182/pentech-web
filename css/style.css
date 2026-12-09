@@ -4517,3 +4517,12 @@ body[data-page="home"] .hero .hero-card.hero-50 .ev-year { margin: 0 0 10px; fon
   body[data-page="home"] .hero .hero-card.hero-50 .hero-copy { transform: translateY(var(--s1-shift, 0px)); }
   body[data-page="home"] .hero .hero-card.hero-50 .ev-year { line-height: 1; margin-bottom: calc(6px * var(--hs)); }
 }
+/* PC 메인 1번 배너: 제목을 두 줄로 — 1줄 2027, 2줄 에어레카 프로젝트 50 (2027도 제목과 같은 글씨 · 크기 · 줄 높이)
+   → 2 ~ 4번 배너처럼 '제목 두 줄 + 설명 두 줄 + 숫자 줄' 구조가 되어 제목 · 숫자 줄 높이가 함께 맞음 */
+@media (min-width: 981px) {
+  body[data-page="home"] .hero .hero-card.hero-50 .ev-year { margin: 0; font-size: min(calc(58px * var(--hs)), calc(var(--ev-max, 520px) / 8.5)); font-weight: 700; line-height: 1.16; letter-spacing: -.05em; color: #fff; }
+  html[lang="en"] body[data-page="home"] .hero .hero-card.hero-50 .ev-year { font-size: min(calc(47.5px * var(--hs)), calc(var(--ev-max, 520px) / 10.5)); }
+}
+@media (min-width: 981px) {
+  body[data-page="home"] .hero .hero-card.hero-50 .ev-chips { margin-top: calc(40px * var(--hr) + var(--s1-line, 0px)); }
+}
