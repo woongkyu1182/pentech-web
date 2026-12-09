@@ -82,6 +82,15 @@ function initHero() {
     var w = evChip.getBoundingClientRect().right - evBtn.getBoundingClientRect().left;
     if (w > evBtn.offsetWidth && w + 10 + evPlay.offsetWidth <= max) evBtn.style.width = Math.round(w) + 'px';
   }
+  // PC 메인 배너 배율(--hs): 1440 × 900 화면을 1로 두고, 폭 · 높이 비율 중 작은 값. 0.85 ~ 1.2배 (1920 × 1080 에서 멈춤)
+  // 배너 안 글씨 · 간격 · 버튼, 아래 바로가기 상자가 모두 이 배율 하나로 함께 커지고 줄어듦 (css 'PC 메인 배율')
+  function setScale() {
+    var s = Math.min(window.innerWidth / 1440, window.innerHeight / 900);
+    document.documentElement.style.setProperty('--hs', Math.max(.85, Math.min(1.2, s)).toFixed(4));
+    // --hr: 간격 · 바로가기 상자용 배율(최소 0.6). 글씨는 0.85배 아래로 안 줄지만, 낮은 화면에서는 간격을 더 줄여 첫 화면에 맞춤
+    document.documentElement.style.setProperty('--hr', Math.max(.6, Math.min(1.2, s)).toFixed(4));
+  }
+  setScale(); window.addEventListener('resize', setScale);
   fitEv(); window.addEventListener('resize', fitEv); window.addEventListener('load', fitEv);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitEv);
   new MutationObserver(fitEv).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });   // 영어로 바꾸면 칩 길이가 바뀜

@@ -4435,3 +4435,80 @@ body[data-page="home"] .hero .hero-card.hero-50 .ev-year { margin: 0 0 10px; fon
   body[data-page="home"] .hero .hero-card.hero-50 .ev-chips li,
   body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats li { align-items: flex-start; text-align: left; }
 }
+
+/* PC 메인(981px 이상): 어떤 PC 화면에서도 '배너 + 바로가기 상자'만 첫 화면에 딱 맞게
+   - 상자 높이는 화면 높이에 비례(112 ~ 170px), 안의 동그라미 · 글씨도 상자 높이에 비례
+   - 배너 높이 = 화면 − 머리글 − 상자 − 여백, 최소 높이 제한 없앰(낮은 노트북에서도 상자가 잘리지 않게)
+   - 배너 안 글씨 · 간격은 화면이 낮으면 함께 줄어듦 (넓고 높은 화면에서는 지금 크기 그대로) */
+@media (min-width: 981px) {
+  body[data-page="home"] { --hq-h: clamp(112px, 19svh, 170px); }
+  body[data-page="home"] .hero .hero-card { height: calc(100svh - var(--head-h) - var(--hq-h) - 12px); min-height: 330px; }
+  .hero-quick .hq-ic { width: calc(var(--hq-h) * .45); height: calc(var(--hq-h) * .45); margin-bottom: calc(var(--hq-h) * .07); }
+  .hero-quick .hq-ic img { height: calc(var(--hq-h) * .225); }
+  .hero-quick .hq-two img { height: calc(var(--hq-h) * .16); }
+  .hero-quick .hq-ic svg { width: calc(var(--hq-h) * .2); height: calc(var(--hq-h) * .2); }
+  .hero-quick b { font-size: clamp(14.5px, calc(var(--hq-h) * .1), 17px); }
+  .hero-quick small { font-size: clamp(12px, calc(var(--hq-h) * .08), 13.5px); margin-top: calc(var(--hq-h) * .015); }
+
+  body[data-page="home"] .hero .hero-card.hero-50 .hero-words, body[data-page="home"] .hero .hero-card.hero-1 .hero-words,
+  body[data-page="home"] .hero .hero-card.hero-2 .hero-words, body[data-page="home"] .hero .hero-card.hero-3 .hero-words { font-size: min(clamp(40px, 4.05vw, 68px), 7.2svh); }
+  html[lang="en"] body[data-page="home"] .hero .hero-card.hero-50 .hero-words, html[lang="en"] body[data-page="home"] .hero .hero-card.hero-1 .hero-words,
+  html[lang="en"] body[data-page="home"] .hero .hero-card.hero-2 .hero-words, html[lang="en"] body[data-page="home"] .hero .hero-card.hero-3 .hero-words { font-size: min(clamp(34px, 3.3vw, 56px), 6svh); }
+  body[data-page="home"] .hero .hero-card .lead { font-size: min(20px, 2.6svh); margin-top: min(26px, 2.8svh); }
+  body[data-page="home"] .hero .hero-card.hero-50 .ev-year { font-size: min(clamp(24px, 2.1vw, 36px), 3.8svh); margin-bottom: min(10px, 1.1svh); }
+  body[data-page="home"] .hero .hero-card.hero-50 .ev-chips, body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats { margin-top: min(40px, 4.2svh); padding-top: min(22px, 2.4svh); }
+  body[data-page="home"] .hero .hero-card.hero-50 .ev-chips li b, body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats b { font-size: min(clamp(22px, 2vw, 34px), 4.2svh); }
+  body[data-page="home"] .hero .hero-card.hero-50 .ev-chips li span, body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats span { font-size: min(clamp(14.5px, 1.11vw, 17px), 2.2svh); margin-top: min(6px, .7svh); }
+  body[data-page="home"] .hero-ticks { bottom: min(28px, 3svh); }
+}
+
+/* PC 메인 배율(981px 이상): 1440 × 900에서 다듬은 배너 구성을 어느 화면에서나 같은 비율로.
+   --hs = min(화면 폭 ÷ 1440, 화면 높이 ÷ 900), 0.85 ~ 1.2배 (home.js). 아래 크기는 모두 1440 × 900 기준값 × --hs */
+:root { --hs: 1; }
+@media (min-width: 981px) {
+  body[data-page="home"] { --hq-h: calc(170px * var(--hs)); --hm: calc(86px * var(--hs)); }
+  body[data-page="home"] .hero .hero-copy { left: var(--hm); right: var(--hm); }
+  body[data-page="home"] .hero-ticks { right: var(--hm); bottom: calc(28px * var(--hs)); gap: calc(8px * var(--hs)); }
+  body[data-page="home"] .hero-ticks button { width: calc(36px * var(--hs)); }
+  body[data-page="home"] .hero-ticks button.on { width: calc(64px * var(--hs)); }
+
+  body[data-page="home"] .hero .hero-card.hero-50 .hero-words, body[data-page="home"] .hero .hero-card.hero-1 .hero-words,
+  body[data-page="home"] .hero .hero-card.hero-2 .hero-words, body[data-page="home"] .hero .hero-card.hero-3 .hero-words { font-size: calc(58px * var(--hs)); }
+  html[lang="en"] body[data-page="home"] .hero .hero-card.hero-50 .hero-words, html[lang="en"] body[data-page="home"] .hero .hero-card.hero-1 .hero-words,
+  html[lang="en"] body[data-page="home"] .hero .hero-card.hero-2 .hero-words, html[lang="en"] body[data-page="home"] .hero .hero-card.hero-3 .hero-words { font-size: calc(47.5px * var(--hs)); }
+  body[data-page="home"] .hero .hero-card.hero-50 .ev-year { font-size: calc(30px * var(--hs)); margin-bottom: calc(10px * var(--hs)); }
+  body[data-page="home"] .hero .hero-card .lead { font-size: calc(20px * var(--hs)); margin-top: calc(26px * var(--hs)); max-width: calc(640px * var(--hs)); }
+  body[data-page="home"] .hero .hero-card.hero-50 .lead { max-width: min(var(--ev-max, 520px), calc(520px * var(--hs))); }
+  body[data-page="home"] .hero .hero-card .hero-copy > :not(.hero-stats) { max-width: calc(1000px * var(--hs)); }
+
+  body[data-page="home"] .hero .hero-card.hero-50 .ev-chips, body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats { margin-top: calc(40px * var(--hs)); padding-top: calc(22px * var(--hs)); }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats { width: min(100%, calc(680px * var(--hs))); }
+  body[data-page="home"] .hero .hero-card.hero-50 .ev-chips li { padding: 0 calc(23px * var(--hs)); }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats li { padding: 0 calc(28px * var(--hs)); }
+  body[data-page="home"] .hero .hero-card.hero-50 .ev-chips li:first-child, body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats li:first-child { padding-left: 0; }
+  body[data-page="home"] .hero .hero-card.hero-50 .ev-chips li b, body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats b { font-size: calc(28.8px * var(--hs)); }
+  body[data-page="home"] .hero .hero-card.hero-50 .ev-chips li span, body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats span { font-size: calc(16px * var(--hs)); margin-top: calc(6px * var(--hs)); }
+
+  .hero-50 .ev-play { left: calc(var(--thumb-l, 60%) + 20px * var(--hs)); bottom: calc(var(--thumb-b, 30%) + 20px * var(--hs)); }
+  .hero-50 .ev-play-ic { width: calc(56px * var(--hs)); height: calc(56px * var(--hs)); }
+  .hero-50 .ev-play-ic::before { margin-left: calc(4px * var(--hs)); border-width: calc(8px * var(--hs)) 0 calc(8px * var(--hs)) calc(14px * var(--hs)); }
+  body[data-page="home"] .hero .hero-card .hero-tag { top: calc(24px * var(--hs)); right: calc(24px * var(--hs)); height: calc(34px * var(--hs)); padding: 0 calc(15px * var(--hs)); font-size: calc(14.5px * var(--hs)); }
+
+  .hero-quick b { font-size: calc(var(--hq-h) * .1); }
+  .hero-quick small { font-size: calc(var(--hq-h) * .08); }
+}
+/* PC 메인 배율 보완: 낮은 화면(배율 0.85 미만)에서는 글씨는 0.85배로 두고 간격 · 바로가기 상자만 더 줄임(--hr).
+   1번 배너 제목은 출범식 사진 앞에서 멈추도록 사진 전까지 폭(--ev-max)에 맞춰 상한 */
+:root { --hr: 1; }
+@media (min-width: 981px) {
+  body[data-page="home"] { --hq-h: calc(170px * var(--hr)); }
+  body[data-page="home"] .hero .hero-card .lead { margin-top: calc(26px * var(--hr)); }
+  body[data-page="home"] .hero .hero-card.hero-50 .ev-year { margin-bottom: calc(10px * var(--hr)); }
+  body[data-page="home"] .hero .hero-card.hero-50 .ev-chips, body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats { margin-top: calc(40px * var(--hr)); padding-top: calc(22px * var(--hr)); }
+  body[data-page="home"] .hero-ticks { bottom: calc(28px * var(--hr)); }
+  .hero-quick .hq-ic { width: calc(var(--hq-h) * .45); height: calc(var(--hq-h) * .45); }
+  .hero-quick b { font-size: max(14px, calc(var(--hq-h) * .1)); }
+  .hero-quick small { font-size: max(12px, calc(var(--hq-h) * .08)); }
+  body[data-page="home"] .hero .hero-card.hero-50 .hero-words { font-size: min(calc(58px * var(--hs)), calc(var(--ev-max, 520px) / 8.5)); }
+  html[lang="en"] body[data-page="home"] .hero .hero-card.hero-50 .hero-words { font-size: min(calc(47.5px * var(--hs)), calc(var(--ev-max, 520px) / 10.5)); }
+}
