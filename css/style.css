@@ -4533,3 +4533,9 @@ body[data-page="home"] .hero .hero-card.hero-50 .ev-year { margin: 0 0 10px; fon
   body[data-page="home"] .hero-viewport, body[data-page="home"] .hero .hero-card { border-radius: 24px; }
   .hero-quick { margin-left: 12px; margin-right: 12px; border-radius: 24px; }
 }
+
+/* PC 메인(981px 이상): 이벤트 꼬리표 노란색 채도 · 밝기 각 +5% (#efc04e → #f5ca61, #eba41c → #f3af2e, #e38a1e → #ec962f) · 진행 막대를 배너 아래 가운데로 */
+@media (min-width: 981px) {
+  body[data-page="home"] .hero .hero-card .hero-tag-ev { background: linear-gradient(135deg, #f5ca61 0%, #f3af2e 50%, #ec962f 100%); }
+  body[data-page="home"] .hero-ticks { left: 50%; right: auto; transform: translateX(-50%); }
+}
