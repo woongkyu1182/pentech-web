@@ -71,8 +71,14 @@ function initHero() {
     var cr = ev50.getBoundingClientRect(); if (!cr.width) return;
     var IW = 2560, IH = 1600, sc = Math.max(cr.width / IW, cr.height / IH);   // background-size: cover, 가로 가운데
     var photo = cr.width / 2 - (0.5 - 0.425) * IW * sc;   // 카드 왼쪽에서 사진 시작까지
-    var left = evBtn.getBoundingClientRect().left - cr.left, max = Math.max(240, Math.round(photo - left - 18));
+    var left = evChip.parentNode.getBoundingClientRect().left - cr.left, max = Math.max(240, Math.round(photo - left - 18));
     ev50.style.setProperty('--ev-max', max + 'px');
+    // 재생 버튼: 배경 그림 속 썸네일(그림 가로 1086 ~ 2416, 세로 552 ~ 1118 / 2560 × 1600) 왼쪽 아래 모서리 좌표
+    var ox = (cr.width - IW * sc) / 2, oy = (cr.height - IH * sc) * 0.52;
+    ev50.style.setProperty('--thumb-l', Math.round(ox + 1086 * sc) + 'px');
+    ev50.style.setProperty('--thumb-b', Math.round(cr.height - (oy + 1118 * sc)) + 'px');
+    ev50.style.setProperty('--thumb-h', Math.round((1118 - 552) * sc) + 'px');
+    if (!evBtn.offsetWidth) return;   // PC는 버튼 없음
     var w = evChip.getBoundingClientRect().right - evBtn.getBoundingClientRect().left;
     if (w > evBtn.offsetWidth && w + 10 + evPlay.offsetWidth <= max) evBtn.style.width = Math.round(w) + 'px';
   }
