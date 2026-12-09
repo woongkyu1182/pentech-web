@@ -61,7 +61,27 @@ function initHero() {
   var count = document.createElement('div'); count.className = 'hero-count'; count.setAttribute('aria-hidden', 'true');
   count.innerHTML = '<b>1</b> / ' + n; vp.appendChild(count);
   var tickBox = $('.hero-ticks');
-  if (tickBox) tickBox.addEventListener('animationend', function (e) { if (e.animationName === 'heroFill' && PH.matches && !reduce) go(i + 1); });
+  // PC 1번 배너: 칩 · 버튼이 오른쪽 사진(배경 그림 가로 42.5% 지점부터)에 닿지 않게 폭 제한,
+  // '무료 진단 신청하기' 오른쪽 끝을 위 '1차 서비스 무료' 칩 오른쪽 끝에 맞춤 (그러면 사진에 닿을 때는 맞추지 않음)
+  var ev50 = $('.hero-50'), evBtn = $('.hero-50 .btn-ev'), evPlay = $('.hero-50 .btn-play'), evChip = $$('.hero-50 .ev-chips li')[1], PCW = window.matchMedia('(min-width: 981px)');
+  function fitEv() {
+    if (!ev50 || !evBtn || !evChip) return;
+    evBtn.style.width = ''; ev50.style.removeProperty('--ev-max');
+    if (!PCW.matches) return;
+    var cr = ev50.getBoundingClientRect(); if (!cr.width) return;
+    var IW = 2560, IH = 1600, sc = Math.max(cr.width / IW, cr.height / IH);   // background-size: cover, 가로 가운데
+    var photo = cr.width / 2 - (0.5 - 0.425) * IW * sc;   // 카드 왼쪽에서 사진 시작까지
+    var left = evBtn.getBoundingClientRect().left - cr.left, max = Math.max(240, Math.round(photo - left - 18));
+    ev50.style.setProperty('--ev-max', max + 'px');
+    var w = evChip.getBoundingClientRect().right - evBtn.getBoundingClientRect().left;
+    if (w > evBtn.offsetWidth && w + 10 + evPlay.offsetWidth <= max) evBtn.style.width = Math.round(w) + 'px';
+  }
+  fitEv(); window.addEventListener('resize', fitEv); window.addEventListener('load', fitEv);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitEv);
+  new MutationObserver(fitEv).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });   // 영어로 바꾸면 칩 길이가 바뀜
+  // 휴대폰 · PC: 지금 막대가 다 차면(7초) 다음 화면. 태블릿은 예전처럼 7초 타이머
+  var FILL = window.matchMedia('(max-width: 760px), (min-width: 981px)');
+  if (tickBox) tickBox.addEventListener('animationend', function (e) { if (e.animationName === 'heroFill' && FILL.matches && !reduce) go(i + 1); });
   function hold(on) { vp.classList.toggle('hold', on); }
   vp.addEventListener('touchstart', function () { hold(true); }, { passive: true });
   vp.addEventListener('touchend', function () { hold(false); });
@@ -76,7 +96,7 @@ function initHero() {
     slides.forEach(function (s, j) { s.classList.toggle('active', j === i); if ('inert' in s) s.inert = j !== i; });
     if (heroSec) heroSec.classList.toggle('hero-wide', slides[i].classList.contains('hero-1'));   // 휴대폰: 2번 배너일 때만 화면 끝까지 꽉 채움
   }
-  function play() { stop(); if (!reduce) timer = setInterval(function () { if (!hover && !drag && !document.hidden && !PH.matches) go(i + 1); }, 7000); }
+  function play() { stop(); if (!reduce) timer = setInterval(function () { if (!hover && !drag && !document.hidden && !FILL.matches) go(i + 1); }, 7000); }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
   function user(k) { go(k); play(); }
 
@@ -91,8 +111,8 @@ function initHero() {
     if (vis < innerHeight * 0.5 && vis < r.height * 0.5) return;
     e.preventDefault(); user(i + (e.key === 'ArrowRight' ? 1 : -1));
   });
-  vp.addEventListener('mouseenter', function () { hover = true; });
-  vp.addEventListener('mouseleave', function () { hover = false; });
+  vp.addEventListener('mouseenter', function () { hover = true; hold(true); });   // PC: 마우스를 올려 두면 막대 차오름도 멈춤
+  vp.addEventListener('mouseleave', function () { hover = false; hold(false); });
 
   // 끌어서 넘기기 (마우스 · 터치 · 펜). 세로 스크롤은 그대로 두고 가로로 끌 때만 반응
   vp.addEventListener('pointerdown', function (e) {

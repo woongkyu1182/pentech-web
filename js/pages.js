@@ -18,12 +18,13 @@ function initCases() {
   bar.innerHTML = cats.map(function (c) {
     var n = c === 'all' ? VIDEOS.length : VIDEOS.filter(function (v) { return v[0] === c; }).length;
     var name = c === 'all' ? '전체' : VIDEO_CATS[c].split(' (')[0];
-    // 휴대폰(760px 이하)에서 두 줄로 보여 줄 이름 (한국어만. PC · 영어는 원래 이름)
-    var mob = window.LANG !== 'en' && c === 'wall' ? '외벽<br>보수 · 방수' : '';
+    // 휴대폰(760px 이하) 목차 바에 보여 줄 짧은 이름 (네 칸이 한 줄에 다 들어가게. PC는 원래 이름)
+    var mob = (window.LANG === 'en' ? { all: 'All', roof: 'Roofing', wall: 'Walls', floor: 'Flooring' } : { all: '전체', roof: '지붕 방수', wall: '외벽 보수', floor: '바닥재' })[c];
     return '<button class="chip' + (mob ? ' has-m' : '') + '" aria-pressed="false" data-cat="' + c + '"><span class="cn">' + name + '</span>' +
       (mob ? '<b class="cn-m" aria-hidden="true">' + mob + '</b>' : '') + '<span class="n">' + n + '</span></button>';
   }).join('');
-  function render(cat) {
+  var FOLD = 3;
+  function render(cat, fold) {
     $$('.chip', bar).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-cat') === cat); });
     var groups = [];
     VIDEOS.forEach(function (v) {
@@ -32,25 +33,101 @@ function initCases() {
       if (!g) { g = { key: key, cat: v[0], name: v[1], ids: [] }; groups.push(g); }
       g.ids.push(v[2]);
     });
-    box.innerHTML = groups.map(function (g) {
-      return '<section class="vgroup"><div class="vgroup-head"><h2>' + esc(g.name) + '</h2><span>' + esc(VIDEO_CATS[g.cat]) + ' · ' + g.ids.length + '편</span></div>' +
-        '<div class="vgrid">' + g.ids.map(function (id) { return vcard(id); }).join('') + '</div></section>';
+    // 공법별로 묶음: '루프가드 | 지붕방수' 부제목 아래에 세부 묶음(이름 + 영상들). 세부 묶음이 하나뿐인 공법은 세부 제목 없이 영상만
+    var FLOOR_TECH = { '주차장 (펜터가드)': 'penter', '로드가드 (관급)': 'road', '도막형 바닥재 (스텐실)': 'road', '폴리우레아 (관급)': 'poly' };
+    var SUB_NAME = { '로드가드 (관급)': '미끄럼방지 포장 (관급)' };
+    var methods = [];
+    groups.forEach(function (g) {
+      var tid = g.cat === 'floor' ? (FLOOR_TECH[g.name] || 'penter') : g.cat;
+      var m = methods.filter(function (x) { return x.id === tid; })[0];
+      if (!m) { m = { id: tid, t: TECH.filter(function (t) { return t.id === tid; })[0], groups: [] }; methods.push(m); }
+      m.groups.push(g);
+    });
+    box.innerHTML = methods.map(function (m) {
+      var n = m.groups.reduce(function (k, g) { return k + g.ids.length; }, 0), one = m.groups.length === 1;
+      var no = ('0' + (TECH.indexOf(m.t) + 1)).slice(-2);
+      return '<section class="vmethod" data-cat="' + m.groups[0].cat + '" id="vm-' + m.id + '"><div class="vmethod-head"><span class="vm-no" aria-hidden="true">' + no + '</span>' +
+        '<h2><b>' + esc(m.t.name) + '</b><span class="sep" aria-hidden="true"></span><span>' + esc(m.t.area) + '</span><span class="vm-n">' + n + '편</span></h2>' +
+        '</div>' +
+        m.groups.map(function (g) {
+          return '<div class="vgroup">' + (one ? '' : '<div class="vgroup-head"><h3>' + esc(SUB_NAME[g.name] || g.name) + '</h3><span>' + g.ids.length + '편</span></div>') +
+            '<div class="vgrid">' + g.ids.map(function (id, i) { return fold && i >= FOLD ? vcard(id).replace('<a class="vcard"', '<a class="vcard vfold"') : vcard(id); }).join('') + '</div>' +
+            (fold && g.ids.length > FOLD ? '<button type="button" class="vmore" aria-expanded="false"><span>더 보기</span> <b>+' + (g.ids.length - FOLD) + '</b></button>' : '') + '</div>';
+        }).join('') +
+        '<a class="vmethod-more" href="tech.html?id=' + m.id + '"><span><b>' + esc(m.t.name) + '</b> <span>공법 자세히 보기</span></span><span class="arr" aria-hidden="true">→</span></a></section>';
     }).join('');
   }
+  // 분류 바 — PC: 목차처럼 영상은 늘 전부 보이고, 누르면 그 공법으로 내려감 + 스크롤하면 지금 공법 표시
+  //          휴대폰: 거르기 — 누른 분류의 영상만 보이고(밑줄은 누른 항목에 고정), 세부 묶음마다 3편 + 더 보기
+  var PH = window.matchMedia('(max-width: 760px)');
+  var head = $('.head'), title = $('.cases-title');
+  var stick = bar.closest('.toc') || bar;   // 머리글 아래에 붙는 목차 띠
+  var cur = 'all';
+  function offset() { return (head ? head.getBoundingClientRect().bottom : 0) + (getComputedStyle(stick).position === 'sticky' ? stick.offsetHeight : 0) + 16; }
+  function target(c) { return c === 'all' || PH.matches ? title : $('.vmethod[data-cat="' + c + '"]', box); }
+  // 지금 분류 밑줄: 하나의 막대가 누른(또는 지금 보는) 칸으로 미끄러져 감 (PC · 휴대폰 같음)
+  var ind = document.createElement('span'); ind.className = 'cases-ind'; ind.setAttribute('aria-hidden', 'true'); bar.appendChild(ind);
+  function placeInd() {
+    var on = $('.chip[aria-pressed="true"]', bar); if (!on || !on.offsetWidth) return;
+    ind.style.width = on.offsetWidth + 'px';
+    ind.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+    if (!ind.classList.contains('ready')) requestAnimationFrame(function () { requestAnimationFrame(function () { ind.classList.add('ready'); }); });   // 처음 자리 잡을 때는 미끄러지지 않게
+  }
+  window.addEventListener('resize', function () { ind.classList.remove('ready'); placeInd(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeInd);
+  function mark(c) { $$('.chip', bar).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-cat') === c); }); placeInd(); }
+  function draw() { if (PH.matches) render(cur, true); else render('all', false); mark(cur); }   // 휴대폰: 어느 분류든 세부 묶음마다 3편 + 더 보기
+  var lock = false, idle; function unlock() { lock = false; spy(); }
+  function scrollTo(c, smooth) {
+    var t = target(c); if (!t) return;
+    var top = Math.max(0, t.getBoundingClientRect().top + window.scrollY - offset());
+    if (PH.matches && window.scrollY < top) return;   // 휴대폰: 이미 목록 위쪽에 있으면 그대로 (괜히 내려가지 않게)
+    lock = true; clearTimeout(idle); idle = setTimeout(unlock, 400);
+    window.scrollTo({ top: top, behavior: smooth ? 'smooth' : 'auto' });
+  }
+  // 휴대폰: 분류를 바꾸면 목록이 옆 페이지로 넘어가듯 밀려남 (오른쪽 분류 → 왼쪽으로, 왼쪽 분류 → 오른쪽으로)
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)'), sliding = null;
+  function slide(c, smooth) {
+    var dir = cats.indexOf(c) > cats.indexOf(cur) ? 1 : -1, list = box.parentNode;
+    mark(c); if (sliding) { sliding.cancel(); sliding = null; }
+    var out = list.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateX(' + (-dir * 28) + '%)', opacity: 0 }], { duration: 160, easing: 'cubic-bezier(.4,0,1,1)' });
+    sliding = out;
+    out.onfinish = function () {
+      cur = c; draw(); scrollTo(c, false);
+      sliding = list.animate([{ transform: 'translateX(' + (dir * 28) + '%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      sliding.onfinish = function () { sliding = null; };
+    };
+  }
+  function choose(c, smooth) {
+    if (smooth && PH.matches && c !== cur && list0.animate && !RM.matches) { slide(c, smooth); return; }
+    cur = c; draw(); scrollTo(c, smooth);
+  }
+  var list0 = box.parentNode;
   bar.addEventListener('click', function (e) {
     var b = e.target.closest('.chip'); if (!b) return;
-    var c = b.getAttribute('data-cat'); render(c);
+    var c = b.getAttribute('data-cat'); choose(c, true);
     history.replaceState(null, '', c === 'all' ? 'cases.html' : '#' + c);
   });
-  // 주소 끝의 #roof · #wall · #floor 를 읽어서 목록을 거른다. 메뉴를 같은 페이지에서 눌러도(hashchange) 바뀐다.
-  function fromHash(scroll) {
-    var h = location.hash.slice(1), c = cats.indexOf(h) > 0 ? h : 'all';
-    render(c);
-    if (scroll && cats.indexOf(h) > 0) bar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // 휴대폰 '전체'의 더 보기: 그 묶음의 나머지 영상을 펼침
+  box.addEventListener('click', function (e) {
+    var m = e.target.closest('.vmore'); if (!m) return;
+    $$('.vfold', m.parentNode).forEach(function (v) { v.classList.remove('vfold'); });
+    m.remove();
+  });
+  function spy() {
+    if (PH.matches) return;   // 휴대폰은 누른 항목에 고정
+    if (lock) { clearTimeout(idle); idle = setTimeout(unlock, 160); return; }   // 바를 눌러 내려가는 동안은 표시 고정, 스크롤이 멈추면 풀림
+    var y = offset() + 8, c = 'all';
+    $$('.vmethod', box).forEach(function (m) { if (m.getBoundingClientRect().top <= y) c = m.getAttribute('data-cat'); });
+    cur = c; mark(c);
   }
+  window.addEventListener('scroll', spy, { passive: true });
+  if (PH.addEventListener) PH.addEventListener('change', draw); else if (PH.addListener) PH.addListener(draw);
+  // 주소 끝 #roof · #wall · #floor (메뉴 · 공법 페이지에서 들어올 때): PC 는 그 공법으로 이동, 휴대폰은 그 분류만
+  function fromHash(smooth) { var h = location.hash.slice(1); if (cats.indexOf(h) > 0) choose(h, smooth); else { draw(); spy(); } }
   window.addEventListener('hashchange', function () { fromHash(true); });
-  fromHash(false);
-  if (cats.indexOf(location.hash.slice(1)) > 0) setTimeout(function () { bar.scrollIntoView({ block: 'start' }); }, 120);
+  draw();
+  setTimeout(function () { fromHash(false); }, 150);
 }
 
 /* ── 회사소개 ── */

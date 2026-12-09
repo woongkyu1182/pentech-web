@@ -3942,3 +3942,387 @@ body[data-page="home"] .hero .hero-card .hero-words span.m-on, body[data-page="h
   .qfab-menu a, .qfab-btn svg, .qfab-dim { transition: none; }
 }
 @media (max-width: 760px) { .qfab-menu span { white-space: nowrap; } }
+
+/* 휴대폰 특허 및 인증: 특허증 · 상표등록증 · 환경표지 인증서 칸을 세로로 조금 짧게 (87px → 48px) */
+@media (max-width: 760px) {
+  .doc-tabs button { min-height: 48px; padding: 8px 6px; border-radius: 12px; }
+  .doc-tabs button b { font-size: 15px; line-height: 1.3; }
+}
+
+/* 시공사례 분류(휴대폰): 회사소개 목차 바처럼 — 화면 폭 가득 흰 띠, 밑줄로 지금 분류 표시, 네 칸이 한 화면에 (옆으로 안 넘김), 머리글 아래 붙음 */
+@media (max-width: 760px) {
+  #videoFilter { position: sticky; top: var(--head-h); z-index: 40; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0 -20px 28px; padding: 0 12px; background: rgba(255,255,255,.97); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  #videoFilter .chip, #videoFilter .chip[aria-pressed="true"] { display: block; min-width: 0; height: auto; padding: 16px 2px 14px; border: 0; border-bottom: 2.5px solid transparent; border-radius: 0; background: none; box-shadow: none; color: var(--ink-3); font-size: min(16px, 4.1vw); font-weight: 700; line-height: 1.2; letter-spacing: -.03em; text-align: center; white-space: nowrap; transform: none; }
+  #videoFilter .chip[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+  #videoFilter .chip .n { display: none; }
+  #videoFilter .chip .cn { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #videoFilter .chip .cn-m { display: block; font: inherit; white-space: nowrap; }
+  html[lang="en"] #videoFilter .chip { font-size: min(15px, 3.9vw); letter-spacing: -.01em; hyphens: none; overflow-wrap: normal; }
+}
+
+/* 기술공법 목차(휴대폰) 공법 목록: 글자 묶음의 가운데가 화면 가운데에, 글자는 왼쪽 정렬 */
+@media (max-width: 760px) {
+  .toc-tech.open ul { display: grid; grid-template-columns: max-content; justify-content: center; }
+  .toc-drop .toc-tech ul a { padding-left: 0; padding-right: 0; justify-content: flex-start; text-align: left; }
+}
+
+/* 휴대폰: 맨 위로 버튼을 둥근 메뉴 버튼과 같은 크기(56px)로, 오른쪽 끝도 맞춤. 두 버튼 사이 12px */
+@media (max-width: 760px) {
+  .to-top, body.mbar-hidden .to-top { width: 56px; height: 56px; right: 14px; bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .to-top svg { width: 22px; height: 22px; }
+}
+
+/* 휴대폰: 둥근 메뉴 버튼 · 맨 위로 버튼 둘 다 48px (누르기 편한 최소 크기는 지키고 화면은 덜 가리게). 사이 12px */
+@media (max-width: 760px) {
+  .qfab-btn { width: 48px; height: 48px; }
+  .qfab-btn .ic { width: 23px; height: 23px; }
+  .qfab-btn .x { width: 21px; height: 21px; }
+  .qfab-menu { right: 0; bottom: 60px; }
+  .to-top, body.mbar-hidden .to-top { width: 48px; height: 48px; right: 14px; bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .to-top svg { width: 20px; height: 20px; }
+}
+
+/* 휴대폰: 시공사례 분류 바를 다른 페이지 목차 바처럼 — 윗선 없이 배너 바로 아래에 붙임, 높이 · 글자도 같게 */
+@media (max-width: 760px) {
+  main > .sec:has(> .wrap > #videoFilter:first-child) { padding-top: 0; }
+  #videoFilter { border-top: 0; }
+  #videoFilter .chip, #videoFilter .chip[aria-pressed="true"] { padding: 18px 2px 16.5px; line-height: inherit; }
+}
+
+/* 휴대폰: 각 페이지 맨 위 사진 배너를 메인 배너와 같게 — 양옆 4px 여백(가로로 더 넓게), 모서리 10px */
+@media (max-width: 760px) {
+  body[data-page] .page-head, body[data-page] .page-head.slim { margin-left: 4px; margin-right: 4px; border-radius: 10px; }
+}
+
+/* 시공사례: 본문 맨 위 큰 제목 '실제 시공으로 확인하는 펜테크의 공법' */
+.cases-title { text-wrap: balance; margin: 0 0 40px; font-size: 34px; font-weight: 800; line-height: 1.3; letter-spacing: -.045em; color: var(--ink); word-break: keep-all; }
+@media (max-width: 760px) { .cases-title { margin: 8px 0 36px; font-size: 26px; } }
+
+/* 시공사례: 공법별 부제목('루프가드 | 지붕방수') 아래 세부 묶음(이름 · 편 수 + 영상들) */
+.vmethod + .vmethod { margin-top: 80px; }
+.vmethod-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 16px; margin-bottom: 28px; border-bottom: 2px solid #171c61; }
+.vmethod-head h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 0 14px; font-size: 28px; font-weight: 800; letter-spacing: -.045em; color: #171c61; }
+.vmethod-head h2 .sep { width: 1.5px; height: .8em; background: #c6ccda; }
+.vmethod-head h2 span:last-child { font-size: .72em; font-weight: 700; color: var(--ink-3); letter-spacing: -.03em; }
+.vmethod-link { flex: none; font-size: 14.5px; font-weight: 700; color: var(--ink-3); }
+.vmethod-link:hover { color: #171c61; }
+.vmethod .vgroup + .vgroup { margin-top: 44px; }
+.vmethod .vgroup-head { display: flex; align-items: baseline; gap: 10px; padding: 0 0 0 12px; margin-bottom: 18px; border: 0; border-left: 3px solid #171c61; }
+.vmethod .vgroup-head h3 { font-size: 20px; font-weight: 800; letter-spacing: -.04em; line-height: 1.25; }
+.vmethod .vgroup-head span { color: var(--ink-3); font-size: 14.5px; }
+@media (max-width: 760px) {
+  .vmethod + .vmethod { margin-top: 56px; }
+  .vmethod-head { padding-bottom: 12px; margin-bottom: 22px; }
+  .vmethod-head h2 { font-size: 23px; gap: 0 10px; }
+  .vmethod-link { font-size: 13.5px; }
+  .vmethod .vgroup + .vgroup { margin-top: 32px; }
+  .vmethod .vgroup-head { flex-wrap: nowrap; gap: 8px; margin-bottom: 14px; padding-left: 10px; }
+  .vmethod .vgroup-head h3 { font-size: 18px; width: auto; }
+}
+
+/* 시공사례: 큰 제목 아래 한 줄 설명 (배너에서 옮김) */
+.cases-title:has(+ .cases-sub) { margin-bottom: 12px; }
+.cases-sub { margin: 0 0 44px; font-size: 17px; color: var(--ink-3); word-break: keep-all; }
+@media (max-width: 760px) { .cases-sub { margin-bottom: 36px; font-size: 15px; line-height: 1.6; } }
+
+/* 시공사례 배너: 제목 아래 작은 설명 한 줄 */
+.page-head .head-note { margin: 14px 0 0; font-size: 17px; font-weight: 500; line-height: 1.55; color: rgba(255,255,255,.82); letter-spacing: -.02em; word-break: keep-all; }
+@media (max-width: 760px) { .page-head .head-note { margin-top: 8px; font-size: 13.5px; } }
+@media (max-width: 760px) { .page-head .head-note { margin-top: 10px; font-size: 15.5px; } }
+.page-head .head-note { font-size: 19px; }
+@media (max-width: 760px) { .page-head .head-note { font-size: 15.5px; } }
+
+/* 시공사례 배너 설명: 메인 배너 분류 표시처럼 반투명 남색 꼬리표 + 앞에 재생 아이콘 */
+.page-head .head-note.head-tag { display: inline-flex; align-items: center; gap: 9px; margin-top: 18px; height: 40px; padding: 0 16px 0 14px; border-radius: 6px; border: 1px solid rgba(255,255,255,.42); background: rgba(8,24,70,.42); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; font-size: 16px; font-weight: 600; line-height: 1; }
+.page-head .head-tag svg { flex: none; width: 12px; height: 12px; }
+@media (max-width: 760px) {
+  .page-head .head-note.head-tag { margin-top: 12px; height: 34px; padding: 0 13px 0 12px; gap: 7px; font-size: 15px; }
+  .page-head .head-tag svg { width: 10px; height: 10px; }
+}
+
+/* 시공사례 배너 설명: 버튼이 아니라 '속성 · 요약' 느낌 — 알약 모양, 테두리 없이 옅은 흰 바탕, 보통 굵기, 원 안 재생 아이콘 */
+.page-head .head-note.head-tag { height: 32px; gap: 8px; padding: 0 16px 0 10px; border: 0; border-radius: 99px; background: rgba(255,255,255,.15); font-size: 16px; font-weight: 500; color: rgba(255,255,255,.94); }
+.page-head .head-tag svg { width: 16px; height: 16px; opacity: .9; }
+@media (max-width: 760px) {
+  .page-head .head-note.head-tag { height: 29px; gap: 6px; padding: 0 13px 0 8px; font-size: 14.5px; }
+  .page-head .head-tag svg { width: 15px; height: 15px; }
+}
+
+/* 시공사례 배너 설명: 한 줄 요약 — 글 길이에 맞춘 왼쪽 막대 상자 (아주 옅은 바탕, 오른쪽만 살짝 둥글게) */
+.page-head .head-note.head-bar { display: inline-block; margin-top: 18px; padding: 8px 16px 8px 14px; border-left: 3px solid var(--accent-l); border-radius: 0 6px 6px 0; background: rgba(255,255,255,.1); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font-size: 17px; font-weight: 500; line-height: 1.45; color: rgba(255,255,255,.94); }
+@media (max-width: 760px) { .page-head .head-note.head-bar { margin-top: 12px; padding: 6px 12px 6px 11px; font-size: 14.5px; } }
+
+/* 시공사례 공법 머리: 번호 · 이름 | 분야 · 편 수 / 한 줄 요약 · 공법 보기 */
+.vmethod-head { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "no title n" "no sum link"; column-gap: 18px; row-gap: 6px; align-items: baseline; }
+.vm-no { grid-area: no; align-self: start; font-size: 28px; font-weight: 800; line-height: 1.2; color: var(--accent-l, #8fb4ff); font-variant-numeric: tabular-nums; letter-spacing: -.02em; color: #9aa6c4; }
+.vmethod-head h2 { grid-area: title; }
+.vm-n { grid-area: n; font-size: 15px; font-weight: 700; color: #171c61; white-space: nowrap; }
+.vm-sum { grid-area: sum; margin: 0; font-size: 15.5px; color: var(--ink-3); line-height: 1.5; word-break: keep-all; }
+.vmethod-head .vmethod-link { grid-area: link; white-space: nowrap; }
+@media (max-width: 760px) {
+  .vmethod-head { grid-template-columns: 1fr auto; grid-template-areas: "no no" "title n" "sum sum" "link link"; row-gap: 4px; }
+  .vm-no { font-size: 13px; font-weight: 800; letter-spacing: .08em; color: #8a94b0; }
+  .vm-n { font-size: 13.5px; }
+  .vm-sum { font-size: 14px; margin-top: 2px; }
+  .vmethod-head .vmethod-link { justify-self: start; margin-top: 4px; font-size: 13.5px; }
+}
+
+/* 시공사례 썸네일 정돈: 배너와 같은 10px 모서리, 옅은 남색 막, 작은 재생 아이콘은 왼쪽 아래 / 제목은 두 줄까지(넘치면 …) */
+.vmethod .vthumb { border-radius: 10px; }
+.vmethod .vthumb::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(8,24,70,.06), rgba(8,24,70,.32)); pointer-events: none; }
+.vmethod .vthumb::after { z-index: 2; left: 10px; right: auto; bottom: 10px; width: 30px; height: 30px; background-color: rgba(8,24,70,.72); background-size: 14px; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); transform: none; }
+.vmethod .vcard:hover .vthumb::after { background-color: #171c61; }
+.vmethod .vcard p { -webkit-line-clamp: 2; }
+@media (max-width: 760px) {
+  .vmethod .vthumb::after { left: 7px; bottom: 7px; width: 24px; height: 24px; background-size: 12px; }
+  .vmethod .vgroup .vcard p { -webkit-line-clamp: 2; }
+}
+@media (max-width: 760px) {
+  .vmethod-head { grid-template-columns: auto 1fr auto; grid-template-areas: "no title n" "sum sum link"; column-gap: 10px; row-gap: 6px; }
+  .vm-no { align-self: baseline; font-size: 20px; letter-spacing: -.02em; color: #9aa6c4; }
+  .vmethod-head .vmethod-link { justify-self: end; align-self: start; margin-top: 2px; }
+}
+
+/* 시공사례 공법 머리(다시): 번호와 공법 이름을 같은 크기 · 같은 줄로, 요약 없이 한 줄 — 번호 · 이름 | 분야 · 편 수 … 공법 보기 */
+.vmethod-head, .vmethod-head { grid-template-columns: auto 1fr auto; grid-template-areas: "no title link"; column-gap: 12px; row-gap: 0; align-items: baseline; }
+.vm-no { align-self: baseline; font-size: 28px; font-weight: 800; line-height: 1.2; letter-spacing: -.045em; color: #a3adc6; }
+.vmethod-head h2 { align-items: baseline; line-height: 1.2; }
+.vmethod-head h2 .sep { align-self: center; }
+.vmethod-head h2 .vm-n { margin-left: -4px; font-size: .62em; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
+.vmethod-head h2 .vm-n::before { content: "·"; margin-right: 6px; }
+.vmethod-head .vmethod-link { justify-self: end; align-self: baseline; margin: 0; }
+@media (max-width: 760px) {
+  .vmethod-head { grid-template-columns: auto 1fr auto; grid-template-areas: "no title link"; column-gap: 8px; }
+  .vm-no { font-size: 23px; color: #a3adc6; letter-spacing: -.045em; }
+  .vmethod-head .vmethod-link { justify-self: end; align-self: baseline; margin: 0; }
+  .vmethod-head h2 .vm-n { margin-left: -2px; }
+}
+/* 시공사례 썸네일(휴대폰) 150px */
+@media (max-width: 760px) { .vmethod .vgroup .vcard { grid-template-columns: 150px 1fr; gap: 13px; } }
+.vmethod-head h2 > span:not(.sep):not(.vm-n) { font-size: .72em; font-weight: 700; color: var(--ink-3); letter-spacing: -.03em; }
+.vmethod-head h2 > span.vm-n { font-size: .6em; font-weight: 600; }
+@media (max-width: 760px) {
+  .vmethod-head h2 { flex-wrap: wrap; row-gap: 3px; column-gap: 0; }
+  .vmethod-head h2 b { flex-basis: 100%; }
+  .vmethod-head h2 .sep { display: none; }
+  .vmethod-head h2 > span:not(.sep):not(.vm-n) { font-size: 14.5px; }
+  .vmethod-head h2 > span.vm-n { margin-left: 6px; font-size: 13.5px; }
+  .vmethod-head h2 .vm-n::before { margin-right: 6px; }
+}
+
+/* 시공사례 공법 머리: 한 줄 — 번호 · 이름 · 분야 · 편 수 (공법 보기는 묶음 맨 아래 버튼으로) */
+.vmethod-head, .vmethod-head { grid-template-columns: auto 1fr; grid-template-areas: "no title"; }
+@media (max-width: 760px) {
+  .vmethod-head { grid-template-columns: auto 1fr; grid-template-areas: "no title"; }
+  .vmethod-head h2 { flex-wrap: nowrap; column-gap: 10px; }
+  .vmethod-head h2 b { flex-basis: auto; white-space: nowrap; }
+  .vmethod-head h2 > span { white-space: nowrap; }
+  .vmethod-head h2 > span.vm-n { margin-left: -4px; }
+}
+/* 공법 묶음 맨 아래: '루프가드 공법 자세히 보기 →' 가로 꽉 찬 얇은 테두리 버튼 */
+.vmethod-more { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 36px; height: 52px; border: 1px solid #c9cfdd; border-radius: 10px; background: #fff; color: #171c61; font-size: 16px; font-weight: 600; letter-spacing: -.02em; transition: background-color .15s, border-color .15s; }
+.vmethod-more b { font-weight: 800; }
+.vmethod-more .arr { transition: transform .15s; }
+.vmethod-more:hover { border-color: #171c61; background: var(--navy-soft, #eef0f8); }
+.vmethod-more:hover .arr { transform: translateX(3px); }
+.vmethod-more:active { background: #e3e7f2; }
+@media (max-width: 760px) { .vmethod-more { margin-top: 26px; height: 48px; font-size: 15px; } }
+
+/* 시공사례 분류 바(PC · 휴대폰): 기술공법 목차 바처럼 머리글 아래에 붙는 흰 띠 (로고 없이). 누르면 공법으로 이동 */
+.cases-toc #videoFilter { display: flex; gap: 4px; flex-wrap: nowrap; margin: 0; padding: 0; position: static; background: none; border: 0; }
+.cases-toc #videoFilter .chip, .cases-toc #videoFilter .chip[aria-pressed="true"] { display: block; height: auto; min-width: 0; padding: 17px 18px 15.5px; border: 0; border-bottom: 2.5px solid transparent; border-radius: 0; background: none; box-shadow: none; color: var(--ink-3); font-size: 16px; font-weight: 700; line-height: inherit; letter-spacing: -.02em; white-space: nowrap; transform: none; }
+.cases-toc #videoFilter .chip:hover { color: var(--ink); background: none; }
+.cases-toc #videoFilter .chip[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.cases-toc #videoFilter .chip .n { display: none; }
+.cases-toc #videoFilter .chip .cn-m { display: none; }
+.cases-toc #videoFilter .chip .cn { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+.cases-body { padding-top: 64px; }
+/* 휴대폰: 네 칸 같은 폭 한 줄(짧은 이름), 이전과 같은 모양 */
+@media (max-width: 760px) {
+  .cases-toc #videoFilter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0 -8px; }
+  .cases-toc #videoFilter .chip, .cases-toc #videoFilter .chip[aria-pressed="true"] { padding: 18px 2px 16.5px; font-size: min(16px, 4.1vw); letter-spacing: -.03em; text-align: center; }
+  .cases-toc #videoFilter .chip .cn { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .cases-toc #videoFilter .chip .cn-m { display: block; font: inherit; white-space: nowrap; }
+  html[lang="en"] .cases-toc #videoFilter .chip { font-size: min(15px, 3.9vw); letter-spacing: -.01em; }
+  .cases-body { padding-top: 28px; }
+}
+.cases-toc .wrap > #videoFilter { flex: 1; min-width: 0; }
+main > .sec.tight.cases-body { padding-top: 64px; }
+@media (max-width: 760px) { main > .sec.tight.cases-body { padding-top: 28px; } }
+
+/* 시공사례(휴대폰 '전체'): 세부 묶음마다 3편만, 나머지는 '더 보기 +N' 으로 펼침 */
+.vmethod .vcard.vfold { display: none; }
+.vmore { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 44px; margin-top: 14px; border: 0; border-radius: 10px; background: #f3f5fa; color: #3a4256; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .15s; }
+.vmore b { color: #171c61; font-weight: 800; }
+.vmore:active { background: #e4e8f2; }
+
+/* 시공사례 분류 바(휴대폰)를 회사소개 목차 바와 같게: 글씨 16px, 지금 항목 밑줄 2.5px */
+@media (max-width: 760px) {
+  .cases-toc #videoFilter .chip, .cases-toc #videoFilter .chip[aria-pressed="true"] { padding: 17px 2px 15.5px; font-size: 16px; letter-spacing: -.02em; border-width: 0 0 2.5px !important; }
+  html[lang="en"] .cases-toc #videoFilter .chip { font-size: min(15px, 3.9vw); }
+}
+
+/* 시공사례(휴대폰): 분류를 바꿀 때 목록이 옆으로 밀려나는 동안 가로 스크롤이 생기지 않게 */
+.cases-body { overflow-x: clip; }
+
+/* 기술공법 목차(휴대폰): 공법 이름 ↔ 구역 이름 아래를 미끄러져 오가는 파란 밑줄 */
+.toc-ind { display: none; }
+@media (max-width: 760px) {
+  .toc-drop .wrap { position: relative; }
+  .toc-drop .toc-ind { display: block; position: absolute; left: 0; bottom: 0; z-index: 2; width: 0; height: 2.5px; border-radius: 2px; background: var(--accent); pointer-events: none; }
+  .toc-drop .toc-ind.ready { transition: transform .38s cubic-bezier(.3,.7,.2,1), width .38s cubic-bezier(.3,.7,.2,1); }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) { .toc-drop .toc-ind.ready { transition: none; } }
+
+/* 시공사례 분류 바(PC · 휴대폰): 칸마다 밑줄 대신, 막대 하나가 지금 칸으로 미끄러져 감 */
+.cases-toc #videoFilter { position: relative; }
+.cases-toc #videoFilter .chip, .cases-toc #videoFilter .chip[aria-pressed="true"] { border-bottom-color: transparent; }
+.cases-ind { position: absolute; left: 0; bottom: 0; z-index: 2; width: 0; height: 2.5px; border-radius: 2px; background: var(--accent); pointer-events: none; }
+.cases-ind.ready { transition: transform .45s cubic-bezier(.3,.7,.2,1), width .45s cubic-bezier(.3,.7,.2,1); }
+@media (prefers-reduced-motion: reduce) { .cases-ind.ready { transition: none; } }
+
+/* PC 메인 배너(981px 이상): 휴대폰처럼 화면을 더 넓게 쓰고(양옆 · 아래 6px), 모서리 각지게(12px), 안의 글 · 버튼 약 12% 크게 */
+@media (min-width: 981px) {
+  body[data-page="home"] .hero { padding: var(--head-h) 6px 0; }
+  body[data-page="home"] .hero-viewport, body[data-page="home"] .hero .hero-card { border-radius: 12px; }
+  body[data-page="home"] .hero .hero-card { height: calc(100svh - var(--head-h) - 6px); }
+  /* 제목 크기: 네 배너 모두 같게 (1번은 오른쪽 사진과 겹치지 않는 크기가 기준) */
+  body[data-page="home"] .hero .hero-card.hero-50 .hero-words, body[data-page="home"] .hero .hero-card.hero-1 .hero-words,
+  body[data-page="home"] .hero .hero-card.hero-2 .hero-words, body[data-page="home"] .hero .hero-card.hero-3 .hero-words,
+  html[lang="en"] body[data-page="home"] .hero .hero-card .hero-words { font-size: clamp(40px, 4.05vw, 68px); }
+  body[data-page="home"] .hero .hero-card .lead { font-size: 20px; max-width: 640px; }
+  body[data-page="home"] .hero .hero-card.hero-50 .lead { max-width: 520px; }
+  body[data-page="home"] .hero .hero-card .ev-chips li { font-size: 16px; padding: 8px 16px; }
+  body[data-page="home"] .hero .hero-card .hero-stats b { font-size: 19px; }
+  body[data-page="home"] .hero .hero-card .hero-stats span { font-size: 18px; }
+  body[data-page="home"] .hero .hero-card .btns .btn { height: 58px; min-height: 58px; font-size: 17px; }
+
+  /* 1번 배너 버튼: 휴대폰처럼 각진 모서리(10px). 신청 버튼은 오른쪽에 구분선 있는 화살표 칸, 너비는 위 '1차 서비스 무료' 오른쪽 끝까지(home.js) */
+  body[data-page="home"] .hero .hero-card.hero-50 .btn-ev { justify-content: space-between; padding: 0 0 0 22px; border-radius: 10px; overflow: hidden; }
+  body[data-page="home"] .hero .hero-card.hero-50 .btn-ev .arr { align-self: stretch; display: grid; place-items: center; width: 58px; height: auto; margin: 0 0 0 16px; border-radius: 0; border-left: 1px solid rgba(14,18,71,.22); background: transparent; color: #0e1247; font-size: 18px; transition: background-color .15s; }
+  body[data-page="home"] .hero .hero-card.hero-50 .btn-ev:hover .arr { background: rgba(14,18,71,.08); }
+  body[data-page="home"] .hero .hero-card.hero-50 .btn-play { padding: 0 22px 0 16px; border-radius: 10px; border-width: 1.5px; background: rgba(8,24,70,.28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  body[data-page="home"] .hero .hero-card.hero-50 .btn-play:hover { background: #fff; color: #0e1247; }
+  body[data-page="home"] .hero .hero-card.hero-50 .btn-play .play { display: inline-grid; place-items: center; width: 28px; height: 28px; margin: 0 10px 0 0; border: 0; border-radius: 50%; background: #fff; flex: none; }
+  body[data-page="home"] .hero .hero-card.hero-50 .btn-play .play::before { content: ""; margin-left: 2px; border-style: solid; border-width: 5.5px 0 5.5px 9px; border-color: transparent transparent transparent #0e1247; }
+  body[data-page="home"] .hero .hero-card.hero-50 .btn-play:hover .play { background: #0e1247; }
+  body[data-page="home"] .hero .hero-card.hero-50 .btn-play:hover .play::before { border-left-color: #fff; }
+}
+/* 출범식 버튼 글: PC '출범식 영상', 휴대폰 · 태블릿 '출범식 영상 보기' */
+.hero .btn-play .t-pc { display: none; }
+@media (min-width: 981px) { .hero .btn-play .t-pc { display: inline; } .hero .btn-play .t-m { display: none; } }
+/* PC 메인 배너 영어: 글이 길어서 한국어보다 작게, 대신 네 배너 모두 같은 크기 */
+@media (min-width: 981px) {
+  html[lang="en"] body[data-page="home"] .hero .hero-card.hero-50 .hero-words, html[lang="en"] body[data-page="home"] .hero .hero-card.hero-1 .hero-words,
+  html[lang="en"] body[data-page="home"] .hero .hero-card.hero-2 .hero-words, html[lang="en"] body[data-page="home"] .hero .hero-card.hero-3 .hero-words { font-size: clamp(34px, 3.3vw, 56px); }
+}
+
+/* PC 1번 배너: 칩 · 버튼 줄이 오른쪽 사진에 닿지 않게 (폭은 home.js가 사진 위치로 계산) */
+@media (min-width: 981px) {
+  body[data-page="home"] .hero .hero-card.hero-50 .ev-chips, body[data-page="home"] .hero .hero-card.hero-50 .btns { max-width: var(--ev-max, 520px); flex-wrap: wrap; }
+  html[lang="en"] body[data-page="home"] .hero .hero-card.hero-50 .ev-chips li { font-size: 14.5px; padding: 7px 14px; }
+  html[lang="en"] body[data-page="home"] .hero .hero-card.hero-50 .btns .btn { font-size: 16px; }
+}
+/* PC 1번 배너: 작은 노트북(1280px 안팎)에서도 칩 한 줄 · 버튼 맞춤이 유지되게 칩 · 버튼 글씨를 화면 폭에 따라 살짝 조절 (1440px 이상은 16 · 17px 그대로) */
+@media (min-width: 981px) {
+  body[data-page="home"] .hero .hero-card.hero-50 .ev-chips li { font-size: clamp(13.5px, 1.11vw, 16px); padding: 8px clamp(12px, 1.11vw, 16px); }
+  body[data-page="home"] .hero .hero-card.hero-50 .btns .btn { font-size: clamp(15px, 1.18vw, 17px); }
+  body[data-page="home"] .hero .hero-card.hero-50 .btn-ev { padding-left: clamp(16px, 1.53vw, 22px); }
+  html[lang="en"] body[data-page="home"] .hero .hero-card.hero-50 .ev-chips li { font-size: clamp(13px, 1vw, 14.5px); padding: 7px clamp(11px, 1vw, 14px); }
+  html[lang="en"] body[data-page="home"] .hero .hero-card.hero-50 .btns .btn { font-size: clamp(14.5px, 1.11vw, 16px); }
+}
+
+/* PC 메인 배너(981px 이상): 휴대폰과 같은 진행 막대(배너 아래 가운데, 지금 막대가 7초 동안 차오름) + 오른쪽 아래 '1 / 4' 번호. 크기만 PC에 맞게 */
+@media (min-width: 981px) {
+  body[data-page="home"] .hero-ticks { left: 50%; right: auto; top: auto; bottom: 30px; transform: translateX(-50%); padding: 0; gap: 8px; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body[data-page="home"] .hero-ticks button { width: 36px; height: 20px; transition: width .35s cubic-bezier(.3,.7,.2,1); }
+  body[data-page="home"] .hero-ticks button::before { inset: -12px -4px; }
+  body[data-page="home"] .hero-ticks button::after,
+  body[data-page="home"] .hero-ticks button.on::after { left: 0; right: 0; top: 8.5px; width: auto; height: 3px; border-radius: 3px; background-color: rgba(255,255,255,.38); box-shadow: none; transition: background-color .25s; }
+  body[data-page="home"] .hero-ticks button:hover::after { background-color: rgba(255,255,255,.7); }
+  body[data-page="home"] .hero-ticks button.on { width: 64px; }
+  body[data-page="home"] .hero-ticks button.on::after { background-image: linear-gradient(#fff, #fff); background-repeat: no-repeat; background-size: 0% 100%; animation: heroFill 7s linear forwards; }
+  body[data-page="home"] .hero-viewport.hold .hero-ticks button.on::after { animation-play-state: paused; }
+  .hero-count { display: block; position: absolute; right: clamp(32px, 6vw, 110px); bottom: 26px; z-index: 4; font-size: 15px; font-weight: 600; letter-spacing: .06em; color: rgba(255,255,255,.6); font-variant-numeric: tabular-nums; pointer-events: none; }
+  .hero-count b { color: #fff; font-weight: 700; }
+}
+@media (min-width: 981px) and (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .hero-ticks button.on::after { animation: none; background-size: 100% 100%; }
+}
+
+/* PC 메인 배너(981px 이상): 휴대폰 디자인을 PC에 맞게 재구성
+   - 네 배너 모두 오른쪽 위 분류 꼬리표 (1번은 금색 '이벤트')
+   - 2 ~ 4번: 휴대폰처럼 각진 버튼(오른쪽 화살표 칸) + 숫자 줄은 배너 아래 반투명 띠로 (진행 막대 바로 위, 글 여백 선에 맞춤) */
+@media (min-width: 981px) {
+  body[data-page="home"] .hero .hero-card .hero-tag { display: inline-flex; align-items: center; position: absolute; top: 24px; right: 24px; z-index: 3; height: 34px; padding: 0 15px; border-radius: 7px; border: 1px solid rgba(255,255,255,.42); background: rgba(8,24,70,.42); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; font-size: 14.5px; font-weight: 600; letter-spacing: .01em; pointer-events: none; }
+  body[data-page="home"] .hero .hero-card .hero-tag-ev { border-color: transparent; background: linear-gradient(135deg, #efc04e 0%, #eba41c 50%, #e38a1e 100%); color: #0e1247; font-weight: 700; box-shadow: inset 0 1px 0 rgba(255,255,255,.45); }
+
+  /* 2 ~ 4번 버튼 */
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .btns .btn { justify-content: space-between; min-width: 250px; padding: 0 0 0 22px; border: 1.5px solid rgba(255,255,255,.65); border-radius: 10px; background: rgba(255,255,255,.06); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #fff; overflow: hidden; transition: background-color .15s, color .15s, border-color .15s; }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .btn .arr { align-self: stretch; display: grid; place-items: center; width: 58px; margin: 0 0 0 18px; border-left: 1px solid rgba(255,255,255,.4); font-size: 18px; transform: none; transition: background-color .15s, border-color .15s; }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .btn:hover { background: #fff; border-color: #fff; color: #0e1247; transform: none; }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .btn:hover .arr { border-left-color: rgba(14,18,71,.18); transform: none; }
+
+  /* 2 ~ 4번: 글은 띠 위 공간에서 가운데, 숫자 띠는 그 아래 */
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-copy { max-width: none; bottom: 178px; }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-copy > :not(.hero-stats) { max-width: 1000px; }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats { position: absolute; left: 0; right: 0; top: calc(100% + 0px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 20px 0; list-style: none; border-radius: 12px; border: 1px solid rgba(255,255,255,.16); background: rgba(8,24,70,.34); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats li { display: flex; align-items: baseline; gap: 14px; padding: 2px 32px; border-left: 1px solid rgba(255,255,255,.2); }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats li:first-child { border-left: 0; }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats b { font-size: clamp(24px, 2vw, 32px); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats b small { margin-left: 3px; font-size: .55em; font-weight: 600; color: rgba(255,255,255,.8); }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats span { font-size: clamp(14.5px, 1.11vw, 17px); line-height: 1.35; color: rgba(255,255,255,.75); }
+  html[lang="en"] body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats b small { display: none; }
+}
+
+/* PC(981px 이상): 오른쪽 세로 빠른 메뉴 대신 휴대폰과 같은 오른쪽 아래 둥근 버튼 → 누르면 자료실 · 견적 문의 · 전화가 위로 펼쳐짐. 맨 위로 버튼은 그 바로 위 */
+@media (min-width: 981px) {
+  .quick { display: none; }
+  .qfab { display: block; position: fixed; right: 28px; bottom: 28px; z-index: 62; }
+  .qfab-btn { position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #171c61; color: #fff; box-shadow: 0 12px 26px -10px rgba(15,27,61,.6), 0 0 0 1px rgba(255,255,255,.12) inset; transition: background-color .15s, transform .15s; }
+  .qfab-btn:hover { background: #262d85; }
+  .qfab-btn:active { background: #0e1247; transform: scale(.96); }
+  .qfab-btn svg { grid-area: 1 / 1; transition: opacity .2s, transform .28s cubic-bezier(.3,.7,.2,1); }
+  .qfab-btn .ic { width: 26px; height: 26px; }
+  .qfab-btn .x { width: 23px; height: 23px; opacity: 0; transform: rotate(-90deg) scale(.7); }
+  .qfab.open .qfab-btn .ic { opacity: 0; transform: rotate(90deg) scale(.7); }
+  .qfab.open .qfab-btn .x { opacity: 1; transform: none; }
+  .qfab-btn:focus-visible { outline: 3px solid #8fa2ff; outline-offset: 3px; }
+  .qfab-menu { position: absolute; right: 2px; bottom: 70px; display: grid; gap: 12px; justify-items: end; pointer-events: none; }
+  .qfab.open .qfab-menu { pointer-events: auto; }
+  .qfab-menu a { display: flex; align-items: center; gap: 10px; opacity: 0; transform: translateY(12px) scale(.96); transition: opacity .16s ease, transform .22s cubic-bezier(.3,.7,.2,1); }
+  .qfab.open .qfab-menu a { opacity: 1; transform: none; }
+  .qfab.open .qfab-menu a:nth-child(2) { transition-delay: .04s; }
+  .qfab.open .qfab-menu a:nth-child(1) { transition-delay: .08s; }
+  .qfab-menu span { padding: 9px 15px; border-radius: 8px; background: #fff; color: #171c61; font-size: 15.5px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; box-shadow: 0 8px 20px -10px rgba(15,27,61,.45); transition: background-color .15s; }
+  .qfab-menu i { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #fff; color: #171c61; border: 1px solid #dfe3ec; box-shadow: 0 8px 20px -10px rgba(15,27,61,.45); transition: background-color .15s, color .15s, border-color .15s; }
+  .qfab-menu a:hover i { background: #171c61; border-color: #171c61; color: #fff; }
+  .qfab-menu a:hover span { background: #eef0f8; }
+  .qfab-menu a:focus-visible { outline: none; }
+  .qfab-menu a:focus-visible i { outline: 3px solid #8fa2ff; outline-offset: 2px; }
+  .qfab-dim { display: block; position: fixed; inset: 0; z-index: 61; background: rgba(10,16,40,.28); opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+  .qfab-dim.show { opacity: 1; visibility: visible; }
+  .to-top { right: 28px; bottom: 96px; width: 56px; height: 56px; }
+  body.qfab-open .to-top { opacity: 0 !important; visibility: hidden !important; }
+  body.menu-open .qfab, body.menu-open .qfab-dim { display: none; }
+}
+@media (min-width: 981px) and (prefers-reduced-motion: reduce) {
+  .qfab-menu a, .qfab-btn svg, .qfab-dim { transition: none; }
+}
+
+/* 둥근 문의 버튼(PC · 휴대폰): 맨 위로 버튼처럼 흰 바탕 + 남색 테두리 · 남색 아이콘. 마우스를 올리면 남색으로 채움 */
+.qfab-btn, .qfab-btn:active { background: #fff; color: #171c61; border: 1.5px solid #171c61; box-shadow: 0 8px 22px -10px rgba(15,27,61,.35); }
+.qfab-btn:hover { background: #171c61; color: #fff; }
+@media (max-width: 760px) { .qfab-btn, .qfab-btn:active { border-width: 1px; } .qfab-btn:hover { background: #fff; color: #171c61; } .qfab-btn:active { background: #e9ecf6; } }
+
+/* PC 메인 2 ~ 4번(981px 이상): 아래 숫자 띠 → 1번처럼 오른쪽 반투명 카드(숫자 세 줄 세로로). 글은 다시 배너 세로 가운데, 아래는 진행 막대만 */
+@media (min-width: 981px) {
+  body[data-page="home"] .hero .hero-card:not(.hero-50) { --stat-w: clamp(290px, 25vw, 400px); }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-copy { bottom: 0; }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-copy > :not(.hero-stats) { max-width: min(1000px, calc(100% - var(--stat-w) - 56px)); }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats { left: auto; right: 0; top: 50%; width: var(--stat-w); transform: translateY(-50%); grid-template-columns: none; grid-auto-rows: auto; padding: 10px 30px; border-radius: 14px; border: 1px solid rgba(255,255,255,.2); background: rgba(8,24,70,.38); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 24px 60px -30px rgba(0,10,40,.6); }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats li { display: grid; gap: 6px; padding: 22px 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.18); }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats li:first-child { border-top: 0; }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats b { font-size: clamp(30px, 2.6vw, 42px); line-height: 1.05; }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats span { font-size: clamp(14.5px, 1.11vw, 17px); color: rgba(255,255,255,.78); }
+}

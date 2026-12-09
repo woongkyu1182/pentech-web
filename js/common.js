@@ -125,6 +125,10 @@ function buildChrome() {
   var dim = document.createElement('div'); dim.className = 'qfab-dim';
   document.body.appendChild(dim); document.body.appendChild(fab);
   var fabBtn = fab.querySelector('.qfab-btn');
+  // PC에서는 전화를 걸 수 없으니 '전화'는 고객지원 전화 안내로 (휴대폰은 바로 전화 걸기)
+  var fabTel = fab.querySelector('.qfab-menu a:last-child'), TELQ = window.matchMedia('(max-width: 760px)');
+  function telHref() { fabTel.setAttribute('href', TELQ.matches ? 'tel:' + PHONE : 'contact.html#call'); }
+  telHref(); if (TELQ.addEventListener) TELQ.addEventListener('change', telHref);
   function setFab(open) {
     fab.classList.toggle('open', open); dim.classList.toggle('show', open); document.body.classList.toggle('qfab-open', open);
     fabBtn.setAttribute('aria-expanded', open); fabBtn.setAttribute('aria-label', T(open ? '문의 메뉴 닫기' : '문의 메뉴 열기'));
@@ -337,15 +341,34 @@ function tocSpy() {
   var drop = document.querySelector('.toc-drop'), curBtn = drop && drop.querySelector('.toc-cur'), curLab = curBtn && curBtn.querySelector('span');
   var tech = drop && drop.querySelector('.toc-tech'), techBtn = tech && tech.querySelector('.toc-tbtn');
   // 펼친 목록 글자를 지금 항목 이름 글자 바로 아래에 맞춤 (이름이 칸 가운데에 있어 이름이 바뀌면 시작점도 바뀜 → 그때마다 다시 잼)
+  /* 휴대폰 기술공법 목차: 공법 이름 · 구역 이름 아래를 오가는 파란 밑줄 하나.
+     누르면 누른 쪽, 안 누른 상태에서는 배너가 화면을 더 차지하면 공법 이름 아래, 본문으로 내려가면 구역 이름 아래로 미끄러짐 */
+  var ind = null, banner = document.querySelector('.page-head');
+  if (drop && curBtn && techBtn) { ind = document.createElement('span'); ind.className = 'toc-ind'; ind.setAttribute('aria-hidden', 'true'); drop.querySelector('.wrap').appendChild(ind); }
+  function placeInd() {
+    if (!ind || !techBtn.offsetWidth) return;
+    var which;
+    if (tech.classList.contains('open')) which = techBtn;
+    else if (drop.classList.contains('open')) which = curBtn;
+    else {
+      var top = drop.getBoundingClientRect().top, vis = 0, room = window.innerHeight - top;
+      if (banner) { var b = banner.getBoundingClientRect(); vis = Math.max(0, Math.min(b.bottom, window.innerHeight) - Math.max(b.top, 0)); }
+      which = vis > room / 2 ? techBtn : curBtn;   // 화면에서 배너가 본문보다 크게 보이면 공법 이름 쪽
+    }
+    var cell = which === techBtn ? tech : curBtn, r = cell.getBoundingClientRect(), w = ind.parentNode.getBoundingClientRect();   // 글자가 아니라 칸 폭에 맞춤
+    ind.style.width = Math.round(r.width) + 'px';
+    ind.style.transform = 'translateX(' + Math.round(r.left - w.left) + 'px)';
+    if (!ind.classList.contains('ready')) requestAnimationFrame(function () { ind.classList.add('ready'); });   // 처음 자리 잡을 때는 미끄러지지 않게
+  }
   function alignList() { if (drop && curLab) drop.style.setProperty('--cur-x', Math.round(curLab.getBoundingClientRect().left - drop.getBoundingClientRect().left) + 'px'); }
   function setOpen(v) {
     if (!drop) return;
     if (v) alignList();
-    drop.classList.toggle('open', v); curBtn.setAttribute('aria-expanded', v); if (v) setTech(false); }
+    drop.classList.toggle('open', v); curBtn.setAttribute('aria-expanded', v); if (v) setTech(false); placeInd(); }
   function setTech(v) {
     if (!tech) return;
     if (v) drop.style.setProperty('--tech-x', Math.round(techBtn.querySelector('span').getBoundingClientRect().left - drop.getBoundingClientRect().left) + 'px');   // 공법 목록 글자도 공법 이름 글자 바로 아래에서 시작
-    tech.classList.toggle('open', v); techBtn.setAttribute('aria-expanded', v); if (v) setOpen(false); }
+    tech.classList.toggle('open', v); techBtn.setAttribute('aria-expanded', v); if (v) setOpen(false); placeInd(); }
   if (curBtn) {
     curBtn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!drop.classList.contains('open')); });
     drop.querySelector('#tocList').addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
@@ -362,8 +385,9 @@ function tocSpy() {
     secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
     links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
     if (curLab && links[cur]) { curLab.textContent = links[cur].textContent; alignList(); }   // 휴대폰 펼침 목차: 지금 항목 이름
+    placeInd();
     var act = links[cur]; if (act && act.parentNode.parentNode.scrollWidth > act.parentNode.parentNode.clientWidth) {
-      var ul = act.parentNode.parentNode; ul.scrollLeft += act.getBoundingClientRect().left - ul.getBoundingClientRect().left - 16;   // ul 기준 위치로 계산 (로고가 앞에 있어도 지금 탭이 가려지지 않게)
+      var ul = act.parentNode.parentNode; var ar = act.getBoundingClientRect(), ur = ul.getBoundingClientRect(); ul.scrollLeft += (ar.left + ar.width / 2) - (ur.left + ur.width / 2);   // 지금 항목(누른 항목)을 바 가운데로
     }
   }
   // 스크롤이 멈춘 뒤 · 사진이 다 뜬 뒤에도 한 번 더 맞춤 (한 번에 멀리 이동하거나 사진이 늦게 떠 위치가 밀릴 때 대비)
