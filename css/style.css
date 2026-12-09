@@ -4526,3 +4526,10 @@ body[data-page="home"] .hero .hero-card.hero-50 .ev-year { margin: 0 0 10px; fon
 @media (min-width: 981px) {
   body[data-page="home"] .hero .hero-card.hero-50 .ev-chips { margin-top: calc(40px * var(--hr) + var(--s1-line, 0px)); }
 }
+
+/* PC 메인(981px 이상): 배너 모서리 · 양옆 여백을 예전처럼 (둥근 24px, 양옆 12px). 아래 바로가기 상자도 배너 가장자리 · 모서리에 맞춤 */
+@media (min-width: 981px) {
+  body[data-page="home"] .hero { padding-left: 12px; padding-right: 12px; }
+  body[data-page="home"] .hero-viewport, body[data-page="home"] .hero .hero-card { border-radius: 24px; }
+  .hero-quick { margin-left: 12px; margin-right: 12px; border-radius: 24px; }
+}
