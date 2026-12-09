@@ -92,6 +92,19 @@ function initHero() {
   }
   setScale(); window.addEventListener('resize', setScale);
   fitEv(); window.addEventListener('resize', fitEv); window.addEventListener('load', fitEv);
+  // PC: 1번 배너 제목(에어레카 프로젝트 50)을 2 ~ 4번 배너 제목과 같은 높이에 (글 묶음을 위아래로 옮김, 2027은 제목 위에 붙어 함께 이동)
+  function alignS1() {
+    var c1 = document.querySelector('.hero-50'), other = document.querySelector('.hero-card:not(.hero-50)');
+    if (!c1 || !other) return;
+    var copy = c1.querySelector('.hero-copy');
+    copy.style.setProperty('--s1-shift', '0px');
+    if (!window.matchMedia('(min-width: 981px)').matches) return;
+    var t1 = c1.querySelector('.hero-words').getBoundingClientRect().top - c1.getBoundingClientRect().top;
+    var t2 = other.querySelector('.hero-words').getBoundingClientRect().top - other.getBoundingClientRect().top;
+    copy.style.setProperty('--s1-shift', Math.round(t2 - t1) + 'px');
+  }
+  alignS1(); window.addEventListener('resize', alignS1); window.addEventListener('load', alignS1);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignS1);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitEv);
   new MutationObserver(fitEv).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });   // 영어로 바꾸면 칩 길이가 바뀜
   // 휴대폰 · PC: 지금 막대가 다 차면(7초) 다음 화면. 태블릿은 예전처럼 7초 타이머

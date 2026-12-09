@@ -4512,3 +4512,8 @@ body[data-page="home"] .hero .hero-card.hero-50 .ev-year { margin: 0 0 10px; fon
   body[data-page="home"] .hero .hero-card.hero-50 .hero-words { font-size: min(calc(58px * var(--hs)), calc(var(--ev-max, 520px) / 8.5)); }
   html[lang="en"] body[data-page="home"] .hero .hero-card.hero-50 .hero-words { font-size: min(calc(47.5px * var(--hs)), calc(var(--ev-max, 520px) / 10.5)); }
 }
+/* PC 메인 1번 배너: 제목을 2 ~ 4번 제목과 같은 높이로(--s1-shift, home.js alignS1) · 2027은 제목 바로 위에 붙게 */
+@media (min-width: 981px) {
+  body[data-page="home"] .hero .hero-card.hero-50 .hero-copy { transform: translateY(var(--s1-shift, 0px)); }
+  body[data-page="home"] .hero .hero-card.hero-50 .ev-year { line-height: 1; margin-bottom: calc(6px * var(--hs)); }
+}
