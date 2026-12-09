@@ -4430,3 +4430,8 @@ body[data-page="home"] .hero .hero-card.hero-50 .ev-year { margin: 0 0 10px; fon
   body[data-page="home"] .hero .hero-card.hero-50 .ev-chips li,
   body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats li { justify-self: start; display: flex; flex-direction: column; align-items: center; text-align: center; }
 }
+/* PC 메인 숫자 줄: 회색 설명을 위 흰 글씨와 같은 왼쪽 시작점에 (가운데 정렬 되돌림) */
+@media (min-width: 981px) {
+  body[data-page="home"] .hero .hero-card.hero-50 .ev-chips li,
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats li { align-items: flex-start; text-align: left; }
+}
