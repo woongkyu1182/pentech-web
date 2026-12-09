@@ -3708,3 +3708,237 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
   body[data-page="home"] .hero .hero-card.hero-2 .hero-copy,
   body[data-page="home"] .hero .hero-card.hero-3 .hero-copy { padding-bottom: 86px; }
 }
+
+/* 휴대폰 메인 2 ~ 4번 배너 공통: 설명 → 근거 세 칸 → 각진 버튼. 누르면 버튼 안이 더 어두워짐 (글씨는 흰색 그대로) */
+@media (max-width: 760px) {
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-copy .lead { margin-top: 12px; }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-copy .btns { margin-top: 22px; }
+  .hero-stats-w b { font-size: 18px; letter-spacing: -.01em; }
+  html[lang="en"] .hero-stats-w b { font-size: 15px; }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .btn { justify-content: space-between; height: 52px; padding: 0 0 0 18px; border-radius: 10px; border-color: rgba(255,255,255,.6); background: rgba(255,255,255,.06); color: #fff; font-size: 15.5px; overflow: hidden; -webkit-tap-highlight-color: transparent; transition: background-color .15s, border-color .15s; }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .btn .arr { align-self: stretch; display: grid; place-items: center; width: 52px; margin: 0; border-left: 1px solid rgba(255,255,255,.4); transform: none; transition: background-color .15s; }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .btn:hover { background: rgba(255,255,255,.06); color: #fff; border-color: rgba(255,255,255,.6); }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .btn:hover .arr { transform: none; }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .btn:active { background: rgba(6,16,48,.62); color: #fff; border-color: rgba(255,255,255,.5); transform: none; }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .btn:active .arr { background: rgba(0,0,0,.18); }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+}
+/* 키 작은 휴대폰(높이 700px 이하): 2 ~ 4번 배너 간격을 줄여 꼬리표와 겹치지 않게 */
+@media (max-width: 760px) and (max-height: 700px) {
+  body[data-page="home"] .hero .hero-card.hero-2 .hero-copy,
+  body[data-page="home"] .hero .hero-card.hero-3 .hero-copy { padding-bottom: 68px; }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-copy .lead { margin-top: 10px; font-size: 14.5px; line-height: 1.55; }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats { margin-top: 14px; padding-top: 10px; }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-copy .btns { margin-top: 16px; }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .btn { height: 48px; }
+  html[lang="en"] body[data-page="home"] .hero .hero-card.hero-2 .hero-words,
+  html[lang="en"] body[data-page="home"] .hero .hero-card.hero-3 .hero-words { font-size: 24px; }
+}
+@media (max-width: 760px) {
+  body[data-page="home"] .hero .hero-card.hero-2::before,
+  body[data-page="home"] .hero .hero-card.hero-3::before {
+    background: linear-gradient(180deg, rgba(8,24,70,.42) 0, rgba(8,24,70,0) 14%, rgba(8,24,70,.1) 20%, rgba(8,24,70,.62) 34%, rgba(8,24,70,.9) 56%, rgba(8,24,70,.95) 100%); }
+}
+
+/* 휴대폰 메인 배너: 네 장 모두 버튼을 같은 높이(카드 아래에서 같은 거리)에. 1번 금색 버튼도 각진 모양 · 화살표 칸 */
+@media (max-width: 760px) {
+  body[data-page="home"] .hero .hero-card .hero-copy,
+  body[data-page="home"] .hero .hero-card.hero-2 .hero-copy,
+  body[data-page="home"] .hero .hero-card.hero-3 .hero-copy { justify-content: flex-end; padding-bottom: 98px; }
+  body[data-page="home"] .hero .hero-card.hero-50 .hero-copy { padding-top: 52px; }
+  body[data-page="home"] .hero .hero-card.hero-50 .btn-ev { justify-content: space-between; width: 100%; height: 52px; min-height: 0; padding: 0 0 0 18px; border-radius: 10px; font-size: 15.5px; overflow: hidden; transform: none; -webkit-tap-highlight-color: transparent; transition: background .15s; }
+  body[data-page="home"] .hero .hero-card.hero-50 .btn-ev .arr { align-self: stretch; display: grid; place-items: center; width: 52px; height: auto; margin: 0; border-radius: 0; border-left: 1px solid rgba(14,18,71,.22); background: transparent; color: #0e1247; font-size: 16px; transform: none; transition: background-color .15s; }
+  body[data-page="home"] .hero .hero-card.hero-50 .btn-ev:hover { background: linear-gradient(135deg, #efc04e 0%, #eba41c 48%, #e38a1e 100%); transform: none; }
+  body[data-page="home"] .hero .hero-card.hero-50 .btn-ev:hover .arr { transform: none; }
+  body[data-page="home"] .hero .hero-card.hero-50 .btn-ev:active { background: linear-gradient(135deg, #d6a73c 0%, #d18f12 48%, #c77517 100%); color: #0e1247; }
+  body[data-page="home"] .hero .hero-card.hero-50 .btn-ev:active .arr { background: rgba(14,18,71,.1); }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  body[data-page="home"] .hero .hero-card .hero-copy,
+  body[data-page="home"] .hero .hero-card.hero-2 .hero-copy,
+  body[data-page="home"] .hero .hero-card.hero-3 .hero-copy,
+  body[data-page="home"] .hero .hero-card.hero-50 .hero-copy { padding-bottom: 64px; }
+  body[data-page="home"] .hero .hero-card.hero-50 .btn-ev { height: 48px; }
+}
+@media (max-width: 760px) {
+  body[data-page="home"] .hero .hero-card.hero-50 .hero-copy,
+  body[data-page="home"] .hero .hero-card.hero-1 .hero-copy,
+  body[data-page="home"] .hero .hero-card.hero-2 .hero-copy,
+  body[data-page="home"] .hero .hero-card.hero-3 .hero-copy { justify-content: flex-end; padding-bottom: 92px; }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  body[data-page="home"] .hero .hero-card.hero-50 .hero-copy,
+  body[data-page="home"] .hero .hero-card.hero-1 .hero-copy,
+  body[data-page="home"] .hero .hero-card.hero-2 .hero-copy,
+  body[data-page="home"] .hero .hero-card.hero-3 .hero-copy { padding-bottom: 64px; }
+}
+
+/* 휴대폰 메인 배너: 제목 시작 높이를 네 장 모두 같게 (--ht: 가장 긴 배너가 딱 맞는 높이, 스크립트가 계산), 버튼은 아래 같은 자리.
+   남는 공간은 설명과 숫자 줄 사이에서 흡수. 간격: 제목→설명 12, 설명→숫자 줄 24 이상, 숫자 줄→버튼 24. 가장자리 20px */
+.hero .m-on { display: none; }
+@media (max-width: 760px) {
+  .hero .m-off { display: none; }
+  .hero .hero-words .m-on { display: block; }
+  .hero .lead .m-on { display: inline; }
+  body[data-page="home"] .hero .hero-card.hero-50 .hero-copy,
+  body[data-page="home"] .hero .hero-card.hero-1 .hero-copy,
+  body[data-page="home"] .hero .hero-card.hero-2 .hero-copy,
+  body[data-page="home"] .hero .hero-card.hero-3 .hero-copy { left: 20px; right: 20px; justify-content: flex-start; padding-top: var(--ht, 64px); }
+  body[data-page="home"] .hero .hero-card .hero-copy .lead,
+  body[data-page="home"] .hero .hero-card.hero-50 .hero-copy .lead,
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-copy .lead { margin-top: 12px; margin-bottom: 24px; }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-copy .hero-stats { margin-top: auto; padding-top: 12px; }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-copy .btns { margin-top: 24px; }
+  body[data-page="home"] .hero .hero-card.hero-50 .hero-copy .btns { margin-top: auto; gap: 16px; }
+  body[data-page="home"] .hero .hero-card .hero-tag { top: 20px; right: 20px; }
+  /* 재는 동안: 자동 간격을 0으로, 아래로 붙여서 위에 남는 공간을 잼 */
+  body[data-page="home"] .hero-viewport.measure .hero-card .hero-copy { justify-content: flex-end !important; padding-top: 0 !important; }
+  body[data-page="home"] .hero-viewport.measure .hero-card .hero-copy .hero-stats,
+  body[data-page="home"] .hero-viewport.measure .hero-card.hero-50 .hero-copy .btns { margin-top: 0 !important; }
+  /* 어둡게 깔리는 부분도 제목 높이에 맞춰 */
+  body[data-page="home"] .hero .hero-card.hero-1::before,
+  body[data-page="home"] .hero .hero-card.hero-2::before,
+  body[data-page="home"] .hero .hero-card.hero-3::before {
+    background: linear-gradient(180deg, rgba(8,24,70,.42) 0, rgba(8,24,70,0) 60px, rgba(8,24,70,.08) calc(var(--ht, 64px) - 56px), rgba(8,24,70,.62) calc(var(--ht, 64px) + 30px), rgba(8,24,70,.9) calc(var(--ht, 64px) + 160px), rgba(8,24,70,.95) 100%); }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  body[data-page="home"] .hero .hero-card .hero-copy .lead,
+  body[data-page="home"] .hero .hero-card.hero-50 .hero-copy .lead,
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-copy .lead { margin-bottom: 16px; }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-copy .btns { margin-top: 16px; }
+}
+@media (max-width: 760px) {
+  body[data-page="home"] .hero .hero-card .hero-words span.m-off, body[data-page="home"] .hero .hero-card .lead span.m-off { display: none; }
+}
+@media (max-width: 760px) {
+  html[lang="en"] body[data-page="home"] .hero .hero-card.hero-50 .hero-copy .lead { font-size: 14.5px; line-height: 1.55; }
+}
+body[data-page="home"] .hero .hero-card .hero-words span.m-on, body[data-page="home"] .hero .hero-card .lead span.m-on { display: none; }
+@media (max-width: 760px) {
+  body[data-page="home"] .hero .hero-card .hero-words span.m-on { display: block; }
+  body[data-page="home"] .hero .hero-card .lead span.m-on { display: inline; }
+}
+
+/* 휴대폰 메인 2 ~ 4번: 숫자 줄을 설명과 버튼 사이 한가운데에 (남는 공간을 위아래 반반) */
+@media (max-width: 760px) {
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-copy .hero-stats { margin-bottom: auto; }
+  body[data-page="home"] .hero-viewport.measure .hero-card .hero-copy .hero-stats { margin-bottom: 0 !important; }
+}
+
+/* 휴대폰 메인 2번 배너: 이 배너일 때만 양옆 여백 없이 화면 끝까지 (아래 두 모서리만 둥글게). 넘어오면서 부드럽게 넓어짐 */
+@media (max-width: 760px) {
+  body[data-page="home"] .hero { transition: padding-left .5s cubic-bezier(.3,.7,.2,1), padding-right .5s cubic-bezier(.3,.7,.2,1); }
+  body[data-page="home"] .hero-viewport { transition: border-radius .5s cubic-bezier(.3,.7,.2,1); }
+  body[data-page="home"] .hero.hero-wide { padding-left: 0; padding-right: 0; }
+  body[data-page="home"] .hero.hero-wide .hero-viewport { border-radius: 0 0 18px 18px; }
+  body[data-page="home"] .hero.hero-wide .hero-card.hero-1.active { border-radius: 0 0 18px 18px; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  body[data-page="home"] .hero, body[data-page="home"] .hero-viewport { transition: none; }
+}
+/* 휴대폰 메인 2번 배너: 꽉 채우기 대신 양옆 4px 여백 + 각진 모서리(10px, 버튼과 같은 둥글기) */
+@media (max-width: 760px) {
+  body[data-page="home"] .hero.hero-wide { padding-left: 4px; padding-right: 4px; }
+  body[data-page="home"] .hero.hero-wide .hero-viewport,
+  body[data-page="home"] .hero.hero-wide .hero-card.hero-1.active { border-radius: 10px; }
+}
+/* 휴대폰 메인 배너 네 장 모두: 양옆 4px 여백 + 각진 모서리 10px (넘길 때 모양이 바뀌지 않음) */
+@media (max-width: 760px) {
+  body[data-page="home"] .hero, body[data-page="home"] .hero.hero-wide { padding-left: 4px; padding-right: 4px; }
+  body[data-page="home"] .hero .hero-viewport, body[data-page="home"] .hero.hero-wide .hero-viewport,
+  body[data-page="home"] .hero .hero-card, body[data-page="home"] .hero-track .hero-card:not(.active),
+  body[data-page="home"] .hero.hero-wide .hero-card.hero-1.active { border-radius: 10px; }
+}
+
+/* 휴대폰 메인 2 ~ 4번: 글 뒤 어두운 효과가 끊긴 띠 없이 위로 갈수록 서서히 옅어지게 (단계를 촘촘히) */
+@media (max-width: 760px) {
+  body[data-page="home"] .hero .hero-card.hero-1::before,
+  body[data-page="home"] .hero .hero-card.hero-2::before,
+  body[data-page="home"] .hero .hero-card.hero-3::before {
+    background: linear-gradient(180deg,
+      rgba(8,24,70,.38) 0, rgba(8,24,70,.2) 34px, rgba(8,24,70,.07) 70px, rgba(8,24,70,0) 100px,
+      rgba(8,24,70,.04) calc(var(--ht, 64px) - 120px), rgba(8,24,70,.14) calc(var(--ht, 64px) - 70px),
+      rgba(8,24,70,.3) calc(var(--ht, 64px) - 25px), rgba(8,24,70,.46) calc(var(--ht, 64px) + 20px),
+      rgba(8,24,70,.62) calc(var(--ht, 64px) + 75px), rgba(8,24,70,.76) calc(var(--ht, 64px) + 140px),
+      rgba(8,24,70,.87) calc(var(--ht, 64px) + 210px), rgba(8,24,70,.93) 100%); }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-words { text-shadow: 0 2px 18px rgba(4,14,44,.45); }
+}
+
+
+/* 휴대폰 메인 1번: 배경 그림 오른쪽의 출범식 사진(사람)이 카드 끝에 잘려 보이지 않게 — 그림 왼쪽 39%만 보이도록 폭 기준으로 키움 (영상 카드는 그대로) */
+@media (max-width: 760px) {
+  body[data-page="home"] .hero .hero-card.hero-50 { background-size: 255% auto; background-position: 0% 50%; }
+}
+
+/* 휴대폰 메인 2 ~ 4번: 어두운 효과를 더 길게 · 더 촘촘히 풀어서 경계선이 느껴지지 않게 (부드러운 곡선 모양으로 짙어짐) */
+@media (max-width: 760px) {
+  body[data-page="home"] .hero .hero-card.hero-1::before,
+  body[data-page="home"] .hero .hero-card.hero-2::before,
+  body[data-page="home"] .hero .hero-card.hero-3::before {
+    background: linear-gradient(180deg,
+      rgba(8,24,70,.3) 0, rgba(8,24,70,.2) 24px, rgba(8,24,70,.11) 52px, rgba(8,24,70,.05) 80px, rgba(8,24,70,.02) 105px,
+      rgba(8,24,70,.02) calc(var(--ht, 64px) - 190px), rgba(8,24,70,.06) calc(var(--ht, 64px) - 140px),
+      rgba(8,24,70,.13) calc(var(--ht, 64px) - 95px), rgba(8,24,70,.23) calc(var(--ht, 64px) - 50px),
+      rgba(8,24,70,.35) calc(var(--ht, 64px) - 5px), rgba(8,24,70,.48) calc(var(--ht, 64px) + 45px),
+      rgba(8,24,70,.6) calc(var(--ht, 64px) + 100px), rgba(8,24,70,.71) calc(var(--ht, 64px) + 160px),
+      rgba(8,24,70,.8) calc(var(--ht, 64px) + 225px), rgba(8,24,70,.87) calc(var(--ht, 64px) + 295px), rgba(8,24,70,.9) 100%); }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-words { text-shadow: 0 2px 22px rgba(4,14,44,.55); }
+  body[data-page="home"] .hero .hero-card:not(.hero-50) .lead { text-shadow: 0 1px 12px rgba(4,14,44,.5); }
+}
+
+/* 휴대폰 메인 2 ~ 4번 어두운 효과: 위쪽 옅은 띠와 아래쪽 짙어짐을 두 층으로 나눔
+   (한 줄 그라데이션에서는 제목 높이가 낮을 때 단계 위치가 겹쳐 한 지점에서 갑자기 어두워지는 선이 생겼음) */
+@media (max-width: 760px) {
+  body[data-page="home"] .hero .hero-card.hero-1::before,
+  body[data-page="home"] .hero .hero-card.hero-2::before,
+  body[data-page="home"] .hero .hero-card.hero-3::before {
+    background:
+      linear-gradient(180deg, rgba(8,24,70,.3) 0, rgba(8,24,70,.2) 24px, rgba(8,24,70,.11) 52px, rgba(8,24,70,.05) 80px, rgba(8,24,70,0) 110px),
+      linear-gradient(180deg,
+        rgba(8,24,70,0) calc(var(--ht, 64px) - 200px), rgba(8,24,70,.03) calc(var(--ht, 64px) - 160px),
+        rgba(8,24,70,.08) calc(var(--ht, 64px) - 120px), rgba(8,24,70,.15) calc(var(--ht, 64px) - 80px),
+        rgba(8,24,70,.24) calc(var(--ht, 64px) - 40px), rgba(8,24,70,.34) var(--ht, 64px),
+        rgba(8,24,70,.45) calc(var(--ht, 64px) + 50px), rgba(8,24,70,.57) calc(var(--ht, 64px) + 105px),
+        rgba(8,24,70,.68) calc(var(--ht, 64px) + 165px), rgba(8,24,70,.78) calc(var(--ht, 64px) + 230px),
+        rgba(8,24,70,.86) calc(var(--ht, 64px) + 300px), rgba(8,24,70,.9) calc(var(--ht, 64px) + 370px)); }
+}
+
+/* 휴대폰 표: 한글 낱말 중간에서 줄이 바뀌지 않게 (띄어쓰기에서만 줄바꿈 → '고화건조 / (분)') */
+@media (max-width: 760px) {
+  table th, table td { word-break: keep-all; overflow-wrap: break-word; }
+}
+
+/* 휴대폰: 아래 전화 · 견적 문의 띠를 없애고, 오른쪽 아래 둥근 버튼 → 누르면 자료실 · 견적 문의 · 전화가 위로 펼쳐짐 */
+.qfab, .qfab-dim { display: none; }
+@media (max-width: 760px) {
+  .mbar, .mbar.hide { display: none !important; }
+  .foot { padding-bottom: 96px; }
+  .qfab { display: block; position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 62; }
+  .qfab-btn { position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #171c61; color: #fff; box-shadow: 0 12px 26px -10px rgba(15,27,61,.6), 0 0 0 1px rgba(255,255,255,.12) inset; -webkit-tap-highlight-color: transparent; transition: background-color .15s, transform .15s; }
+  .qfab-btn:active { background: #0e1247; transform: scale(.96); }
+  .qfab-btn svg { grid-area: 1 / 1; transition: opacity .2s, transform .28s cubic-bezier(.3,.7,.2,1); }
+  .qfab-btn .x { opacity: 0; transform: rotate(-90deg) scale(.7); }
+  .qfab.open .qfab-btn .ic { opacity: 0; transform: rotate(90deg) scale(.7); }
+  .qfab.open .qfab-btn .x { opacity: 1; transform: none; }
+  .qfab-btn:focus-visible { outline: 3px solid #8fa2ff; outline-offset: 3px; }
+  .qfab-menu { position: absolute; right: 4px; bottom: 70px; display: grid; gap: 12px; justify-items: end; pointer-events: none; }
+  .qfab.open .qfab-menu { pointer-events: auto; }
+  .qfab-menu a { display: flex; align-items: center; gap: 10px; opacity: 0; transform: translateY(12px) scale(.96); transition: opacity .16s ease, transform .22s cubic-bezier(.3,.7,.2,1); -webkit-tap-highlight-color: transparent; }
+  .qfab.open .qfab-menu a { opacity: 1; transform: none; }
+  .qfab.open .qfab-menu a:nth-child(3) { transition-delay: 0s; }
+  .qfab.open .qfab-menu a:nth-child(2) { transition-delay: .04s; }
+  .qfab.open .qfab-menu a:nth-child(1) { transition-delay: .08s; }
+  .qfab-menu span { padding: 8px 14px; border-radius: 8px; background: #fff; color: #171c61; font-size: 15px; font-weight: 700; letter-spacing: -.02em; box-shadow: 0 8px 20px -10px rgba(15,27,61,.45); }
+  .qfab-menu i { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: #171c61; border: 1px solid #dfe3ec; box-shadow: 0 8px 20px -10px rgba(15,27,61,.45); transition: background-color .15s; }
+  .qfab-menu a:active i, .qfab-menu a:active span { background: #e9ecf6; }
+  .qfab-dim { display: block; position: fixed; inset: 0; z-index: 61; background: rgba(10,16,40,.38); opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+  .qfab-dim.show { opacity: 1; visibility: visible; }
+  /* 맨 위로 버튼은 둥근 버튼 바로 위에 (가운데 맞춤), 메뉴가 열리면 숨김 */
+  .to-top, body.mbar-hidden .to-top { right: 22px; bottom: calc(84px + env(safe-area-inset-bottom)); }
+  body.qfab-open .to-top { opacity: 0 !important; visibility: hidden !important; }
+  body.menu-open .qfab, body.menu-open .qfab-dim { display: none; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .qfab-menu a, .qfab-btn svg, .qfab-dim { transition: none; }
+}
+@media (max-width: 760px) { .qfab-menu span { white-space: nowrap; } }

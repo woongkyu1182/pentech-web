@@ -57,7 +57,7 @@ function initHero() {
   var n = slides.length, i = 0, timer = null, startX = 0, startY = 0, dx = 0, drag = false, moved = false, hover = false;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   // 휴대폰: 아래 오른쪽 '1 / 4' 번호 + 지금 화면 막대가 차오르면(7초) 다음 화면으로. 손가락을 대고 있는 동안은 멈춤
-  var PH = window.matchMedia('(max-width: 760px)');
+  var PH = window.matchMedia('(max-width: 760px)'), heroSec = vp.closest('.hero');
   var count = document.createElement('div'); count.className = 'hero-count'; count.setAttribute('aria-hidden', 'true');
   count.innerHTML = '<b>1</b> / ' + n; vp.appendChild(count);
   var tickBox = $('.hero-ticks');
@@ -74,6 +74,7 @@ function initHero() {
     if (ticks[i]) { void ticks[i].offsetWidth; ticks[i].classList.add('on'); }   // 막대 차오름을 처음부터 다시
     count.firstChild.textContent = i + 1;
     slides.forEach(function (s, j) { s.classList.toggle('active', j === i); if ('inert' in s) s.inert = j !== i; });
+    if (heroSec) heroSec.classList.toggle('hero-wide', slides[i].classList.contains('hero-1'));   // 휴대폰: 2번 배너일 때만 화면 끝까지 꽉 채움
   }
   function play() { stop(); if (!reduce) timer = setInterval(function () { if (!hover && !drag && !document.hidden && !PH.matches) go(i + 1); }, 7000); }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
@@ -113,6 +114,25 @@ function initHero() {
   }
   vp.addEventListener('pointerup', end); vp.addEventListener('pointercancel', end);
   vp.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  // 휴대폰: 제목 시작 높이를 네 장 모두 같게. 가장 긴 배너가 딱 들어가는 높이(꼬리표 아래 58px 보다 위로는 안 올라감)를 재서 --ht 로
+  function fit() {
+    if (!PH.matches) { vp.style.removeProperty('--ht'); return; }
+    var wide = heroSec && heroSec.classList.contains('hero-wide');
+    if (wide) heroSec.classList.remove('hero-wide');   // 좁은 폭 기준으로 재야 다른 배너가 넘치지 않음
+    vp.classList.add('measure');
+    var free = Infinity;
+    slides.forEach(function (s) { var c = s.querySelector('.hero-copy'), f = c && c.firstElementChild; if (f) free = Math.min(free, f.offsetTop); });
+    vp.classList.remove('measure');
+    if (wide) heroSec.classList.add('hero-wide');
+    if (free !== Infinity) vp.style.setProperty('--ht', Math.max(58, Math.floor(free)) + 'px');
+  }
+  var fitRaf = 0;
+  function fitSoon() { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fit); }
+  fit();
+  window.addEventListener('resize', fitSoon);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSoon);
+  if (window.MutationObserver) new MutationObserver(fitSoon).observe(track, { subtree: true, childList: true, characterData: true });   // 영어로 바뀔 때
 
   go(0); play();
 }

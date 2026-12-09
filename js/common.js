@@ -108,6 +108,34 @@ function buildChrome() {
   bar.innerHTML = '<a class="btn btn-line" href="tel:' + PHONE + '">' + ICON.phone + ' 전화</a><a class="btn btn-blue" href="contact.html#inquiry">견적 문의</a>';
   document.body.appendChild(bar);
 
+  // 휴대폰: 아래 전화 · 견적 문의 띠 대신 오른쪽 아래 둥근 버튼 하나. 누르면 자료실 · 견적 문의 · 전화 세 개가 위로 펼쳐짐
+  var qs = quick.querySelectorAll('svg');
+  var fab = document.createElement('div');
+  fab.className = 'qfab';
+  fab.innerHTML =
+    '<nav class="qfab-menu" id="qfabMenu" aria-label="' + T('빠른 메뉴') + '">' +
+      '<a href="spec.html"><span>자료실</span><i>' + qs[0].outerHTML + '</i></a>' +
+      '<a href="contact.html#inquiry"><span>견적 문의</span><i>' + qs[1].outerHTML + '</i></a>' +
+      '<a href="tel:' + PHONE + '"><span>전화</span><i>' + qs[2].outerHTML + '</i></a>' +
+    '</nav>' +
+    '<button type="button" class="qfab-btn" aria-expanded="false" aria-controls="qfabMenu" aria-label="' + T('문의 메뉴 열기') + '">' +
+      '<svg class="ic" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15v10.5h-9l-4.5 3.5v-3.5h-1.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="8.5" cy="10.8" r="1.1" fill="currentColor"/><circle cx="12" cy="10.8" r="1.1" fill="currentColor"/><circle cx="15.5" cy="10.8" r="1.1" fill="currentColor"/></svg>' +
+      '<svg class="x" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' +
+    '</button>';
+  var dim = document.createElement('div'); dim.className = 'qfab-dim';
+  document.body.appendChild(dim); document.body.appendChild(fab);
+  var fabBtn = fab.querySelector('.qfab-btn');
+  function setFab(open) {
+    fab.classList.toggle('open', open); dim.classList.toggle('show', open); document.body.classList.toggle('qfab-open', open);
+    fabBtn.setAttribute('aria-expanded', open); fabBtn.setAttribute('aria-label', T(open ? '문의 메뉴 닫기' : '문의 메뉴 열기'));
+    [].forEach.call(fab.querySelectorAll('.qfab-menu a'), function (a) { a.tabIndex = open ? 0 : -1; });
+  }
+  setFab(false);
+  fabBtn.addEventListener('click', function () { setFab(!fab.classList.contains('open')); });
+  dim.addEventListener('click', function () { setFab(false); });
+  fab.querySelector('.qfab-menu').addEventListener('click', function (e) { if (e.target.closest('a')) setFab(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fab.classList.contains('open')) { setFab(false); fabBtn.focus(); } });
+
   // ☰
   var burger = $('.burger', head);
   function setMenu(open) {
