@@ -9,7 +9,8 @@
 
 /* 큰 배너: 3장이 겹쳐서 서서히 바뀜 */
 .ptl-banner { position: relative; flex: 1 1 auto; min-height: 420px; overflow: hidden; border-radius: var(--ptl-r); color: #fff; background: #0b1f4d;
-  box-shadow: 0 22px 44px -22px rgba(14,24,80,.55), 0 2px 6px rgba(14,24,80,.08); outline: none; }
+  /* 그림자: 아래로 쏠린 진한 그림자 대신 사방으로 고르게 퍼지는 옅은 그림자 3겹 (가장자리 선 · 가까운 그림자 · 넓게 퍼지는 그림자) → 바탕 위로 살짝 떠 있는 느낌 */
+  box-shadow: 0 0 0 1px rgba(14,24,80,.05), 0 2px 8px rgba(14,24,80,.08), 0 6px 30px rgba(14,24,80,.13); outline: none; }
 .ptl-slide { position: absolute; inset: 0; background: #0b1f4d center / cover no-repeat; opacity: 0; visibility: hidden; transition: opacity .7s, visibility 0s .7s; }
 .ptl-slide.on { opacity: 1; visibility: visible; transition: opacity .7s; }
 .ptl-slide::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,24,80,.9) 0%, rgba(10,24,80,.62) 44%, rgba(10,24,80,0) 74%); }
@@ -30,9 +31,15 @@
 .ptl-more { display: inline-flex; gap: 8px; margin-top: 26px; font-size: 14.5px; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,.5); padding-bottom: 3px; }
 .ptl-more span { transition: transform .2s; }
 .ptl-more:hover span { transform: translateX(4px); }
-.ptl-dots { position: absolute; right: 34px; bottom: 30px; display: flex; gap: 6px; }
-.ptl-dots button { width: 10px; height: 4px; padding: 0; border: 0; background: rgba(255,255,255,.4); cursor: pointer; transition: width .3s, background-color .3s; }
-.ptl-dots button.on { width: 30px; background: #fff; }
+.ptl-dots { position: absolute; right: 34px; bottom: 30px; display: flex; gap: 8px; }
+.ptl-dots button { position: relative; width: 28px; height: 20px; padding: 0; border: 0; background: none; cursor: pointer; transition: width .35s; }
+.ptl-dots button::after { content: ""; position: absolute; left: 0; right: 0; top: 8.5px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.38) no-repeat linear-gradient(#fff, #fff); background-size: 0% 100%; transition: background-color .2s; }
+.ptl-dots button:hover::after { background-color: rgba(255,255,255,.7); }
+.ptl-dots button.on { width: 60px; }
+.ptl-dots button.on::after { animation: ptlFill 7s linear forwards; }
+.ptl-banner.hold .ptl-dots button.on::after { animation-play-state: paused; }
+@keyframes ptlFill { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+@media (prefers-reduced-motion: reduce) { .ptl-dots button.on::after { animation: none; background-size: 100% 100%; } }
 
 /* 세 가지 바로가기 */
 .ptl-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 4px 6px 0; }
@@ -43,42 +50,43 @@
 .ptl-links b { display: block; font-size: 15.5px; }
 .ptl-links small { display: block; margin-top: 3px; font-size: 12.5px; color: #8a91a5; }
 
-/* 배너 아래 공법 카드 4칸: 위 왼쪽 로고 타일 · 오른쪽 번호, 아래 제목 · 제품명 · 설명, 오른쪽 아래 화살표
-   마우스를 올리면 위 테두리에 노란 줄 + 화살표가 오른쪽으로 */
+/* 배너 아래 공법 카드 4칸: 위 왼쪽 큰 로고 타일 · 오른쪽 위 둥근 화살표, 아래 굵은 제목 + 제품명(앞에 노란 막대)
+   마우스를 올리면 위 테두리에 노란 줄 + 화살표 칸이 남색으로 */
 .ptl-tech { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.ptl-tech a { position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 176px; padding: 18px 18px 16px; overflow: hidden; background: #fff; border-radius: var(--ptl-r);
+.ptl-tech > a, .ptl-tech > .multi { position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 176px; padding: 20px 20px 18px; overflow: hidden; background: #fff; border-radius: var(--ptl-r);
   box-shadow: 0 12px 26px -16px rgba(14,24,80,.32), 0 1px 3px rgba(14,24,80,.06); transition: transform .2s, box-shadow .2s; }
-.ptl-tech a::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--ptl-gold); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
-.ptl-tech a:hover { transform: translateY(-3px); box-shadow: 0 18px 32px -16px rgba(14,24,80,.4), 0 1px 3px rgba(14,24,80,.06); }
-.ptl-tech a:hover::before { transform: none; }
-.ptl-tech .mk { display: flex; align-items: center; justify-content: center; gap: 4px; width: 56px; height: 56px; background: #f2f4f9; }
-.ptl-tech .mk img { width: auto; height: 34px; }
-.ptl-tech .two .mk { width: 76px; }
-.ptl-tech .two .mk img { height: 26px; }
-.ptl-tech .no { position: absolute; right: 18px; top: 16px; font-size: 13px; font-weight: 800; letter-spacing: .04em; color: #c3c8d4; }
-.ptl-tech .tx { display: flex; flex-direction: column; padding-right: 26px; }
-.ptl-tech b { font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
-.ptl-tech em { margin-top: 5px; font-style: normal; font-size: 13px; font-weight: 700; color: var(--ptl-navy); }
-.ptl-tech small { margin-top: 2px; font-size: 12.5px; color: #8a91a5; }
-.ptl-tech .go { position: absolute; right: 18px; bottom: 16px; font-style: normal; font-size: 17px; color: #b3b9c8; transition: transform .2s, color .2s; }
-.ptl-tech a:hover .go { transform: translateX(4px); color: var(--ptl-navy); }
+.ptl-tech > a::before, .ptl-tech > .multi::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--ptl-gold); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+.ptl-tech > a:hover, .ptl-tech > .multi:hover { transform: translateY(-3px); box-shadow: 0 18px 32px -16px rgba(14,24,80,.4), 0 1px 3px rgba(14,24,80,.06); }
+.ptl-tech > a:hover::before { transform: none; }
+.ptl-tech .mk { display: flex; align-items: center; justify-content: center; gap: 6px; width: 68px; height: 68px; background: #fff; border: 1px solid #e3e7f0; box-shadow: 0 6px 14px -8px rgba(14,24,80,.28); }
+.ptl-tech .mk img { width: auto; height: 44px; }
+.ptl-tech .two .mk { width: 96px; }
+.ptl-tech .two .mk img { height: 34px; }
+.ptl-tech .tx { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ptl-tech b { white-space: nowrap; font-size: 19px; line-height: 1.25; font-weight: 800; letter-spacing: -.03em; color: #141a3a; }
+.ptl-tech em { white-space: nowrap; display: flex; align-items: center; gap: 7px; font-style: normal; font-size: 15px; font-weight: 700; color: var(--ptl-navy); }
+.ptl-tech em::before { content: ""; flex: none; width: 3px; height: 14px; background: var(--ptl-gold); }
+.ptl-tech .go { position: absolute; right: 18px; top: 20px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font-style: normal; font-size: 15px; color: var(--ptl-navy); background: #eef1f8; transition: background-color .2s, color .2s, transform .2s; }
+.ptl-tech > a:hover .go { background: var(--ptl-navy); color: #fff; transform: translateX(3px); }
 .ptl-tech .ai { background: var(--ptl-navy); color: #fff; box-shadow: 0 16px 30px -16px rgba(14,24,80,.6); }
-.ptl-tech .ai .mk { background: rgba(255,255,255,.1); }
-.ptl-tech .ai .mk svg { width: 32px; height: 32px; stroke: var(--ptl-gold); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.ptl-tech .ai .no { color: rgba(255,255,255,.35); }
-.ptl-tech .ai em { color: var(--ptl-gold); }
-.ptl-tech .ai small { color: rgba(255,255,255,.65); }
-.ptl-tech .ai .go { color: rgba(255,255,255,.5); }
-.ptl-tech .ai:hover .go { color: var(--ptl-gold); }
+.ptl-tech .ai .mk { background: #fff; border-color: #fff; box-shadow: none; }
+.ptl-tech .ai .mk svg { width: 40px; height: 40px; stroke: var(--ptl-navy); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ptl-tech .ai b { color: #fff; }
+.ptl-tech .ai em { color: #fff; }
+.ptl-tech .ai .go { color: #fff; background: rgba(255,255,255,.14); }
+.ptl-tech .ai:hover .go { background: var(--ptl-gold); color: #000; }
+
+/* 큰 배너: 어디를 눌러도 그 배너의 링크로 (넘김 점 · 링크 자체는 그대로) */
+.ptl-banner { cursor: pointer; }
 
 /* 오른쪽: 이벤트 · 소식 */
 .ptl-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
 .ptl-h h3 { margin: 0; font-size: 17px; font-weight: 800; }
 .ptl-h .more { font-size: 12.5px; color: #8a91a5; }
 .ptl-h .more:hover { color: var(--ptl-navy); }
-.ptl-event { display: block; position: relative; height: 146px; overflow: hidden; border-radius: var(--ptl-r); color: #fff;
+.ptl .ptl-event { display: block; position: relative; height: 146px; overflow: hidden; border-radius: var(--ptl-r); color: #fff;
   background: #0e1a4f url("../images/hd/main/hero-project50.webp") -310px -160px / 740px auto no-repeat;
-  box-shadow: 0 16px 32px -18px rgba(14,24,80,.55), 0 1px 3px rgba(14,24,80,.08); }
+  box-shadow: 0 0 0 1px rgba(14,24,80,.05), 0 2px 8px rgba(14,24,80,.08), 0 6px 22px rgba(14,24,80,.1); }
 .ptl-event::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,16,60,.95) 0%, rgba(8,16,60,.75) 38%, rgba(8,16,60,0) 72%); }
 .ptl-event .tag { position: absolute; z-index: 1; right: 12px; top: 12px; box-shadow: none; padding: 4px 9px; font-size: 11.5px; font-weight: 700; color: #000; background: #f5c242; }
 .ptl-event .play { position: absolute; left: 14px; top: 14px; width: 36px; height: 36px; border-radius: 50%; background: #fff; box-shadow: 0 6px 16px -6px rgba(0,0,0,.6); transition: transform .2s; }
@@ -142,8 +150,15 @@ body.is-portal .head .burger span { background: #fff; }
 .ptl-acts b { font-size: 15px; font-weight: 800; }
 .ptl-acts small { font-size: 12px; color: #8a91a5; }
 .ptl-acts .main { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; background: var(--ptl-navy); color: #fff; box-shadow: 0 16px 30px -16px rgba(14,24,80,.6); }
-.ptl-acts .main span { display: flex; flex-direction: column; gap: 3px; }
-.ptl-acts .main b { font-size: 17px; }
+.ptl-acts .main { overflow: hidden; }
+.ptl-acts .main .ph, .ptl-acts .main .iq { display: flex; flex-direction: column; gap: 2px; transition: transform .3s cubic-bezier(.3,.7,.2,1), opacity .25s; }
+.ptl-acts .main .iq { white-space: nowrap; position: absolute; left: 16px; top: 50%; transform: translateY(40%); opacity: 0; }
+.ptl-acts .main .ph { transform: none; }
+.ptl-acts .main:hover .ph, .ptl-acts .main:focus-visible .ph { transform: translateY(-40%); opacity: 0; }
+.ptl-acts .main:hover .iq, .ptl-acts .main:focus-visible .iq { transform: translateY(-50%); opacity: 1; }
+.ptl-acts .main .ph b { font-size: 26px; line-height: 1.1; font-weight: 800; letter-spacing: -.01em; }
+.ptl-acts .main:hover, .ptl-acts .main:focus-visible { transform: none; }
+.ptl-acts .main .iq b { font-size: 22px; line-height: 1.1; }
 .ptl-acts .main small { color: rgba(255,255,255,.7); }
 .ptl-acts .main i { font-style: normal; font-size: 20px; color: var(--ptl-gold); transition: transform .2s; }
 .ptl-acts .main:hover i { transform: translateX(4px); }
@@ -164,3 +179,104 @@ body.is-portal .head .burger span { background: #fff; }
   body.is-portal .foot .big-tel { font-size: 24px; margin: 0 0 6px; line-height: 1.2; }
   body.is-portal .foot .disc { margin-top: 18px; padding-top: 14px; font-size: 11.5px; }
 }
+
+/* PC: 첫 화면 구역이 언제나 화면 높이와 똑같이 (바닥글은 스크롤해야 보임). 가로가 좁아 내용을 더 못 키우는 화면은 위아래 가운데 */
+@media (min-width: 981px) {
+  .ptl { box-sizing: border-box; min-height: 100vh; padding-bottom: 18px; display: flex; flex-direction: column; justify-content: center; }
+}
+
+/* 큰 배너 진행 막대: 배너 왼쪽 아래, 지금 배너의 링크('회사소개 보기 →' 등) 바로 밑에서 링크 길이만큼 늘어나 밑줄처럼 차오름 (길이 · 링크 자리는 js) */
+.ptl-more { border-bottom: 0; }
+.ptl-dots { left: 50px; right: auto; bottom: 8px; }
+.ptl-dots button { height: 12px; }
+.ptl-dots button::after { top: 4.5px; }
+
+/* 기술 카드 (AI 외벽 진단 카드는 그대로): 로고는 흰 판 없이 카드 위에 바로, 제품명 줄 없이 분야 제목만, 화살표는 연한 회색 화살표만
+   마우스 · 키보드로 올리면 로고색 상자가 카드를 덮고 흰 글씨로 제품명 (바닥재 · 특수 방수는 세 상자가 위에서부터 차례로) */
+.ptl-tech > a:not(.ai) .mk, .ptl-tech .multi .mk { width: auto; height: 60px; padding: 0; gap: 8px; justify-content: flex-start; background: none; border: 0; box-shadow: none; }
+.ptl-tech > a:not(.ai) .mk img { height: 56px; }
+.ptl-tech .multi .mk { gap: 6px; }
+.ptl-tech .multi .mk img { height: 30px; }
+@media (max-width: 1150px) { .ptl-tech .multi .mk img { height: 25px; } .ptl-tech .multi .pua { font-size: 14px !important; } }
+.ptl-tech .multi .pua { font-size: 16px; font-weight: 900; letter-spacing: -.02em; color: #1f5fd1; }
+.ptl-tech > a:not(.ai) .go, .ptl-tech .multi > .go { width: auto; height: auto; top: 18px; right: 20px; background: none; border-radius: 0; font-size: 20px; color: #c5cad6; transform: none; }
+.ptl-tech .pick { position: absolute; inset: 0; z-index: 2; display: grid; grid-auto-rows: 1fr; pointer-events: none; }
+.ptl-tech .pick > * { display: flex; align-items: center; justify-content: space-between; padding: 0 18px; font-size: 16px; font-weight: 800; letter-spacing: -.02em; color: #fff; background: var(--c);
+  opacity: 0; transform: translateY(-8px); transition: opacity .2s, transform .25s cubic-bezier(.3,.7,.2,1), filter .2s; }
+.ptl-tech > a .pick > * { padding: 0 20px; font-size: 21px; }
+.ptl-tech .pick > :nth-child(2) { transition-delay: .06s; }
+.ptl-tech .pick > :nth-child(3) { transition-delay: .12s; }
+.ptl-tech .pick i { font-style: normal; font-size: 15px; transition: transform .2s; }
+.ptl-tech > a .pick i { font-size: 19px; }
+.ptl-tech .multi:hover .pick, .ptl-tech .multi:focus-within .pick { pointer-events: auto; }
+.ptl-tech > :hover .pick > *, .ptl-tech > :focus-within .pick > *, .ptl-tech > a:focus-visible .pick > * { opacity: 1; transform: none; }
+.ptl-tech .multi .pick a:hover, .ptl-tech .multi .pick a:focus-visible { filter: brightness(1.12); }
+.ptl-tech > a:hover .pick i, .ptl-tech .pick a:hover i, .ptl-tech .pick a:focus-visible i { transform: translateX(4px); }
+
+/* 기술 카드 네 개 크기 맞춤: 로고 줄 높이 60 · 제목 20px 로 같게, 마우스 올릴 때 위 노란 바 없앰 (AI 카드도) */
+.ptl-tech > a::before, .ptl-tech > .multi::before { display: none; }
+.ptl-tech .tx b { font-size: 20px; }
+.ptl-tech > a:not(.ai) .mk img { height: 52px; }
+.ptl-tech .ai .mk { width: 60px; height: 60px; }
+.ptl-tech .ai .mk svg { width: 36px; height: 36px; }
+.ptl-tech .ai .go { top: 18px; }
+
+/* 기술 카드 네 개: 로고와 제목을 한 묶음으로 카드 한가운데 (화살표는 오른쪽 위 그대로) */
+.ptl-tech > a, .ptl-tech > .multi { justify-content: center; align-items: center; gap: 14px; text-align: center; }
+.ptl-tech > a:not(.ai) .mk, .ptl-tech .multi .mk { justify-content: center; }
+.ptl-tech .tx { align-items: center; }
+
+/* 기술 카드 화살표는 오른쪽 아래 (AI 카드도). 마우스 올렸을 때 상자마다 어디에 쓰는지 작은 글씨 + 제품명 */
+.ptl-tech > a:not(.ai) .go, .ptl-tech .multi > .go, .ptl-tech .ai .go { top: auto; bottom: 16px; right: 18px; }
+.ptl-tech .pick > * > span { display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.ptl-tech .pick small { font-size: 11.5px; font-weight: 600; letter-spacing: -.01em; color: rgba(255,255,255,.82); }
+.ptl-tech > a .pick small { font-size: 13px; }
+.ptl-tech > a, .ptl-tech > .multi { padding-top: 16px; padding-bottom: 40px; }   /* 아래 화살표 자리만큼 묶음을 살짝 위로 */
+.ptl-tech > a:not(.ai) .go, .ptl-tech .multi > .go, .ptl-tech .ai .go { bottom: 14px; right: 16px; }
+.ptl-tech .pick > * { box-shadow: 0 1px 0 var(--c); }   /* 상자 사이 틈으로 뒤 글씨가 비치지 않게 */
+/* 기술 카드 화살표 없앰 → 로고 · 제목 묶음을 카드 정중앙에 (위아래 여백 같게) */
+.ptl-tech > a, .ptl-tech > .multi { padding-top: 18px; padding-bottom: 18px; }
+
+/* AI 외벽 진단 카드: 드론 아이콘 흰색, 흰 판 없이 */
+.ptl-tech .ai .mk { background: none; border: 0; box-shadow: none; }
+.ptl-tech .ai .mk svg { width: 52px; height: 52px; stroke: #fff; stroke-width: 1.5; }
+/* 큰 배너: 노란 윗글 · 회색 설명 빼고 제목 + 숫자 세 칸 + 링크만. 묶음을 배너 왼쪽 아래에 붙여 링크 밑 진행 막대 자리는 그대로 */
+.ptl-copy { position: absolute; left: 0; right: 0; bottom: 22px; padding: 0 0 0 50px; }
+.ptl-copy h1, .ptl-copy h2 { margin-top: 0; }
+
+/* 기술 카드: 마우스 색 상자 없앰 → 네 카드 모두 살짝 떠오르고 로고만 조금 커짐. 앞 세 카드 위에 순서 숫자 01 · 02 · 03 (숫자 · 로고 · 제목 한 묶음으로 가운데)
+   AI 카드는 숫자 자리만 비워 둬서 로고 · 제목 높이가 다른 카드와 같음 */
+.ptl-tech .no { display: block; height: 16px; margin-bottom: -2px; font-size: 13px; line-height: 16px; font-weight: 800; letter-spacing: .12em; color: #b6bdcc; }
+.ptl-tech .mk > * { transition: transform .25s cubic-bezier(.3,.7,.2,1); }
+.ptl-tech > a:hover .mk > *, .ptl-tech > a:focus-visible .mk > * { transform: scale(1.07); }
+.ptl-tech > .ai:hover, .ptl-tech > a:hover { transform: translateY(-4px); }
+.ptl-tech > a.multi .mk img { height: 30px; }   /* 바닥재 카드는 로고가 셋이라 작게 */
+@media (max-width: 1150px) { .ptl-tech > a.multi .mk img { height: 25px; } }
+
+/* PC 큰 배너 글씨 키움: 제목 46px 중심으로 숫자 칸 · 링크도 같은 비율 (약 1.28배), 왼쪽 어두운 그라데이션 조금 넓힘 */
+@media (min-width: 981px) {
+  .ptl-copy h1, .ptl-copy h2 { font-size: 46px; line-height: 1.2; }
+  .ptl-stats { width: 540px; margin-top: 32px !important; padding-top: 20px !important; }
+  .ptl-stats li { padding: 0 34px; }
+  .ptl-stats b { font-size: 31px; }
+  .ptl-stats b small { margin-left: 3px; font-size: 16px; }
+  .ptl-stats span { margin-top: 4px; font-size: 15px; }
+  .ptl-more { margin-top: 30px; font-size: 17px; gap: 10px; }
+  .ptl-slide::before { background: linear-gradient(90deg, rgba(10,24,80,.92) 0%, rgba(10,24,80,.7) 50%, rgba(10,24,80,0) 82%); }
+}
+
+/* PC 맨 위 머리글 높이 살짝 줄임 (68 → 58px), 로고도 조금 작게 */
+@media (min-width: 981px) {
+  body.is-portal { --head-h: 58px; }
+  body.is-portal .head .logo img { height: 34px; width: auto; }
+}
+
+/* 맨 위 바의 견적 · 협약 문의 버튼 뺌 (오른쪽 남색 상자에 같은 링크가 있음) */
+body.is-portal .head .tel-pill { display: none; }
+
+/* PC: 큰 배너 높이 키움 (420 → 470px), 왼쪽 · 오른쪽 구역 사이 24 → 32px */
+@media (min-width: 981px) {
+  .ptl-banner { min-height: 470px; }
+  .ptl-grid { column-gap: 32px; }
+}
+@media (min-width: 981px) and (max-width: 1150px) { .ptl-tech > a.multi .tx b { font-size: 18.5px; } }   /* 좁은 PC에서 바닥재 · 특수 시설 제목이 카드를 넘지 않게 */
