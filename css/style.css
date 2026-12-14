@@ -4677,3 +4677,22 @@ body.tech-all .co-close { margin-top: clamp(44px, 5.4vw, 68px); padding-top: 32p
   .tech-all .toc-drop .toc-cur { font-weight: 800; color: var(--ink); }
   .tech-all .toc-drop .toc-cur::before { content: none; }
 }
+
+/* 12-15: 휴대폰 메인 '공법 찾기' 다섯 버튼 → 공법 페이지 시공 과정처럼 카드 위에 붙은 책갈피 탭.
+   선택된 탭은 카드와 같은 흰색 · 더 높게 · 남색 굵은 글씨, 나머지는 연회색 띠로 이어지고 사이에 짧은 세로선. PC는 그대로 */
+@media (max-width: 760px) {
+  body[data-page="home"] .finder { row-gap: 0; }
+  body[data-page="home"] .finder-tabs { display: flex; align-items: flex-end; gap: 0; position: relative; top: auto; z-index: 1; margin-bottom: -1px; }
+  body[data-page="home"] .finder-tabs button, body[data-page="home"] .finder-tabs button:hover { flex: 1 1 0; position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 54px; padding: 8px 2px; border: 0 !important; border-radius: 0; background: #eceef2; color: #5f6472; box-shadow: none; -webkit-tap-highlight-color: transparent; transition: background .15s; }
+  body[data-page="home"] .finder-tabs button:first-child { border-top-left-radius: 16px; }
+  body[data-page="home"] .finder-tabs button:last-child { border-top-right-radius: 16px; }
+  body[data-page="home"] .finder-tabs button .ft-m { font-size: min(13.5px, 3.5vw); font-weight: 600; color: inherit; }
+  body[data-page="home"] .finder-tabs button[aria-selected="true"] { min-height: 64px; border-radius: 16px 16px 0 0; background: #fff; color: #171c61; box-shadow: 0 -6px 14px -8px rgba(14,17,22,.12); }
+  body[data-page="home"] .finder-tabs button[aria-selected="true"] .ft-m { font-size: min(15px, 3.9vw); font-weight: 800; color: #171c61; }
+  body[data-page="home"] .finder-tabs button[aria-selected="false"] + button[aria-selected="false"]::after { content: ""; position: absolute; left: 0; top: 30%; bottom: 30%; width: 1px; background: #d3d7df; }
+  body[data-page="home"] .finder-tabs button[aria-selected="false"]:active { background: #e1e4ea; }
+  body[data-page="home"] .finder-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  body[data-page="home"] .finder-panel { border-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
+  html[lang="en"] body[data-page="home"] .finder-tabs button .ft-m { font-size: min(11.5px, 2.9vw); }
+  html[lang="en"] body[data-page="home"] .finder-tabs button[aria-selected="true"] .ft-m { font-size: min(12.5px, 3.2vw); }
+}
