@@ -4554,3 +4554,10 @@ body[data-page="home"] .hero .hero-card.hero-50 .ev-year { margin: 0 0 10px; fon
   body[data-page="home"] .hero .hero-card.hero-50 .ev-chips li b { line-height: 1.1; }
   body[data-page="home"] .hero .hero-card.hero-50 .ev-chips li span { font-weight: 400; }
 }
+
+/* 영어(EN)로 바꾸면 1번 배너 출범식 사진 속 글씨도 영어로 (화면 문구 · 빨강 · 노랑 띠 · 연단 팻말)
+   PC: 배너 배경 그림 / 휴대폰(760px 이하): 출범식 사진 카드 */
+html[lang="en"] .hero-card.hero-50 { background-image: url("../images/hd/main/hero-project50-en.webp?v=1"); }
+@media (max-width: 760px) {
+  html[lang="en"] body[data-page="home"] .hero .hero-50 .btn-play { background-image: linear-gradient(0deg, rgba(8,24,70,.82) 0, rgba(8,24,70,0) 42%), url("../images/hd/main/hero-project50-poster-en.webp?v=1"); }
+}
