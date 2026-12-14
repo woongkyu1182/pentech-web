@@ -38,7 +38,7 @@ var ICON = {
 };
 
 var NAV = [
-  { key: 'tech', label: '기술공법', href: 'tech.html?id=roof', sub: [['전체 공법', 'tech-all.html', '한눈에 보기']].concat(TECH.map(function (t) { return [t.name, 'tech.html?id=' + t.id, t.area]; })) },   // 12-14: 맨 위 '전체 공법'(다섯 공법을 한 페이지에)
+  { key: 'tech', label: '기술공법', href: 'tech-all.html', sub: [['전체 공법', 'tech-all.html', '한눈에 보기']].concat(TECH.map(function (t) { return [t.name, 'tech.html?id=' + t.id, t.area]; })) },   // 12-14: 맨 위 '전체 공법'(다섯 공법을 한 페이지에)
   { key: 'cases', label: '시공사례', href: 'cases.html', sub: [['지붕방수', 'cases.html#roof', '루프가드'], ['외벽보수 · 방수', 'cases.html#wall', '월터가드'], ['바닥재', 'cases.html#floor', '펜터가드 외']] },
   { key: 'about', label: '회사소개', href: 'ceo.html', sub: [['CEO 인사말', 'ceo.html'], ['회사소개', 'company.html'], ['연혁', 'history.html'], ['비전 · ESG', 'vision.html'], ['특허 및 인증', 'cert.html'], ['회사 위치', 'location.html']] },
   { key: 'partner', label: '협력기업', href: 'partners.html', sub: [['협약사 리스트', 'partners.html#list'], ['협약 문의', 'contact.html?kind=협약#inquiry']] },
