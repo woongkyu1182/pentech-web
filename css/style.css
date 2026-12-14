@@ -4588,7 +4588,7 @@ html[lang="en"] .hero-card.hero-50 { background-image: url("../images/hd/main/he
   .procview:not(.pc-card) .pv-chip b { font-weight: 800; }
   .procview:not(.pc-card) .pv-chip i { width: 1px; height: 10px; background: rgba(255,255,255,.45); }
   .procview:not(.pc-card) .pv-chip span { overflow: hidden; text-overflow: ellipsis; }
-  /* 이전 · 다음 단추 줄 뺌 */
-  .procview:not(.pc-card) .pv-nav { display: none; }
+  /* 이전 · 다음 단추 줄 뺌, 사진 위 '하도  1 / 6' 제목줄도 뺌 (단계 이름은 사진 이름표 · 오른쪽 목록에 있음) */
+  .procview:not(.pc-card) .pv-nav, .procview:not(.pc-card) .pv-cap { display: none; }
 }
 @media (min-width: 981px) and (prefers-reduced-motion: reduce) { .pv-tabs-wide.sw button[aria-selected="true"]::after { animation: none; } }
