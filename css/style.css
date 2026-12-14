@@ -4668,3 +4668,14 @@ html[lang="en"] .hero-card.hero-50 { background-image: url("../images/hd/main/he
 @media (max-width: 760px) {
   body[data-page="contact"] .page-head h1 br { display: none; }
 }
+
+/* 기술공법 > 전체 공법(tech-all.html): 다섯 공법 목록은 회사소개 '핵심 방수 · 보수 솔루션'과 같은 간격 */
+body.tech-all .page-head { padding: calc(var(--head-h) + 40px) 0 56px; }
+body.tech-all .sec { padding: 72px 0; }
+body.tech-all .sec-head { margin-bottom: 22px; }
+body.tech-all .co-row { margin-top: clamp(36px, 4.4vw, 60px); scroll-margin-top: 24px; }   /* 목차 누르면 목차 띠 바로 아래로 (html 의 scroll-padding 에 더해짐) */
+body.tech-all .co-close { margin-top: clamp(44px, 5.4vw, 68px); padding-top: 32px; }
+@media (max-width: 760px) {
+  body.tech-all .page-head { padding: calc(var(--head-h) + 28px) 0 48px; }
+  body.tech-all .sec { padding: 56px 0; }
+}
