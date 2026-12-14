@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>/* 태블릿(짧은 변 600px 이상)은 PC 화면으로: 지금 방향의 폭이 1024px보다 좁으면 PC 화면을 1024px 폭으로 그려 기기 폭에 맞게 통째로 줄여 보여 줌 (휴대폰은 그대로 모바일 화면) */(function(){var m=document.querySelector('meta[name="viewport"]');if(!m)return;function fit(){var a=screen.width,b=screen.height,s=Math.min(a,b),l=Math.max(a,b),w=window.matchMedia('(orientation: landscape)').matches?l:s;m.setAttribute('content',s>=600&&w<1024?'width=1024':'width=device-width, initial-scale=1.0');}fit();window.addEventListener('orientationchange',function(){setTimeout(fit,80);});})();</script>
 <title>(주)펜테크 — 건설보수 전문 기업 | 리디자인 시안</title>
 <meta name="description" content="지붕부터 외벽, 바닥, 지하주차장까지. 특허 방수 공법의 건설보수 전문 기업 펜테크 — 웹 수업 과제 리디자인 시안">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261214-m251">
+<link rel="stylesheet" href="css/style.css?v=20261214-m256">
 </head>
 <body data-page="home">
 
@@ -218,10 +219,10 @@
   </section>
 </main>
 
-<script src="js/data.js?v=20261214-m251"></script>
-<script src="js/common.js?v=20261214-m251"></script>
-<script src="js/home.js?v=20261214-m251"></script>
-<script src="js/i18n-dict.js?v=20261214-m251"></script>
-<script src="js/i18n.js?v=20261214-m251"></script>
+<script src="js/data.js?v=20261214-m256"></script>
+<script src="js/common.js?v=20261214-m256"></script>
+<script src="js/home.js?v=20261214-m256"></script>
+<script src="js/i18n-dict.js?v=20261214-m256"></script>
+<script src="js/i18n.js?v=20261214-m256"></script>
 </body>
 </html>

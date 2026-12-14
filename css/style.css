@@ -4618,3 +4618,27 @@ html[lang="en"] .hero-card.hero-50 { background-image: url("../images/hd/main/he
   .procview:not(.pc-card) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
   .procview:not(.pc-card) > .pv-steps { order: -1; }
 }
+
+/* 태블릿 세로(PC 화면을 1024px 폭으로 줄여 보여 줌) 같은 세로로 긴 화면: 배너가 화면 높이를 따라 너무 길어지지 않게 폭 기준 상한
+   (1440 × 900 같은 보통 PC 화면에서는 상한에 안 걸려 그대로) */
+@media (min-width: 981px) {
+  body[data-page="home"] .hero .hero-card { max-height: calc(100vw * .72); }
+  body[data-page] .page-head, body[data-page] .page-head.slim { max-height: min(900px, calc(100vw * .62)); }
+}
+
+/* 휴대폰(760px 이하) 메인 배너 4장: 제목 크기를 하나로 (예전 36 / 37.4 / 32.8 / 32.8px 제각각) — 화면 폭에 따라 함께 늘고 줄음 (390px → 34px) */
+@media (max-width: 760px) {
+  body[data-page="home"] .hero .hero-card.hero-50 .hero-words, body[data-page="home"] .hero .hero-card.hero-1 .hero-words,
+  body[data-page="home"] .hero .hero-card.hero-2 .hero-words, body[data-page="home"] .hero .hero-card.hero-3 .hero-words { font-size: clamp(28px, 8.7vw, 38px); }
+  html[lang="en"] body[data-page="home"] .hero .hero-card.hero-50 .hero-words, html[lang="en"] body[data-page="home"] .hero .hero-card.hero-1 .hero-words,
+  html[lang="en"] body[data-page="home"] .hero .hero-card.hero-2 .hero-words, html[lang="en"] body[data-page="home"] .hero .hero-card.hero-3 .hero-words { font-size: clamp(21px, 6.2vw, 27px); }
+}
+
+/* 휴대폰(760px 이하) 누르기 쉬운 크기: 글자 크기 · 모양은 그대로 두고 누르는 영역만 위아래로 넓힘 (손가락 기준 약 40px)
+   - 바닥글 링크(견적 문의 · 자주 묻는 질문 · 블로그 · 유튜브): 높이 17px → 37px
+   - 연혁 시기 탭(Infinity · Revolution …): 띠 안쪽 여백을 링크 쪽으로 옮겨 띠 높이는 그대로, 누르는 영역 17px → 45px */
+@media (max-width: 760px) {
+  .foot ul a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+  .hx-tab { padding-top: 0; padding-bottom: 0; }
+  .hx-tab a { display: block; padding: 11px 0; }
+}

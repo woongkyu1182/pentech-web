@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>/* 태블릿(짧은 변 600px 이상)은 PC 화면으로: 지금 방향의 폭이 1024px보다 좁으면 PC 화면을 1024px 폭으로 그려 기기 폭에 맞게 통째로 줄여 보여 줌 (휴대폰은 그대로 모바일 화면) */(function(){var m=document.querySelector('meta[name="viewport"]');if(!m)return;function fit(){var a=screen.width,b=screen.height,s=Math.min(a,b),l=Math.max(a,b),w=window.matchMedia('(orientation: landscape)').matches?l:s;m.setAttribute('content',s>=600&&w<1024?'width=1024':'width=device-width, initial-scale=1.0');}fit();window.addEventListener('orientationchange',function(){setTimeout(fit,80);});})();</script>
 <title>회사소개 — (주)펜테크 | 리디자인 시안</title>
 <meta http-equiv="refresh" content="0; url=ceo.html">
 <script>
