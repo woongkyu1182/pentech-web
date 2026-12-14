@@ -229,7 +229,7 @@ function initProc(t) {
     return '<b>' + (s.done ? '시공 완료' : esc(s.tag)) + (/차$/.test(s.tag) ? '<span class="gj"> 공정</span>' : '') + '</b>' + (s.done ? '' : '<i></i><span class="lb">' + esc(s.label) + '</span>');
   }
   function tabsHtml(cls) {   // PC 카드(루프가드 시안): 왼쪽 단계 목록 위에 붙은 책갈피 탭 (슁글 지붕 · 슬라브 지붕). 휴대폰 · 태블릿에서는 숨기고 위의 단추 줄을 씀
-    if (cls === 'pv-tabs-m' ? !t.process.length : (t.process.length < 2 || !PCCARD)) return '';   // 휴대폰 책갈피는 모든 공법 (종류가 하나뿐이어도 이름표처럼 하나), PC 책갈피는 루프가드만   // 휴대폰 책갈피(pv-tabs-m)는 모든 공법, PC 책갈피는 루프가드만
+    if (cls === 'pv-tabs-m' ? !t.process.length : t.process.length < 2) return '';   // PC 책갈피: 루프가드는 목록 위, 다른 공법은 사진 · 목록 위 한 줄(pv-tabs-wide)   // 휴대폰 책갈피는 모든 공법 (종류가 하나뿐이어도 이름표처럼 하나), PC 책갈피는 루프가드만   // 휴대폰 책갈피(pv-tabs-m)는 모든 공법, PC 책갈피는 루프가드만
     return '<div class="pv-tabs n' + t.process.length + (cls ? ' ' + cls : '') + '" role="tablist" aria-label="시공 종류">' + t.process.map(function (p, pi) {
       return '<button type="button" role="tab" aria-selected="' + (pi === g) + '" data-g="' + pi + '">' + esc(p.title) + '</button>';
     }).join('') + '</div>';
@@ -326,7 +326,7 @@ function initProc(t) {
     var oInd = pcOn() && from >= 0 && from !== i && box.querySelector('.pv-ind'), oldInd = oInd ? { top: oInd.offsetTop, h: oInd.offsetHeight } : null;
     var oImg = pcOn() && from >= 0 && from !== i && box.querySelector('.pv-photo img'), oldSrc = oImg ? oImg.getAttribute('src') : '';
     if (pre !== g) { pre = g; items.forEach(function (s) { s.imgs.forEach(function (u) { new Image().src = u; }); }); }   // 이 그룹 사진을 미리 받아 둠
-    var groups = t.process.length > 1 ? '<div class="pv-groups m-off' + (PCCARD ? ' pc-off' : '') + '" role="tablist" aria-label="시공 종류">' + t.process.map(function (p, pi) {
+    var groups = t.process.length > 1 ? '<div class="pv-groups m-off pc-off role="tablist" aria-label="시공 종류">' + t.process.map(function (p, pi) {
       return '<button class="chip" role="tab" aria-selected="' + (pi === g) + '" data-g="' + pi + '">' + esc(p.title).replace(/ · /g, ' · ') + '</button>';   // 가운뎃점이 줄 맨 앞으로 가지 않게 (휴대폰에서 이름이 두세 줄로 나뉠 때)
     }).join('') + '</div>' : '';
     var photo = it.done
@@ -334,8 +334,8 @@ function initProc(t) {
           return '<button type="button" class="pv-img" data-zoom data-src="' + esc(u) + '" data-cap="' + esc(it.label) + '" data-group="pv" aria-label="사진 크게 보기"><img src="' + esc(u) + '" alt="' + esc(it.label) + '"></button>';
         }).join('') + '</div>'
       : '<button type="button" class="pv-photo" data-next aria-label="' + (cardOn() ? '사진 크게 보기' : '다음 단계 사진 보기') + '"><img src="' + esc(it.imgs[0]) + '" alt="' + esc(it.tag + ' ' + it.label) + '"></button>';
-    box.innerHTML = groups + '<div class="procview' + (PCCARD ? ' pc-card' : '') + '"><div>' +
-      '<div class="pv-cap" aria-live="polite"><b>' + esc(it.label) + '</b><span>' + (i + 1) + ' / ' + items.length + '</span></div>' + (OVL ? '<div class="pv-card">' + tabsHtml('pv-tabs-m') + '<div class="pv-stage">' + headHtml(it) + '<div class="pv-pic">' + photo + (PCCARD ? '<span class="pv-chip" aria-hidden="true">' + (it.done ? '<b>시공 완료</b>' : '<b>' + esc(it.tag) + '</b><i></i><span>' + esc(it.label) + '</span>') + '</span>' : '') + (it.done ? '' :   // 사진 오른쪽 위 돋보기: 누르면 크게 보기
+    box.innerHTML = groups + (PCCARD ? '' : tabsHtml('pv-tabs-wide')) + '<div class="procview' + (PCCARD ? ' pc-card' : '') + '"><div>' +
+      '<div class="pv-cap" aria-live="polite"><b>' + esc(it.label) + '</b><span>' + (i + 1) + ' / ' + items.length + '</span></div>' + (OVL ? '<div class="pv-card">' + tabsHtml('pv-tabs-m') + '<div class="pv-stage">' + headHtml(it) + '<div class="pv-pic">' + photo + '<span class="pv-chip" aria-hidden="true">' + (it.done ? '<b>시공 완료</b>' : '<b>' + esc(it.tag) + '</b><i></i><span>' + esc(it.label) + '</span>') + '</span>' + (it.done ? '' :   // 사진 오른쪽 위 돋보기: 누르면 크게 보기
       '<button type="button" class="pv-zoom" data-zoom data-src="' + esc(it.imgs[0]) + '" data-cap="' + esc(it.tag + ' · ' + it.label) + '" aria-label="사진 크게 보기"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M10.5 7.8v5.4M7.8 10.5h5.4"/></g></svg></button>') + '</div>' + underHtml(it, items) + '</div></div>' : photo) +
       // 휴대폰: 단계 단추 줄 대신 단계 선택창 (이전 · 다음 단추 왼쪽). 사진이 바뀔 때마다 다시 그려지므로 늘 지금 단계가 선택돼 있음
       '<div class="pv-nav"><select class="pv-sel" aria-label="시공 단계 선택">' + items.map(function (s, si) {
@@ -343,7 +343,7 @@ function initProc(t) {
       }).join('') + '</select>' +
       '<button class="btn btn-line btn-sm" data-prev' + (i === 0 ? ' disabled style="opacity:.35"' : '') + '>← 이전</button>' +
       '<button class="btn btn-ink btn-sm" data-next>' + (last ? '처음으로' : '다음 단계 →') + '</button></div></div>' +
-      tabsHtml() + '<ol class="pv-steps' + (items.length <= 5 ? ' few' : '') + '">' + items.map(function (s, si) {
+      (PCCARD ? tabsHtml() : '') + '<ol class="pv-steps' + (items.length <= 5 ? ' few' : '') + '">' + items.map(function (s, si) {
         return '<li class="' + (s.done ? 'done' : '') + (si < i ? ' past' : '') + '"><button data-i="' + si + '"' + (si === i ? ' aria-current="step"' : '') + '>' + (PCCARD ? '<img class="st" src="' + esc(s.imgs[0]) + '" alt="">' : '') + '<span class="tg">' + esc(s.tag) + '</span><span class="lb">' + esc(s.label) + '</span>' +
           (PCCARD && si === i && t.stepNotes && t.stepNotes[s.done ? '완료' : s.label] ? '<span class="ds">' + esc(t.stepNotes[s.done ? '완료' : s.label]) + '</span>' : '') + '</button></li>';
       }).join('') + '</ol>' + (PCCARD ? '<div class="pv-ind" aria-hidden="true"></div>' : '') + '</div>';

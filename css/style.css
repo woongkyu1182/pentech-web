@@ -4561,3 +4561,34 @@ html[lang="en"] .hero-card.hero-50 { background-image: url("../images/hd/main/he
 @media (max-width: 760px) {
   html[lang="en"] body[data-page="home"] .hero .hero-50 .btn-play { background-image: linear-gradient(0deg, rgba(8,24,70,.82) 0, rgba(8,24,70,0) 42%), url("../images/hd/main/hero-project50-poster-en.webp?v=2"); }
 }
+
+/* PC(981px 이상) 시공 과정 · 루프가드 말고 다른 공법(월터가드 등)도 루프가드처럼:
+   - 위 분류 단추 줄(함침 과정 · 층간 조인트 / 아파트 외벽 …) → 루프가드와 같은 책갈피 탭 한 줄 (선택: 흰 바탕 · 굵은 남색 글 · 아래 남색 선, 나머지: 옅은 회색)
+   - 사진 왼쪽 아래에 '1차 | 하도' 단계 이름표 (루프가드와 같은 모양)
+   - 사진 아래 '← 이전 · 다음 단계 →' 단추 줄은 뺌 (오른쪽 목록 · 사진 누르기로 넘김) */
+.pv-tabs-wide { display: none; }
+@media (min-width: 981px) {
+  .pv-tabs.pv-tabs-wide { display: flex; align-items: flex-end; gap: 0; margin: 0 0 30px; border-bottom: 1px solid var(--line); }
+  .pv-tabs-wide button { position: relative; padding: 9px 26px 8px; border: 0; border-radius: 0; background: #eceef2; color: #5f6472; font-size: 15px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; cursor: pointer; transition: background .15s, color .15s; }
+  .pv-tabs-wide button:first-child { border-top-left-radius: 18px; }
+  .pv-tabs-wide button:last-child { border-top-right-radius: 18px; }
+  .pv-tabs-wide button:hover { background: #e3e6ec; color: #2f3445; }
+  .pv-tabs-wide button[aria-selected="true"], .pv-tabs-wide button[aria-selected="true"]:hover { z-index: 1; margin-bottom: -1px; padding: 15px 26px 13px; border-radius: 18px 18px 0 0; background: #fff; color: #171c61; font-size: 17.5px; font-weight: 800; box-shadow: 0 -6px 14px -8px rgba(14,17,22,.12); cursor: default; }
+  .pv-tabs-wide button[aria-selected="true"]::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: min(120px, calc(100% - 32px)); height: 3px; border-radius: 99px; background: #171c61; transform: translateX(-50%); }
+  .pv-tabs-wide.sw button[aria-selected="true"]::after { animation: pvTabLine .3s cubic-bezier(.3,.7,.2,1); }
+  .pv-tabs-wide button[aria-selected="false"] + button[aria-selected="false"]::after { content: ""; position: absolute; left: 0; top: 30%; bottom: 30%; width: 1px; background: #d3d7df; }
+  .pv-tabs-wide button:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  html[lang="en"] .pv-tabs-wide button { font-size: 14px; padding-left: 20px; padding-right: 20px; }
+  html[lang="en"] .pv-tabs-wide button[aria-selected="true"] { font-size: 16px; }
+  /* 사진 왼쪽 아래 이름표 (루프가드 .pc-card 와 같은 모양) */
+  .procview:not(.pc-card) .pv-pic { display: block; position: relative; }
+  .procview:not(.pc-card) .pv-chip { display: inline-flex; align-items: center; gap: 8px; position: absolute; left: 16px; bottom: 16px; z-index: 2; max-width: calc(100% - 120px);
+    padding: 6px 12px 6px 11px; border-radius: 99px; background: rgba(14,17,22,.34); -webkit-backdrop-filter: blur(8px) saturate(1.2); backdrop-filter: blur(8px) saturate(1.2);
+    color: rgba(255,255,255,.94); font-size: 13px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; pointer-events: none; white-space: nowrap; }
+  .procview:not(.pc-card) .pv-chip b { font-weight: 800; }
+  .procview:not(.pc-card) .pv-chip i { width: 1px; height: 10px; background: rgba(255,255,255,.45); }
+  .procview:not(.pc-card) .pv-chip span { overflow: hidden; text-overflow: ellipsis; }
+  /* 이전 · 다음 단추 줄 뺌 */
+  .procview:not(.pc-card) .pv-nav { display: none; }
+}
+@media (min-width: 981px) and (prefers-reduced-motion: reduce) { .pv-tabs-wide.sw button[aria-selected="true"]::after { animation: none; } }
