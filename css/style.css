@@ -4171,7 +4171,7 @@ main > .sec.tight.cases-body { padding-top: 64px; }
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) { .toc-drop .toc-ind.ready { transition: none; } }
 
 /* 시공사례 분류 바(PC · 휴대폰): 칸마다 밑줄 대신, 막대 하나가 지금 칸으로 미끄러져 감 */
-.cases-toc #videoFilter { position: relative; }
+.cases-toc #videoFilter { position: relative; top: auto; }   /* 12-15: 휴대폰 규칙의 top(머리글 높이)이 relative 에서 먹어 분류 바가 66px 아래로 밀려 제목을 덮던 것 막음 */
 .cases-toc #videoFilter .chip, .cases-toc #videoFilter .chip[aria-pressed="true"] { border-bottom-color: transparent; }
 .cases-ind { position: absolute; left: 0; bottom: 0; z-index: 2; width: 0; height: 2.5px; border-radius: 2px; background: var(--accent); pointer-events: none; }
 .cases-ind.ready { transition: transform .45s cubic-bezier(.3,.7,.2,1), width .45s cubic-bezier(.3,.7,.2,1); }
