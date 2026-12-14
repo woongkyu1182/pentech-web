@@ -63,7 +63,7 @@ function initCases() {
   var head = $('.head'), title = $('.cases-title');
   var stick = bar.closest('.toc') || bar;   // 머리글 아래에 붙는 목차 띠
   var cur = 'all';
-  function offset() { return (head ? head.getBoundingClientRect().bottom : 0) + (getComputedStyle(stick).position === 'sticky' ? stick.offsetHeight : 0) + 16; }
+  function offset() { return (head ? head.getBoundingClientRect().bottom : 0) + (getComputedStyle(stick).position === 'sticky' ? stick.getBoundingClientRect().height : 0) + 16; }
   function target(c) { return c === 'all' || PH.matches ? title : $('.vmethod[data-cat="' + c + '"]', box); }
   // 지금 분류 밑줄: 하나의 막대가 누른(또는 지금 보는) 칸으로 미끄러져 감 (PC · 휴대폰 같음)
   var ind = document.createElement('span'); ind.className = 'cases-ind'; ind.setAttribute('aria-hidden', 'true'); bar.appendChild(ind);
@@ -544,9 +544,9 @@ function initPartners() {
       var topY = Math.max.apply(null, above.map(function (c) { return c.getBoundingClientRect().top; }));
       var row = above.filter(function (c) { return Math.abs(c.getBoundingClientRect().top - topY) < 3; });
       if (row.length < 2) return false;
-      var a = row[row.length - 2].getBoundingClientRect(), b = row[row.length - 1].getBoundingClientRect(), br = box.getBoundingClientRect();
-      lab.style.flex = 'none'; lab.style.width = Math.round(b.right - a.left) + 'px';
-      lab.style.marginLeft = 'auto'; lab.style.marginRight = Math.max(0, Math.round(br.right - b.right)) + 'px';
+      var a = row[row.length - 2].getBoundingClientRect(), b = row[row.length - 1].getBoundingClientRect(), br = box.getBoundingClientRect(), k = lab.currentCSSZoom || 1;   // k: 화면 비율에 맞춰 키운 배율
+      lab.style.flex = 'none'; lab.style.width = Math.round((b.right - a.left) / k) + 'px';
+      lab.style.marginLeft = 'auto'; lab.style.marginRight = Math.max(0, Math.round((br.right - b.right) / k)) + 'px';
       return true;
     }
     var before = lab.getBoundingClientRect().top;

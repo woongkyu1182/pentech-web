@@ -55,7 +55,7 @@
 (function () {
   var sec = document.querySelector('.ptl');
   if (!sec) return;
-  var wraps = [].slice.call(sec.querySelectorAll(':scope > .wrap')), PC = window.matchMedia('(min-width: 981px)');
+  var wraps = [].slice.call(sec.querySelectorAll(':scope > .wrap')), PC = window.matchMedia('(min-width: 761px)');
   var raf = 0;
   function fit() {
     wraps.forEach(function (w) { w.style.zoom = ''; });

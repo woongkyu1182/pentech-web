@@ -303,7 +303,7 @@ table { border-collapse: collapse; width: 100%; }
 
 /* ── 핵심 기술 (기존 사이트 방식: 큰 도해 → 2열 설명 → 사진 옆 설명) ── */
 .fields-line { font-size: 15px; color: var(--ink-3); margin-top: 10px; }
-.diagram { margin: 8px auto 56px; max-width: 980px; background: #fff; border: 1px solid var(--line); padding: 20px; }
+.diagram { margin: 8px auto 56px; max-width: 760px; background: #fff; border: 1px solid var(--line); padding: 20px; }
 .diagram .ph .im { aspect-ratio: auto; background: transparent; }
 .diagram .ph img { height: auto; }
 .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 0 72px; }
@@ -560,7 +560,7 @@ fieldset.field legend { margin-bottom: 8px; }
   .modal-nav.prev { left: 6px; } .modal-nav.next { right: 6px; }
   .proof { grid-template-columns: 1fr 380px; }
 }
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   :root { --head-h: 66px; }
   .gnb, .head-cta { display: none; }
   .burger { display: block; }
@@ -696,7 +696,7 @@ fieldset.field legend { margin-bottom: 8px; }
 .about-links a:hover { background: var(--blue-soft); color: var(--accent); }
 
 /* 공법 찾기: 둥근 카드 탭 + 둥근 패널 (데스크톱) */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .finder { grid-template-columns: 330px 1fr; gap: 28px; }
   .finder-tabs { border-top: 0; gap: 10px; position: static; }
   .finder-tabs button { grid-template-columns: 1fr; padding: 20px 22px; border: 1.5px solid var(--line); border-radius: 16px; background: #fff; }
@@ -746,7 +746,7 @@ fieldset.field legend { margin-bottom: 8px; }
 .fp-body h3 small, .key h3 small { font-weight: 600; }
 .facts b small { font-size: 1em; margin: 0; color: inherit; }
 
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   .about-intro { grid-template-columns: 1fr; gap: 36px; }
   .head-cta { display: flex; }
   .tel-pill { display: none; }
@@ -798,7 +798,7 @@ button.patent:hover, button.patent:focus-visible { background: var(--blue-soft);
 .patent em { display: block; margin-top: 6px; font-style: normal; font-size: 13.5px; font-weight: 700; color: var(--accent); }
 .modal-box img.cert { width: auto; max-width: 100%; height: auto; max-height: 72vh; background: #fff; }
 
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   .why { gap: 28px; }
   .why-photos.stack { grid-template-rows: auto; }
   .why-photos .ph { height: auto; }
@@ -845,7 +845,7 @@ button.patent:hover, button.patent:focus-visible { background: var(--blue-soft);
 .band .btn-light { background: var(--dark); color: #fff; }
 .band .btn-light:hover { background: var(--accent); }
 
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   .logo img { height: 38px; }
   .page-head { min-height: 0; }
 }
@@ -926,7 +926,7 @@ html, body { overflow-x: clip; }
 .found-acts li { padding: 11px 16px; border-radius: 99px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); font-size: 14.5px; font-weight: 600; line-height: 1.4; text-align: center; }
 .esg-item.found .link-arrow { color: #fff; border-color: #fff; }
 
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   .form-aside { position: static; }
 }
 @media (max-width: 760px) {
@@ -937,14 +937,14 @@ html, body { overflow-x: clip; }
 }
 
 /* ESG: 환경 · 사회 · 지배구조 세 장을 한 줄에, 파란우산은 아래에 넓게 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .esg { grid-template-columns: repeat(3, 1fr); }
   .esg-item:not(.found) { grid-template-columns: 1fr; }
   .esg-item:not(.found) img { aspect-ratio: 16 / 9; min-height: 0; height: auto; }
 }
 
 /* ─────────── 홈 공법 찾기: 왼쪽 탭과 오른쪽 패널 높이 맞추기 (데스크톱) ─────────── */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .finder { align-items: stretch; }
   .finder-tabs { grid-auto-rows: 1fr; }
   .finder-tabs button { align-content: center; }
@@ -960,7 +960,7 @@ html, body { overflow-x: clip; }
   .fp-body .checks li { font-size: 14.5px; line-height: 1.55; }
   .fp-body .btns .btn { height: 44px; padding: 0 18px; font-size: 14.5px; }
 }
-@media (min-width: 981px) { .finder-panel { min-height: 700px; } }
+@media (min-width: 761px) { .finder-panel { min-height: 700px; } }
 
 
 /* ─────────── 배너와 자연스럽게 이어지기: 투명 헤더 · 사진 위 숫자 띠 · 공법 색 빼기 ─────────── */
@@ -997,7 +997,7 @@ html, body { overflow-x: clip; }
 .tech-switch a i { display: none; }
 .tech-switch a { padding: 9px 20px; }
 
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   .hero-in { padding: calc(var(--head-h) + 60px) 28px 260px; }
   .page-head { min-height: 0; padding: calc(var(--head-h) + 32px) 0 52px; }
   .page-head.slim { min-height: 0; padding: calc(var(--head-h) + 28px) 0 44px; }
@@ -1012,7 +1012,7 @@ html, body { overflow-x: clip; }
 
 /* 숫자 띠: 예전 '.hero .wrap' 규칙(2열 격자)이 섞여 들어오지 않게 4열로 고정 */
 .hero .facts ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding-bottom: 0; align-items: stretch; }
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   .hero .facts ul { grid-template-columns: 1fr 1fr; }
   .hero .facts li:nth-child(3) { border-left: 0; padding-left: 0; }
   .hero .facts li:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.1); }
@@ -1020,7 +1020,7 @@ html, body { overflow-x: clip; }
 
 /* 기술 페이지 배너도 투명 헤더 자리만큼 위 여백 (예전 기술 페이지 전용 여백 규칙을 덮어씀) */
 body[data-page="tech"] .page-head { padding: calc(var(--head-h) + 40px) 0 56px; }
-@media (max-width: 980px) { body[data-page="tech"] .page-head { padding: calc(var(--head-h) + 28px) 0 48px; } }
+@media (max-width: 760px) { body[data-page="tech"] .page-head { padding: calc(var(--head-h) + 28px) 0 48px; } }
 .tel-pill { transition: background-color .18s, color .18s; }
 
 
@@ -1066,7 +1066,7 @@ body[data-page="home"] .tel-pill:hover { background: #e4e8ef; }
 .side-ticks button.on::after { width: 24px; background: var(--ink); box-shadow: 0 0 0 1.5px rgba(255,255,255,.85); }
 
 @media (max-width: 1100px) { .side-ticks { display: none; } }
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   body[data-page="home"] .head .wrap { display: flex; padding: 0 20px; }
   .hero-card { min-height: 520px; border-radius: 26px; }
   .facts li:nth-child(3) { border-left: 0; padding-left: 0; }
@@ -1208,7 +1208,7 @@ body[data-page="home"] .head.scrolled { background: transparent; box-shadow: non
 .head nav { margin: 0; justify-self: center; }
 .head-cta { margin: 0; justify-self: end; }
 .gnb > li > a { font-weight: 500; }
-@media (max-width: 980px) { .head .wrap { display: flex; padding: 0 20px; } .head nav { margin-left: auto; } }
+@media (max-width: 760px) { .head .wrap { display: flex; padding: 0 20px; } .head nav { margin-left: auto; } }
 
 
 /* 협력기업: 협약사 표 (넓은 화면은 표, 좁은 화면은 카드) */
@@ -1244,7 +1244,7 @@ body[data-page="home"] .head.scrolled { background: transparent; box-shadow: non
 .head.is-top .lang button { color: rgba(255,255,255,.62); }
 .head.is-top .lang button:hover, .head.is-top .lang button[aria-pressed="true"] { color: #fff; }
 .head.is-top .lang span { background: rgba(255,255,255,.4); }
-@media (max-width: 980px) { .lang { margin-right: 4px; } }
+@media (max-width: 760px) { .lang { margin-right: 4px; } }
 
 
 /* 영어 화면: 글자가 한국어보다 길어서 큰 글씨 크기를 줄임 */
@@ -1265,14 +1265,14 @@ html[lang="en"] .hero-3 h2.hero-words { font-size: clamp(22px, 2.6vw, 44px); }
   html[lang="en"] .tel-pill { padding: 0 16px; font-size: 14.5px; height: 42px; }
   html[lang="en"] .head-cta { gap: 10px; }
 }
-@media (max-width: 1160px) and (min-width: 981px) {
+@media (max-width: 1160px) and (min-width: 761px) {
   html[lang="en"] .gnb > li > a { padding: 8px 6px; font-size: 14px; }
   html[lang="en"] .tel-pill svg { display: none; }
 }
 
 /* 영문 로고는 가로로 더 길어서 한국어 로고와 비슷한 크기로 */
 .logo-en img { height: 36px; }
-@media (max-width: 980px) { .logo-en img { height: 30px; } }
+@media (max-width: 760px) { .logo-en img { height: 30px; } }
 
 
 /* ─────────── 홈 첫 화면 v2: 헤더 뒤까지 꽉 찬 사진 · 왼쪽 글 · 아래 숫자 띠 · 옆으로 넘김 ─────────── */
@@ -1292,7 +1292,7 @@ body[data-page="home"] .hero .hero-card::before {
     linear-gradient(0deg, rgba(8,24,70,.5) 0, rgba(8,24,70,0) 38%); }
 
 /* 글: 왼쪽 가운데, 큰 제목 두 줄 → 설명 → 버튼 */
-body[data-page="home"] .hero .hero-copy { position: absolute; left: clamp(32px, 6vw, 110px); right: clamp(32px, 6vw, 110px); top: 0; bottom: 150px; display: flex; flex-direction: column; justify-content: center; max-width: 920px; padding-top: var(--head-h); }
+body[data-page="home"] .hero .hero-copy { position: absolute; left: clamp(32px, 6vw, 110px); right: clamp(32px, 6vw, 110px); top: 0; bottom: 150px; display: flex; flex-direction: column; justify-content: center; max-width: 760px; padding-top: var(--head-h); }
 body[data-page="home"] .hero .hero-card .hero-words { position: static; display: block; padding: 0; margin: 0; font-size: clamp(38px, 5.2vw, 84px); font-weight: 700; line-height: 1.16; letter-spacing: -.05em; color: #fff; text-shadow: 0 2px 28px rgba(0,22,70,.35); }
 body[data-page="home"] .hero .hero-words span { display: block; white-space: normal; }
 body[data-page="home"] .hero .hero-copy .lead { margin: 30px 0 0; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.75; color: rgba(255,255,255,.92); max-width: 560px; }
@@ -1315,7 +1315,7 @@ body[data-page="home"] .hero-arrow.prev { left: auto; right: calc(clamp(32px, 6v
 body[data-page="home"] .hero-arrow.next { right: calc(clamp(32px, 6vw, 110px) + 70px); }
 body[data-page="home"] .hero-ticks { right: calc(clamp(32px, 6vw, 110px) + 0px); }
 
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   body[data-page="home"] .hero .facts ul { grid-template-columns: 1fr 1fr; padding: 0 32px; }
   body[data-page="home"] .hero .facts li:nth-child(3) { border-left: 0; padding-left: 0; }
   body[data-page="home"] .hero .facts li:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.12); }
@@ -1349,7 +1349,7 @@ body[data-page="home"] .hero-arrow { bottom: 206px; }
 body[data-page="home"] .hero-arrow.next { right: clamp(32px, 6vw, 110px); }
 body[data-page="home"] .hero-arrow.prev { right: calc(clamp(32px, 6vw, 110px) + 62px); }
 body[data-page="home"] .hero-ticks { right: calc(clamp(32px, 6vw, 110px) + 134px); bottom: 220px; }
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   body[data-page="home"] .hero-arrow { bottom: 226px; }
   body[data-page="home"] .hero-ticks { bottom: 240px; }
 }
@@ -1367,7 +1367,7 @@ html[lang="en"] body[data-page="home"] .hero .hero-card.hero-2 .hero-words, html
 }
 
 /* 공법 찾기: 영상 목록을 빼고 버튼만 → 오른쪽 카드가 왼쪽 목록 높이만큼 채우게 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .finder-panel { display: flex; min-height: 0; }
   .finder-panel .fp-top { flex: 1; width: 100%; }
   .fp-body .btns { gap: 8px; }
@@ -1442,11 +1442,11 @@ html[lang="en"] body[data-page="home"] .hero .hero-card.hero-2 .hero-words, html
 }
 
 /* 눈금 바(페이지 넘기기): 숫자 띠에서 전화번호 오른쪽 여백으로 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body[data-page="home"] .hero .facts ul { grid-template-columns: 1fr 1fr 1fr 1.4fr; }
   body[data-page="home"] .hero-ticks { right: clamp(32px, 6vw, 110px); bottom: 63px; }
 }
-@media (min-width: 761px) and (max-width: 980px) {
+@media (min-width: 761px) and (max-width: 760px) {
   body[data-page="home"] .hero-ticks { right: clamp(32px, 6vw, 110px); }
 }
 
@@ -1493,7 +1493,7 @@ html[lang="en"] body[data-page="home"] .hero .hero-card.hero-2 .hero-words, html
 }
 
 /* 공법 찾기 카드: 사진 옆 글을 사진에서 더 떼어 놓음 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .fp-body { padding-left: 60px; padding-right: 40px; }
 }
 
@@ -1503,13 +1503,13 @@ html[lang="en"] body[data-page="home"] .hero .hero-card.hero-2 .hero-words, html
 }
 
 /* 홈 회사소개: 사진은 왼쪽, 글은 오른쪽 (PC) */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .about-intro { grid-template-columns: 1fr 1.4fr; }
   .about-intro .about-photo { order: -1; }
 }
 
 /* 홈 회사소개: 사진과 글 사이 간격을 넓힘 (PC) */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .about-intro { column-gap: clamp(100px, 10vw, 160px); }
 }
 
@@ -1567,7 +1567,7 @@ html[lang="en"] body[data-page="home"] .hero .hero-card.hero-2 .hero-words, html
 .why-photos .ph .im img { position: static; inset: auto; height: auto; }
 
 /* 사진 · 글 · 표 높이 균형 (PC) */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   /* 왜 문제인가: 왼쪽 글과 오른쪽 사진을 세로 가운데로 맞추고, 사진은 너무 길어지지 않게 폭을 제한 */
   .why { align-items: start; }
   .why-photos { width: min(100%, 500px); justify-self: end; }   /* 폭 · 세로 위치는 js/tech.js 의 fitWhy 가 '5대 원인' 표 높이에 맞춤 */
@@ -1592,7 +1592,7 @@ html[lang="en"] body[data-page="home"] .hero .hero-card.hero-2 .hero-words, html
 
 
 /* ── 언론보도 기사 보기 ── */
-.art-head h1 { font-size: clamp(28px, 3.6vw, 46px); line-height: 1.3; letter-spacing: -.04em; max-width: 920px; }
+.art-head h1 { font-size: clamp(28px, 3.6vw, 46px); line-height: 1.3; letter-spacing: -.04em; max-width: 760px; }
 .art { max-width: 800px; margin: 0 auto; }
 .art-sub { font-size: 22px; font-weight: 700; line-height: 1.5; letter-spacing: -.03em; padding-left: 16px; border-left: 3px solid var(--line); margin-bottom: 36px; }
 .art p { font-size: 18px; line-height: 1.95; margin: 0 0 20px; }
@@ -1650,7 +1650,7 @@ html[lang="en"] body[data-page="home"] .hero .hero-card.hero-2 .hero-words, html
 
 /* 협력기업: '협약 문의하기' 버튼은 위 파란 머리 오른쪽(안내 글 마지막 줄 높이)에 */
 .page-head .head-inquire { position: absolute; right: 36px; bottom: 0; }
-@media (max-width: 980px) { .page-head .head-inquire { position: static; margin-top: 24px; } }
+@media (max-width: 760px) { .page-head .head-inquire { position: static; margin-top: 24px; } }
 
 
 
@@ -1663,7 +1663,7 @@ html[lang="en"] body[data-page="home"] .hero .hero-card.hero-2 .hero-words, html
 
 
 /* 홈 회사소개 (PC): 사진이 오른쪽 글 묶음(작은 제목 ~ 버튼)과 같은 높이로 위 · 아래를 맞춰 커짐 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .about-intro { align-items: stretch; }
   .about-intro .about-photo { position: relative; }
   .about-intro .about-photo img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }   /* 사진 자체 크기가 줄 높이를 키우지 않고, 글 높이에 맞춰 채움 */
@@ -1685,7 +1685,7 @@ html[lang="en"] body[data-page="home"] .hero .hero-card.hero-2 .hero-words, html
 .inq-call .call-text small { display: block; color: var(--ink-3); font-size: 15px; }
 .inq-call .call-text b { display: block; color: var(--accent); font-size: 36px; font-weight: 800; line-height: 1.15; letter-spacing: -.03em; }
 .inq-call .btn { margin-left: 18px; }
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   .steps-flow li { display: grid; grid-template-columns: 52px 1fr; gap: 0 18px; align-items: start; padding: 28px 26px 30px; }
   .steps-flow .n { width: 52px; height: 52px; font-size: 20px; margin-bottom: 0; }
   .steps-flow b { font-size: 21px; }
@@ -1807,7 +1807,7 @@ html[lang="en"] body[data-page="home"] .hero .hero-card.hero-2 .hero-words, html
 .co-esg { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 88px); align-items: start; }
 .co-esg .btn { margin-top: 28px; }
 
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   .co-intro, .co-esg { grid-template-columns: 1fr; }
   .co-photo img { aspect-ratio: 4 / 3; }
   .co-row, .co-row.rev { grid-template-columns: 1fr; gap: 26px; }
@@ -1976,7 +1976,7 @@ body[data-page="about"] .metric b { color: var(--ink); }
 .loc-info .office[aria-pressed="true"] { background: none; color: var(--ink); }
 .loc-info .office[aria-pressed="true"]::before { background: var(--accent); }
 .loc-info .office[aria-pressed="true"] span { color: var(--ink-2); }
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   .loc { grid-template-columns: 1fr; }
   .loc .map { min-height: 320px; }
 }
@@ -2002,7 +2002,7 @@ body[data-page="about"] .metric b { color: var(--ink); }
 .co-esg-photo img { display: block; width: 100%; aspect-ratio: 7 / 4; object-fit: cover; border-radius: 26px; }
 .co-esg-text { grid-column: 2; grid-row: 2; }
 .co-esg .h2 { margin-top: 0; }
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   .co-esg > div:first-child, .co-esg-photo, .co-esg-text { grid-column: 1; grid-row: auto; }
   .co-esg { row-gap: 24px; }
   /* 휴대폰 · 태블릿: 회사소개 첫 구역과 ESG도 위 사진 → 아래 글 한 줄로 (뒤쪽 규칙이 두 칸으로 되돌리던 것을 바로잡음) */
@@ -2022,7 +2022,7 @@ body[data-page="about"] .metric b { color: var(--ink); }
 .co-band p { line-height: 1.75; }
 .co-band p + p { margin-top: 6px; }
 .co-band img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border-radius: 22px; box-shadow: none; }
-@media (max-width: 980px) { .co-band img { height: auto; aspect-ratio: 3 / 2; } }
+@media (max-width: 760px) { .co-band img { height: auto; aspect-ratio: 3 / 2; } }
 
 /* 핵심 솔루션 끝맺음 두 문장: 같은 크기 · 같은 굵기(보통) · 같은 색(회색) */
 .co-close p, .co-close p:first-child { font-size: 19px; line-height: 1.7; letter-spacing: -.03em; }
@@ -2036,7 +2036,7 @@ body[data-page="about"] .metric b { color: var(--ink); }
 .co-air-text p + p { margin-top: 14px; }
 .co-air-photo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 26px; }
 @media (min-width: 1200px) { html:not([lang="en"]) .co-air-text .ln { display: block; white-space: nowrap; } }
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   .co-air { grid-template-columns: 1fr; row-gap: 24px; }
   .co-air-photo img { height: auto; aspect-ratio: 3 / 2; }
 }
@@ -2053,7 +2053,7 @@ body[data-page="about"] .metric b { color: var(--ink); }
 .esg-k { font-size: 14.5px; margin-top: 18px; }
 .esg-item .checks { gap: 6px; }
 .esg-item .checks li { font-size: 16.5px; line-height: 1.6; }
-@media (min-width: 981px) { .esg-item:not(.found) img { aspect-ratio: 4 / 3; } }
+@media (min-width: 761px) { .esg-item:not(.found) img { aspect-ratio: 4 / 3; } }
 .esg-item.found { min-height: 470px; }
 .esg-item.found .found-body { max-width: 640px; padding: 56px 60px; }
 .esg-item.found h3 { font-size: 30px; line-height: 1.35; }
@@ -2125,7 +2125,7 @@ body[data-page="home"] .hero .hero-copy { padding-top: 0; }
 
 /* 홈: 숫자 띠를 배너에서 빼서 회사소개 아래에 (위 가는 선 · 칸 사이 세로선 · 작은 설명 위, 큰 숫자 + 작은 단위 아래) */
 body[data-page="home"] .hero .hero-copy { bottom: 0; }
-@media (min-width: 981px) { body[data-page="home"] .hero-ticks { bottom: 44px; } }
+@media (min-width: 761px) { body[data-page="home"] .hero-ticks { bottom: 44px; } }
 .about-stats { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(56px, 7vw, 96px); padding-top: 0; border-top: 1px solid var(--line); }
 .about-stats li { padding: 30px 0 4px 40px; border-left: 1px solid var(--line); }
 .about-stats li:first-child { padding-left: 0; border-left: 0; }
@@ -2134,7 +2134,7 @@ body[data-page="home"] .hero .hero-copy { bottom: 0; }
 .about-stats b small { margin-left: 6px; font-size: 20px; font-weight: 600; letter-spacing: -.02em; color: var(--ink-2); }
 .about-stats b a { color: inherit; }
 .about-stats b a:hover { color: var(--accent); }
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   .about-stats { grid-template-columns: 1fr 1fr; }
   .about-stats li:nth-child(3) { padding-left: 0; border-left: 0; }
   .about-stats li:nth-child(n+3) { border-top: 1px solid var(--line); margin-top: 26px; }
@@ -2179,7 +2179,7 @@ body[data-page="home"] .hero .hero-copy { bottom: 0; }
 /* 하위 페이지 배너도 홈처럼: 흰 헤더 아래에 양옆 12px 여백 · 모서리 24px 카드 */
 body[data-page] .page-head { margin: var(--head-h) 12px 0; border-radius: 24px; padding-top: 56px; }
 body[data-page] .page-head.slim { padding-top: 48px; }
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   body[data-page] .page-head, body[data-page] .page-head.slim { padding-top: 36px; }
 }
 @media (max-width: 760px) {
@@ -2390,7 +2390,7 @@ body[data-page] .page-head.slim { padding-top: 48px; }
 .cc-body { padding: 24px 26px 28px; }
 .cc-body b { display: block; font-size: 20px; font-weight: 800; letter-spacing: -.03em; margin-bottom: 6px; color: var(--ink); }
 .cc-body span { font-size: 16px; color: var(--ink-2); }
-@media (max-width: 980px) { .cert-cards { grid-template-columns: 1fr; max-width: 560px; } }
+@media (max-width: 760px) { .cert-cards { grid-template-columns: 1fr; max-width: 560px; } }
 @media (max-width: 760px) { .cert-cards { margin-top: 40px; gap: 16px; } .cc-doc { width: 64px; } }
 @media (prefers-reduced-motion: reduce) { .cert-card:hover .cc-ph > img { transform: none; } }
 
@@ -2408,7 +2408,7 @@ body[data-page] .page-head.slim { padding-top: 48px; }
 .cc-link { display: flex; width: fit-content; align-items: center; gap: 6px; margin-top: 14px; font-size: 15px; font-weight: 700; color: #171c61; }
 .cc-link:hover .arr, .cc-link:focus-visible .arr { transform: translateX(3px); }
 .cc-link .arr { transition: transform .2s; }
-@media (max-width: 980px) { .cc-plate small { font-size: 17px; } .cc-plate em { font-size: 19px; } }
+@media (max-width: 760px) { .cc-plate small { font-size: 17px; } .cc-plate em { font-size: 19px; } }
 @media (prefers-reduced-motion: reduce) { .cert-card:hover .cc-plate { transform: none; } }
 
 /* 특허 및 인증: 특허증 · 상표등록증 · 환경표지 인증서 탭과 문서 목록 */
@@ -2426,7 +2426,7 @@ body[data-page] .page-head.slim { padding-top: 48px; }
 .doc small { font-size: 13px; color: var(--ink-3); }
 .doc b { font-size: 18px; font-weight: 800; letter-spacing: -.03em; }
 .doc em { font-style: normal; font-size: 14.5px; color: var(--ink-2); }
-@media (max-width: 980px) { .doc-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .doc-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 760px) { .doc-tabs { gap: 8px; } .doc-tabs button { padding: 14px 8px; display: flex; align-items: center; justify-content: center; text-align: center; word-break: keep-all; text-wrap: balance; } .doc-tabs button b { font-size: 16px; } .doc-tabs button span { display: none; } .doc-grid { grid-template-columns: repeat(2, 1fr); gap: 22px 14px; } }
 @media (prefers-reduced-motion: reduce) { .doc:hover .doc-im, .doc:focus-visible .doc-im { transform: none; } }
 
@@ -2483,7 +2483,7 @@ body[data-page="home"] .hero .hero-50 .hero-copy .btns { margin-top: 28px; }
 @media (prefers-reduced-motion: reduce) { .hero-50 .ev-badge i::after { animation: none; display: none; } .hero .btn-ev:hover { transform: none; } }
 
 /* 휴대폰 · 태블릿(980px 이하): KR | EN 을 로고 옆이 아니라 오른쪽 메뉴 버튼 바로 왼쪽으로 */
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   .head .wrap > .head-cta, body[data-page="home"] .head .wrap > .head-cta { margin-left: auto; margin-right: 0; justify-self: auto; }
   .head .wrap > .burger { margin-left: 6px; }
   .head .lang { margin: 0; }
@@ -2547,7 +2547,7 @@ body[data-page="home"] .hero .hero-50 .hero-copy .btns { margin-top: 28px; }
 }
 
 /* ─────────── 홈 공법 찾기 탭(휴대폰 · 태블릿 980px 이하): 옆으로 밀지 않아도 5개 버튼이 한꺼번에 보이게 줄바꿈 (PC는 원래대로 왼쪽 세로 목록) ─────────── */
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   .finder-tabs { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; gap: 8px; }
   .finder-tabs button { flex: 0 0 auto; }
 }
@@ -2584,7 +2584,7 @@ body[data-page="home"] .hero .hero-50 .hero-copy .btns { margin-top: 28px; }
 #patPager[hidden] { display: none; }
 
 /* 기술공법 시공 과정: 휴대폰 · 태블릿(980px 이하) 차수 단추 모양 (순서 · 한 줄 배치는 아래 '제목 → 사진 → 단추' 블록이 정함) */
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   .procview { gap: 20px; }
   .procview > .pv-steps { order: -1; }
   /* 태블릿도 휴대폰처럼 둥근 차수 단추로 (긴 단계 표가 사진 위에 오면 사진이 너무 아래로 밀림) */
@@ -2630,7 +2630,7 @@ body[data-page="home"] .hero .hero-50 .hero-copy .btns { margin-top: 28px; }
 
 /* 휴대폰: 공법 카드 아래 버튼 3개(자세히 · 시공 사례 영상 · 시공 과정 사진)를 위 공법 버튼과 같은 둥근 네모로, 한 줄 3칸 (색 · 화살표는 원래대로) */
 @media (max-width: 760px) {
-  #finderPanel .fp-body .btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  #finderPanel .fp-body .btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));   /* 12-14: 버튼 3개 → 2개라 두 칸 */ gap: 6px; }
   #finderPanel .fp-body .btns .btn { width: auto; height: auto; min-height: 56px; padding: 8px 4px; border-radius: 16px; gap: 4px; font-size: min(14.5px, 3.75vw); line-height: 1.3; white-space: normal; word-break: keep-all; text-wrap: balance; text-align: center; }
   #finderPanel .fp-body .btns .btn .arr { flex: none; }
   html[lang="en"] #finderPanel .fp-body .btns .btn { font-size: min(13px, 3.3vw); }
@@ -2664,7 +2664,7 @@ body[data-page="home"] .hero .hero-50 .hero-copy .btns { margin-top: 28px; }
 .proof .ph img { height: auto; }
 
 /* 기술공법 시공 과정 (휴대폰 · 태블릿 980px 이하): 제목 → 사진 → 1차 · 2차 … 단추(한 줄로 꽉 채움) → 이전 · 다음 단계(오른쪽) */
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   .procview > div:first-child { display: contents; }
   .procview .pv-cap { order: 1; margin: 0; }
   .procview .pv-photo { order: 2; }
@@ -2678,7 +2678,7 @@ body[data-page="home"] .hero .hero-50 .hero-copy .btns { margin-top: 28px; }
 }
 
 /* 기술공법 시공 과정 (휴대폰 · 태블릿): 공정 종류 단추(슁글 지붕 · 슬라브 지붕 …)도 한 줄로 꽉 채움. 긴 이름은 칸 안에서 두 줄로 */
-@media (max-width: 980px) {
+@media (max-width: 760px) {
   .pv-groups { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin-bottom: 20px; }
   .pv-groups .chip { display: flex; align-items: center; justify-content: center; min-width: 0; height: auto; min-height: 46px; padding: 8px 6px; border-radius: 14px; text-align: center; white-space: normal; word-break: keep-all; text-wrap: balance; line-height: 1.3; }
 }
@@ -3124,7 +3124,7 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
    왼쪽: 휴대폰과 같은 흰 카드 (단계 이름 → 사진 · 돋보기 → < 점 > → 설명 → 다음 단계 띠)
    오른쪽: 단계 목록 칸마다 작은 사진. 목록 높이는 js 의 fitProc 가 카드 높이에 맞춤 */
 .pv-steps .st { display: none; }
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .pc-card .pv-cap, .pc-card .pv-nav { display: none; }
   .pc-card .pv-stage { display: block; background: #fff; border-radius: 24px; padding: 22px 22px 0; box-shadow: 0 1px 2px rgba(14,17,22,.05), 0 14px 36px -18px rgba(14,17,22,.25); overflow: hidden; }
   .pc-card .pv-pic { display: block; position: relative; }
@@ -3178,7 +3178,7 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
 }
 /* PC 시공 과정 카드(루프가드 시안): 카드 전체(제목 ~ 다음 단계 띠)가 한 화면에 들어오게 사진 높이를 화면 높이에 맞춰 줄임.
    폭은 그대로 꽉 채우고 위아래만 살짝 잘라 보여 줌 (큰 화면에서는 원래 8:5 그대로). 470px = 위 머리글 · 목차 줄 + 카드의 사진 밖 부분(설명 두 줄 기준) + 여유 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .pc-card .pv-photo { max-height: max(260px, calc(100vh - 470px)); }
   .pc-card .pv-photo img { height: 100%; }
 }
@@ -3188,7 +3188,7 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
    슁글 지붕 · 슬라브 지붕은 카드 왼쪽 위에 붙은 책갈피 탭으로 (위 단추 줄은 PC에서 숨김) */
 .pv-card { display: contents; }
 .pv-tabs { display: none; }
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .procview.pc-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
   .procview.pc-card > .pv-steps { order: -1; }
   .pv-groups.pc-off { display: none; }
@@ -3210,7 +3210,7 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
 }
 /* 사진 비율(8:5)을 지키며 한 화면에 들어오게: 사진을 위아래로 자르지 않고, 화면이 낮으면 카드 칸의 폭을 줄임 (그만큼 왼쪽 목록이 넓어짐).
    425px = 위 머리글 · 목차 줄 + 탭 + 카드의 사진 밖 부분(설명 두 줄 기준) + 여유, 44px = 카드 좌우 안쪽 여백 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .procview.pc-card { grid-template-columns: minmax(0, 1fr) minmax(0, min(60.8%, calc((100vh - 425px) * 1.6 + 44px))); }
   .pc-card .pv-photo { max-height: none; }
 }
@@ -3218,7 +3218,7 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
 /* ─────────── PC 시공 과정 시안 3 (루프가드 .pc-card) ───────────
    책갈피 탭은 왼쪽 단계 목록 위로, 카드 제목 앞에 지붕 종류, 목록을 줄이고 카드(사진)를 키움 */
 .pv-ov .grp, .pv-ov .grp-i { display: none; }   /* 휴대폰 · 태블릿: 지붕 종류는 위 단추 줄에 보이므로 숨김 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   /* 칸 배치: 왼쪽 위 탭 / 왼쪽 아래 목록, 오른쪽 아래 카드 (카드 윗선 = 목록 윗선) */
   .procview.pc-card { grid-template-columns: minmax(0, 1fr) minmax(0, min(68%, calc((100vh - 390px) * 1.6 + 40px))); grid-template-rows: auto auto; column-gap: 32px; row-gap: 0; align-items: start; }
   .procview.pc-card > div:first-child { grid-column: 2; grid-row: 2; display: block; }
@@ -3257,7 +3257,7 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
 /* ─────────── PC 시공 과정 시안 4 (루프가드 .pc-card): 오른쪽은 사진만, 단계 이름 · 설명은 왼쪽 목록에서 ───────────
    사진 위·아래의 제목 · 점 줄 · 설명을 빼서 세로 공간을 사진에 몰아줌. < > 는 사진 양옆, 점은 사진 아래 안쪽, 돋보기는 오른쪽 위 */
 .pv-steps .ds { display: none; }
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   /* 칸 폭: 사진이 8:5 로 화면 높이에 맞는 만큼 (210px = 머리글 · 목차 줄 + 탭 + 여유), 최대 72% */
   .procview.pc-card { grid-template-columns: minmax(300px, 1fr) minmax(0, min(72%, calc((100vh - 210px) * 1.6))); }
   .pc-card .pv-stage { position: relative; padding: 0; border-radius: 22px; background: var(--bg-2); }
@@ -3288,7 +3288,7 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
 }
 
 /* PC 루프가드 사진 카드 — 좁은 PC(981~1200px): 리스트 썸네일 숨기고 간격 줄여 한 화면에 */
-@media (min-width: 981px) and (max-width: 1200px) {
+@media (min-width: 761px) and (max-width: 1200px) {
   .pc-card .pv-steps .st { display: none; }
   .pc-card .pv-steps li > button { grid-template-columns: 50px 1fr; padding-top: 8px; padding-bottom: 8px; row-gap: 4px; }
   .pc-card .pv-steps button[aria-current="step"] { padding-top: 10px; padding-bottom: 10px; }
@@ -3296,7 +3296,7 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
 }
 
 /* PC 루프가드 — 책갈피 크게 + 단계 번호와 이름 사이 간격 좁게 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .pc-card .pv-tabs { gap: 6px; }
   .pc-card .pv-tabs button { padding: 12px 26px 11px; border-radius: 14px 14px 0 0; font-size: 16.5px; }
   .pc-card .pv-tabs button[aria-selected="true"] { padding-top: 15px; padding-bottom: 12px; }
@@ -3305,7 +3305,7 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
   html[lang="en"] .pc-card .pv-steps li > button { grid-template-columns: 46px max-content 1fr; column-gap: 8px; }
   .pc-card .pv-steps li > button .st { margin-right: 4px; }
 }
-@media (min-width: 981px) and (max-width: 1200px) {
+@media (min-width: 761px) and (max-width: 1200px) {
   .pc-card .pv-tabs button { padding: 11px 22px 10px; font-size: 15.5px; }
   .pc-card .pv-tabs button[aria-selected="true"] { padding-top: 13px; padding-bottom: 11px; }
   .pc-card .pv-steps li > button,
@@ -3324,7 +3324,7 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
 }
 
 /* PC 루프가드 — 책갈피 리스트 폭에 꽉 차게 + 단계 이름 키움 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .pc-card .pv-tabs button { flex: 1 1 0; text-align: center; }
 }
 @media (min-width: 1280px) and (min-height: 720px) {
@@ -3337,7 +3337,7 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
 }
 
 /* PC 루프가드 — 왼쪽 리스트도 흰 패널로 띄움 (그림자는 사진 카드보다 연하게) */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .procview.pc-card .pv-steps { background: #fff; border: 0; border-radius: 0 0 22px 22px; padding: 0; box-shadow: 0 1px 2px rgba(14,17,22,.04), 0 12px 26px -12px rgba(14,17,22,.14); }
   .procview.pc-card .pv-steps li + li { border-top-color: #eef0f5; }
   .procview.pc-card .pv-steps li:has(button[aria-current="step"]) + li,
@@ -3348,7 +3348,7 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
 }
 
 /* PC 루프가드 — 선택 줄 테두리를 패널 가장자리에 딱 맞춤 + 지나간 단계 표시 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .procview.pc-card .pv-steps button,
   .procview.pc-card .pv-steps button[aria-current="step"] { border-radius: 0; }
   .procview.pc-card .pv-steps li:last-child > button { border-radius: 0 0 22px 22px; }
@@ -3361,7 +3361,7 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
 }
 
 /* PC 루프가드 — 남색 강조를 진행 막대 하나로 정리: 책갈피 위 막대 없앰, 선택 줄 테두리 없앰 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .procview.pc-card .pv-tabs button[aria-selected="true"]::before { display: none; }
   .procview.pc-card .pv-tabs button { color: #8a90ab; font-weight: 600; }
   .procview.pc-card .pv-tabs button:hover { color: #4a5180; }
@@ -3373,7 +3373,7 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
 }
 
 /* PC 루프가드 — 선택 안 된 책갈피는 배경 없이(선택 줄의 연남색과 헷갈리지 않게), 첫 줄 위 구분선 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .procview.pc-card .pv-tabs button { background: transparent; }
   .procview.pc-card .pv-tabs button:hover { background: rgba(23,28,97,.05); }
   .procview.pc-card .pv-tabs button[aria-selected="true"],
@@ -3382,7 +3382,7 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
 }
 
 /* PC 루프가드 — 선택 안 된 책갈피: 무채색 연회색 / 선택된 책갈피: 흰 바탕에 아주 연한 빗금 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .procview.pc-card .pv-tabs button { background: #eceef2; color: #5f6472; }
   .procview.pc-card .pv-tabs button:hover { background: #e3e6ec; color: #2f3445; }
   .procview.pc-card .pv-tabs button[aria-selected="true"],
@@ -3390,19 +3390,19 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
 }
 
 /* PC 루프가드 — 빗금 없앰, 선택된 책갈피를 더 높고 크게 (선택 안 된 쪽을 낮춰 전체 높이는 그대로) */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .procview.pc-card .pv-tabs button[aria-selected="true"],
   .procview.pc-card .pv-tabs button[aria-selected="true"]:hover { background: #fff; }
   .procview.pc-card .pv-tabs button[aria-selected="false"] { padding-top: 9px; padding-bottom: 8px; font-size: 15px; }
   .procview.pc-card .pv-tabs button[aria-selected="true"] { font-size: 17.5px; }
 }
-@media (min-width: 981px) and (max-width: 1200px) {
+@media (min-width: 761px) and (max-width: 1200px) {
   .procview.pc-card .pv-tabs button[aria-selected="false"] { padding-top: 8px; padding-bottom: 7px; font-size: 14.5px; }
   .procview.pc-card .pv-tabs button[aria-selected="true"] { font-size: 16.5px; }
 }
 
 /* PC 루프가드 — 사진 위 점 · 돋보기 단추 없앰. 사진에 마우스를 올리면 어두워지며 돋보기가 뜨고, 누르면 크게 보기 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .pc-card .pv-dots, .pc-card .pv-zoom { display: none; }
   .pc-card button.pv-photo, .pc-card .pv-img { position: relative; cursor: zoom-in; }
   .pc-card button.pv-photo::after, .pc-card .pv-img::after {
@@ -3415,7 +3415,7 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
 }
 
 /* PC 루프가드 — 사진 위 마우스: 부드러운 그라데이션으로 어둡게 + 작은 반투명 원 안의 돋보기 + 사진 살짝 확대 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .pc-card button.pv-photo::after, .pc-card .pv-img::after {
     background: radial-gradient(ellipse at center, rgba(14,17,22,.12) 0%, rgba(14,17,22,.38) 100%);
     transition: opacity .3s ease;
@@ -3432,18 +3432,18 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
   .pc-card .pv-img:hover::before, .pc-card .pv-img:focus-visible::before { opacity: 1; transform: none; }
   .pc-card button.pv-photo:hover img, .pc-card .pv-img:hover img { transform: scale(1.03); }
 }
-@media (min-width: 981px) and (prefers-reduced-motion: reduce) {
+@media (min-width: 761px) and (prefers-reduced-motion: reduce) {
   .pc-card button.pv-photo:hover img, .pc-card .pv-img:hover img { transform: none; }
 }
 
 /* PC 루프가드 — 첫 줄 위 1px 선이 선택 안 된 책갈피 아래에 흰 줄로 보여 없앰 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .procview.pc-card .pv-steps li:first-child { border-top: 0; }
 }
 
 /* ===== PC 루프가드 — 다듬기 묶음 (이름표 · 미끄러지는 선택 표시 · 화살표 · 교차 페이드 · 모서리 · 줄 hover · 불러오는 중 · 번호 글씨) ===== */
 .pv-chip, .pv-ind, .pv-old { display: none; }
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   /* 1. 사진 왼쪽 아래 단계 이름표: 작고 반투명, 사진을 가리지 않게 */
   .pc-card .pv-chip { display: inline-flex; align-items: center; gap: 8px; position: absolute; left: 16px; bottom: 16px; z-index: 2; max-width: calc(100% - 120px);
     padding: 6px 12px 6px 11px; border-radius: 99px; background: rgba(14,17,22,.34); -webkit-backdrop-filter: blur(8px) saturate(1.2); backdrop-filter: blur(8px) saturate(1.2);
@@ -3489,13 +3489,13 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
   .procview.pc-card .pv-steps .lb { letter-spacing: -.025em; }
 }
 @keyframes pvShimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
-@media (min-width: 981px) and (prefers-reduced-motion: reduce) {
+@media (min-width: 761px) and (prefers-reduced-motion: reduce) {
   .pc-card button.pv-photo { animation: none; }
   .procview.pc-card .pv-steps button:hover .st { transform: none; }
 }
 
 /* PC 루프가드 — 키보드로 사진에 머물 때는 어둡게 · 돋보기 대신 얇은 흰 테두리만 (마우스를 올렸을 때만 돋보기) */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .pc-card button.pv-photo:focus-visible:not(:hover)::after, .pc-card button.pv-photo:focus-visible:not(:hover)::before,
   .pc-card .pv-img:focus-visible:not(:hover)::after, .pc-card .pv-img:focus-visible:not(:hover)::before { opacity: 0; }
   .pc-card button.pv-photo:focus-visible, .pc-card .pv-img:focus-visible { outline: 2px solid rgba(255,255,255,.95); outline-offset: -8px; }
@@ -3558,7 +3558,7 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
   .procview .pv-tabs-m.n4 button[aria-selected="true"] { border-radius: 14px 14px 0 0; }
   .procview .pv-tabs-m button[aria-selected="false"] + button[aria-selected="false"]::after { content: ""; position: absolute; left: 0; top: 30%; bottom: 30%; width: 1px; background: #d3d7df; }
 }
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .procview.pc-card .pv-tabs:not(.pv-tabs-m) { gap: 0; }
   .procview.pc-card .pv-tabs:not(.pv-tabs-m) button { border-radius: 0; }
   .procview.pc-card .pv-tabs:not(.pv-tabs-m) button:first-child { border-top-left-radius: 18px; }
@@ -3613,14 +3613,14 @@ button.ph { display: flex; flex-direction: column; justify-content: flex-start; 
 @media (prefers-reduced-motion: reduce) { .procview.pc-card .pv-tabs-m.sw button[aria-selected="true"]::after { animation: none; } }
 
 /* PC 루프가드 — 남색 진행 막대를 리스트 오른쪽(사진 쪽)으로, 선택된 책갈피 바닥에 짧은 남색 선 (휴대폰과 같은 모양) */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .procview.pc-card .pv-ind { box-shadow: inset -4px 0 0 #171c61; }
   .procview.pc-card .pv-steps li.past > button { box-shadow: inset -4px 0 0 #171c61; }
   .procview.pc-card .pv-steps li > button::after { right: 20px; }
   .procview.pc-card .pv-tabs:not(.pv-tabs-m) button[aria-selected="true"]::after { content: ""; position: absolute; left: 50%; bottom: 2px; width: min(120px, calc(100% - 32px)); height: 3px; border-radius: 99px; background: #171c61; transform: translateX(-50%); }
   .procview.pc-card .pv-tabs.sw:not(.pv-tabs-m) button[aria-selected="true"]::after { animation: pvTabLine .3s cubic-bezier(.3,.7,.2,1); }
 }
-@media (min-width: 981px) and (prefers-reduced-motion: reduce) { .procview.pc-card .pv-tabs.sw:not(.pv-tabs-m) button[aria-selected="true"]::after { animation: none; } }
+@media (min-width: 761px) and (prefers-reduced-motion: reduce) { .procview.pc-card .pv-tabs.sw:not(.pv-tabs-m) button[aria-selected="true"]::after { animation: none; } }
 
 /* 휴대폰 메인 배너 다듬기
    - 2~4번: 사진은 위쪽에서 살리고 아래쪽만 어둡게 → 글 · 버튼은 카드 아래쪽에 모음 (제목과 설명은 가깝게, 버튼은 한 박자 띄워서)
@@ -4182,7 +4182,7 @@ main > .sec.tight.cases-body { padding-top: 64px; }
 @media (prefers-reduced-motion: reduce) { .cases-ind.ready { transition: none; } }
 
 /* PC 메인 배너(981px 이상): 휴대폰처럼 화면을 더 넓게 쓰고(양옆 · 아래 6px), 모서리 각지게(12px), 안의 글 · 버튼 약 12% 크게 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body[data-page="home"] .hero { padding: var(--head-h) 6px 0; }
   body[data-page="home"] .hero-viewport, body[data-page="home"] .hero .hero-card { border-radius: 12px; }
   body[data-page="home"] .hero .hero-card { height: calc(100svh - var(--head-h) - 6px); }
@@ -4210,21 +4210,21 @@ main > .sec.tight.cases-body { padding-top: 64px; }
 }
 /* 출범식 버튼 글: PC '출범식 영상', 휴대폰 · 태블릿 '출범식 영상 보기' */
 .hero .btn-play .t-pc { display: none; }
-@media (min-width: 981px) { .hero .btn-play .t-pc { display: inline; } .hero .btn-play .t-m { display: none; } }
+@media (min-width: 761px) { .hero .btn-play .t-pc { display: inline; } .hero .btn-play .t-m { display: none; } }
 /* PC 메인 배너 영어: 글이 길어서 한국어보다 작게, 대신 네 배너 모두 같은 크기 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   html[lang="en"] body[data-page="home"] .hero .hero-card.hero-50 .hero-words, html[lang="en"] body[data-page="home"] .hero .hero-card.hero-1 .hero-words,
   html[lang="en"] body[data-page="home"] .hero .hero-card.hero-2 .hero-words, html[lang="en"] body[data-page="home"] .hero .hero-card.hero-3 .hero-words { font-size: clamp(34px, 3.3vw, 56px); }
 }
 
 /* PC 1번 배너: 칩 · 버튼 줄이 오른쪽 사진에 닿지 않게 (폭은 home.js가 사진 위치로 계산) */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body[data-page="home"] .hero .hero-card.hero-50 .ev-chips, body[data-page="home"] .hero .hero-card.hero-50 .btns { max-width: var(--ev-max, 520px); flex-wrap: wrap; }
   html[lang="en"] body[data-page="home"] .hero .hero-card.hero-50 .ev-chips li { font-size: 14.5px; padding: 7px 14px; }
   html[lang="en"] body[data-page="home"] .hero .hero-card.hero-50 .btns .btn { font-size: 16px; }
 }
 /* PC 1번 배너: 작은 노트북(1280px 안팎)에서도 칩 한 줄 · 버튼 맞춤이 유지되게 칩 · 버튼 글씨를 화면 폭에 따라 살짝 조절 (1440px 이상은 16 · 17px 그대로) */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body[data-page="home"] .hero .hero-card.hero-50 .ev-chips li { font-size: clamp(13.5px, 1.11vw, 16px); padding: 8px clamp(12px, 1.11vw, 16px); }
   body[data-page="home"] .hero .hero-card.hero-50 .btns .btn { font-size: clamp(15px, 1.18vw, 17px); }
   body[data-page="home"] .hero .hero-card.hero-50 .btn-ev { padding-left: clamp(16px, 1.53vw, 22px); }
@@ -4233,7 +4233,7 @@ main > .sec.tight.cases-body { padding-top: 64px; }
 }
 
 /* PC 메인 배너(981px 이상): 휴대폰과 같은 진행 막대(배너 아래 가운데, 지금 막대가 7초 동안 차오름) + 오른쪽 아래 '1 / 4' 번호. 크기만 PC에 맞게 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body[data-page="home"] .hero-ticks { left: 50%; right: auto; top: auto; bottom: 30px; transform: translateX(-50%); padding: 0; gap: 8px; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   body[data-page="home"] .hero-ticks button { width: 36px; height: 20px; transition: width .35s cubic-bezier(.3,.7,.2,1); }
   body[data-page="home"] .hero-ticks button::before { inset: -12px -4px; }
@@ -4246,14 +4246,14 @@ main > .sec.tight.cases-body { padding-top: 64px; }
   .hero-count { display: block; position: absolute; right: clamp(32px, 6vw, 110px); bottom: 26px; z-index: 4; font-size: 15px; font-weight: 600; letter-spacing: .06em; color: rgba(255,255,255,.6); font-variant-numeric: tabular-nums; pointer-events: none; }
   .hero-count b { color: #fff; font-weight: 700; }
 }
-@media (min-width: 981px) and (prefers-reduced-motion: reduce) {
+@media (min-width: 761px) and (prefers-reduced-motion: reduce) {
   body[data-page="home"] .hero-ticks button.on::after { animation: none; background-size: 100% 100%; }
 }
 
 /* PC 메인 배너(981px 이상): 휴대폰 디자인을 PC에 맞게 재구성
    - 네 배너 모두 오른쪽 위 분류 꼬리표 (1번은 금색 '이벤트')
    - 2 ~ 4번: 휴대폰처럼 각진 버튼(오른쪽 화살표 칸) + 숫자 줄은 배너 아래 반투명 띠로 (진행 막대 바로 위, 글 여백 선에 맞춤) */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body[data-page="home"] .hero .hero-card .hero-tag { display: inline-flex; align-items: center; position: absolute; top: 24px; right: 24px; z-index: 3; height: 34px; padding: 0 15px; border-radius: 7px; border: 1px solid rgba(255,255,255,.42); background: rgba(8,24,70,.42); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; font-size: 14.5px; font-weight: 600; letter-spacing: .01em; pointer-events: none; }
   body[data-page="home"] .hero .hero-card .hero-tag-ev { border-color: transparent; background: linear-gradient(135deg, #efc04e 0%, #eba41c 50%, #e38a1e 100%); color: #0e1247; font-weight: 700; box-shadow: inset 0 1px 0 rgba(255,255,255,.45); }
 
@@ -4276,7 +4276,7 @@ main > .sec.tight.cases-body { padding-top: 64px; }
 }
 
 /* PC(981px 이상): 오른쪽 세로 빠른 메뉴 대신 휴대폰과 같은 오른쪽 아래 둥근 버튼 → 누르면 자료실 · 견적 문의 · 전화가 위로 펼쳐짐. 맨 위로 버튼은 그 바로 위 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .quick { display: none; }
   .qfab { display: block; position: fixed; right: 28px; bottom: 28px; z-index: 62; }
   .qfab-btn { position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #171c61; color: #fff; box-shadow: 0 12px 26px -10px rgba(15,27,61,.6), 0 0 0 1px rgba(255,255,255,.12) inset; transition: background-color .15s, transform .15s; }
@@ -4306,7 +4306,7 @@ main > .sec.tight.cases-body { padding-top: 64px; }
   body.qfab-open .to-top { opacity: 0 !important; visibility: hidden !important; }
   body.menu-open .qfab, body.menu-open .qfab-dim { display: none; }
 }
-@media (min-width: 981px) and (prefers-reduced-motion: reduce) {
+@media (min-width: 761px) and (prefers-reduced-motion: reduce) {
   .qfab-menu a, .qfab-btn svg, .qfab-dim { transition: none; }
 }
 
@@ -4316,7 +4316,7 @@ main > .sec.tight.cases-body { padding-top: 64px; }
 @media (max-width: 760px) { .qfab-btn, .qfab-btn:active { border-width: 1px; } .qfab-btn:hover { background: #fff; color: #171c61; } .qfab-btn:active { background: #e9ecf6; } }
 
 /* PC 메인 2 ~ 4번(981px 이상): 아래 숫자 띠 → 1번처럼 오른쪽 반투명 카드(숫자 세 줄 세로로). 글은 다시 배너 세로 가운데, 아래는 진행 막대만 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body[data-page="home"] .hero .hero-card:not(.hero-50) { --stat-w: clamp(290px, 25vw, 400px); }
   body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-copy { bottom: 0; }
   body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-copy > :not(.hero-stats) { max-width: min(1000px, calc(100% - var(--stat-w) - 56px)); }
@@ -4328,7 +4328,7 @@ main > .sec.tight.cases-body { padding-top: 64px; }
 }
 
 /* PC 메인 2 ~ 4번(981px 이상): 버튼 없이, 숫자 줄은 휴대폰처럼 글 아래에 선으로만 구분 (위 가로선 + 칸 사이 세로선, 상자 없음) */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body[data-page="home"] .hero .hero-card:not(.hero-50) .btns { display: none; }
   body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-copy > :not(.hero-stats) { max-width: 1000px; }
   body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats { position: static; width: min(100%, 680px); transform: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 40px 0 0; padding: 22px 0 0; border: 0; border-top: 1px solid rgba(255,255,255,.28); border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
@@ -4340,7 +4340,7 @@ main > .sec.tight.cases-body { padding-top: 64px; }
 
 /* 첫 화면 배너 바로 아래 바로가기 상자 (PC만): 배너와 같은 폭 · 같은 모서리(12px), 다섯 칸, 칸 가운데 동그란 아이콘 + 아래 이름 */
 .hero-quick { display: none; }
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .hero-quick { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 6px 6px 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; }
   .hero-quick a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 30px 12px 28px; color: var(--ink); text-align: center; transition: background-color .15s; }
   .hero-quick a + a { border-left: 1px solid var(--line); }
@@ -4352,11 +4352,11 @@ main > .sec.tight.cases-body { padding-top: 64px; }
   .hero-quick a:hover .hq-ic { border-color: #171c61; background: #fff; transform: translateY(-3px); }
   .hero-quick a:focus-visible { outline: 3px solid #8fa2ff; outline-offset: -3px; }
 }
-@media (min-width: 981px) and (prefers-reduced-motion: reduce) { .hero-quick a:hover .hq-ic { transform: none; } }
+@media (min-width: 761px) and (prefers-reduced-motion: reduce) { .hero-quick a:hover .hq-ic { transform: none; } }
 
 /* PC 메인(981px 이상): 배너 + 바로가기 상자가 첫 화면에 딱 들어가게 (배너 높이 = 화면 − 머리글 − 상자 − 여백 6px × 3)
    바로가기 아이콘: 공법 로고는 글자 빼고 심볼만(mark*.svg), 이름 아래 작은 회색 글(공법 이름 · 전화번호) */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body[data-page="home"] { --hq-h: 170px; }
   body[data-page="home"] .hero .hero-card { height: calc(100svh - var(--head-h) - var(--hq-h) - 12px); min-height: 520px; }
   .hero-quick { height: var(--hq-h); }
@@ -4370,10 +4370,10 @@ main > .sec.tight.cases-body { padding-top: 64px; }
   .hero-quick small { margin-top: 3px; font-size: 13.5px; font-weight: 500; line-height: 1.3; color: var(--ink-3, #8a93a6); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
 }
 /* 낮은 화면(노트북 720px 등): 바로가기 상자를 낮게, 배너 최소 높이도 낮춰 둘 다 첫 화면에 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body[data-page="home"] .hero .hero-card { min-height: 440px; }
 }
-@media (min-width: 981px) and (max-height: 800px) {
+@media (min-width: 761px) and (max-height: 800px) {
   body[data-page="home"] { --hq-h: 148px; }
   .hero-quick .hq-ic { width: 64px; height: 64px; margin-bottom: 9px; }
   .hero-quick .hq-ic img { height: 32px; }
@@ -4384,7 +4384,7 @@ main > .sec.tight.cases-body { padding-top: 64px; }
 }
 
 /* PC 메인(981px 이상): '1 / 4' 번호 없앰 → 그 자리(오른쪽 아래, 글 여백 선에 맞춤)로 진행 막대 이동. 2 ~ 4번은 오른쪽 위 꼬리표 없앰 (1번 '이벤트'는 그대로) */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .hero-count { display: none; }
   body[data-page="home"] .hero-ticks { left: auto; right: clamp(32px, 6vw, 110px); bottom: 28px; transform: none; }
   body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-tag { display: none; }
@@ -4396,7 +4396,7 @@ main > .sec.tight.cases-body { padding-top: 64px; }
 
 /* PC 1번 배너(981px 이상): 칩 세 개 → 2번 배너 숫자 줄처럼 글 아래 선으로만 구분(큰 글 + 작은 설명),
    그 아래 '무료 진단 신청하기' 버튼 하나(영상 버튼은 썸네일 위 재생 버튼으로 대신), 오른쪽 출범식 썸네일 왼쪽 아래에 재생 버튼 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   /* 버튼 크기 · 칩과의 간격도 화면 크기(--hs 글자 배율, --hr 높이 배율)에 맞춰 늘고 줄게: 1440x900 → 높이 54px · 간격 36px,
      1920 → 58px · 43px, 1366x700 같은 낮은 화면 → 46px · 28px (배너 아래 끝과 붙지 않게) */
   body[data-page="home"] .hero .hero-card.hero-50 .btns { --evh: min(58px, max(46px, calc(54px * var(--hs, 1)))); display: flex; margin-top: calc(36px * var(--hr, 1)); }
@@ -4416,7 +4416,7 @@ main > .sec.tight.cases-body { padding-top: 64px; }
   .hero-50 .ev-play:hover { background: rgba(8,24,70,.8); transform: translateY(-2px); }
   .hero-50 .ev-play:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 }
-@media (min-width: 981px) and (prefers-reduced-motion: reduce) { .hero-50 .ev-play:hover { transform: none; } }
+@media (min-width: 761px) and (prefers-reduced-motion: reduce) { .hero-50 .ev-play:hover { transform: none; } }
 
 /* 1번 배너: 제목 위 '2027' (일반 머리글보다 살짝 크게, 넓은 자간) */
 body[data-page="home"] .hero .hero-card.hero-50 .ev-year { margin: 0 0 10px; font-size: clamp(24px, 2.1vw, 36px); font-weight: 800; line-height: 1; letter-spacing: .06em; color: rgba(255,255,255,.92); font-variant-numeric: tabular-nums; text-shadow: 0 2px 18px rgba(0,22,70,.35); }
@@ -4425,7 +4425,7 @@ body[data-page="home"] .hero .hero-card.hero-50 .ev-year { margin: 0 0 10px; fon
 }
 
 /* PC 메인(981px 이상): 출범식 재생 버튼은 글씨 없이 동그란 버튼만 · 숫자 줄의 회색 설명을 위 굵은 글씨 가운데에 (칸 구분선 위치는 그대로) */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .hero-50 .ev-play { gap: 0; padding: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-radius: 50%; }
   .hero-50 .ev-play-t { display: none; }
   .hero-50 .ev-play-ic { width: clamp(48px, 3.9vw, 62px); height: clamp(48px, 3.9vw, 62px); box-shadow: 0 10px 26px -10px rgba(0,0,0,.6); transition: background-color .15s; }
@@ -4436,7 +4436,7 @@ body[data-page="home"] .hero .hero-card.hero-50 .ev-year { margin: 0 0 10px; fon
   body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats li { justify-self: start; display: flex; flex-direction: column; align-items: center; text-align: center; }
 }
 /* PC 메인 숫자 줄: 회색 설명을 위 흰 글씨와 같은 왼쪽 시작점에 (가운데 정렬 되돌림) */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body[data-page="home"] .hero .hero-card.hero-50 .ev-chips li,
   body[data-page="home"] .hero .hero-card:not(.hero-50) .hero-stats li { align-items: flex-start; text-align: left; }
 }
@@ -4445,7 +4445,7 @@ body[data-page="home"] .hero .hero-card.hero-50 .ev-year { margin: 0 0 10px; fon
    - 상자 높이는 화면 높이에 비례(112 ~ 170px), 안의 동그라미 · 글씨도 상자 높이에 비례
    - 배너 높이 = 화면 − 머리글 − 상자 − 여백, 최소 높이 제한 없앰(낮은 노트북에서도 상자가 잘리지 않게)
    - 배너 안 글씨 · 간격은 화면이 낮으면 함께 줄어듦 (넓고 높은 화면에서는 지금 크기 그대로) */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body[data-page="home"] { --hq-h: clamp(112px, 19svh, 170px); }
   body[data-page="home"] .hero .hero-card { height: calc(100svh - var(--head-h) - var(--hq-h) - 12px); min-height: 330px; }
   .hero-quick .hq-ic { width: calc(var(--hq-h) * .45); height: calc(var(--hq-h) * .45); margin-bottom: calc(var(--hq-h) * .07); }
@@ -4470,7 +4470,7 @@ body[data-page="home"] .hero .hero-card.hero-50 .ev-year { margin: 0 0 10px; fon
 /* PC 메인 배율(981px 이상): 1440 × 900에서 다듬은 배너 구성을 어느 화면에서나 같은 비율로.
    --hs = min(화면 폭 ÷ 1440, 화면 높이 ÷ 900), 0.85 ~ 1.2배 (home.js). 아래 크기는 모두 1440 × 900 기준값 × --hs */
 :root { --hs: 1; }
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body[data-page="home"] { --hq-h: calc(170px * var(--hs)); --hm: calc(86px * var(--hs)); }
   body[data-page="home"] .hero .hero-copy { left: var(--hm); right: var(--hm); }
   body[data-page="home"] .hero-ticks { right: var(--hm); bottom: calc(28px * var(--hs)); gap: calc(8px * var(--hs)); }
@@ -4505,7 +4505,7 @@ body[data-page="home"] .hero .hero-card.hero-50 .ev-year { margin: 0 0 10px; fon
 /* PC 메인 배율 보완: 낮은 화면(배율 0.85 미만)에서는 글씨는 0.85배로 두고 간격 · 바로가기 상자만 더 줄임(--hr).
    1번 배너 제목은 출범식 사진 앞에서 멈추도록 사진 전까지 폭(--ev-max)에 맞춰 상한 */
 :root { --hr: 1; }
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body[data-page="home"] { --hq-h: calc(170px * var(--hr)); }
   body[data-page="home"] .hero .hero-card .lead { margin-top: calc(26px * var(--hr)); }
   body[data-page="home"] .hero .hero-card.hero-50 .ev-year { margin-bottom: calc(10px * var(--hr)); }
@@ -4518,29 +4518,29 @@ body[data-page="home"] .hero .hero-card.hero-50 .ev-year { margin: 0 0 10px; fon
   html[lang="en"] body[data-page="home"] .hero .hero-card.hero-50 .hero-words { font-size: min(calc(47.5px * var(--hs)), calc(var(--ev-max, 520px) / 10.5)); }
 }
 /* PC 메인 1번 배너: 제목을 2 ~ 4번 제목과 같은 높이로(--s1-shift, home.js alignS1) · 2027은 제목 바로 위에 붙게 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body[data-page="home"] .hero .hero-card.hero-50 .hero-copy { transform: translateY(var(--s1-shift, 0px)); }
   body[data-page="home"] .hero .hero-card.hero-50 .ev-year { line-height: 1; margin-bottom: calc(6px * var(--hs)); }
 }
 /* PC 메인 1번 배너: 제목을 두 줄로 — 1줄 2027, 2줄 에어레카 프로젝트 50 (2027도 제목과 같은 글씨 · 크기 · 줄 높이)
    → 2 ~ 4번 배너처럼 '제목 두 줄 + 설명 두 줄 + 숫자 줄' 구조가 되어 제목 · 숫자 줄 높이가 함께 맞음 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body[data-page="home"] .hero .hero-card.hero-50 .ev-year { margin: 0; font-size: min(calc(58px * var(--hs)), calc(var(--ev-max, 520px) / 8.5)); font-weight: 700; line-height: 1.16; letter-spacing: -.05em; color: #fff; }
   html[lang="en"] body[data-page="home"] .hero .hero-card.hero-50 .ev-year { font-size: min(calc(47.5px * var(--hs)), calc(var(--ev-max, 520px) / 10.5)); }
 }
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body[data-page="home"] .hero .hero-card.hero-50 .ev-chips { margin-top: calc(40px * var(--hr) + var(--s1-line, 0px)); }
 }
 
 /* PC 메인(981px 이상): 배너 모서리 · 양옆 여백을 예전처럼 (둥근 24px, 양옆 12px). 아래 바로가기 상자도 배너 가장자리 · 모서리에 맞춤 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body[data-page="home"] .hero { padding-left: 12px; padding-right: 12px; }
   body[data-page="home"] .hero-viewport, body[data-page="home"] .hero .hero-card { border-radius: 24px; }
   .hero-quick { margin-left: 12px; margin-right: 12px; border-radius: 24px; }
 }
 
 /* PC 메인(981px 이상): 이벤트 꼬리표 노란색 채도 · 밝기 각 +5% (#efc04e → #f5ca61, #eba41c → #f3af2e, #e38a1e → #ec962f) · 진행 막대를 배너 아래 가운데로 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body[data-page="home"] .hero .hero-card .hero-tag-ev { background: linear-gradient(135deg, #f5ca61 0%, #f3af2e 50%, #ec962f 100%); }
   body[data-page="home"] .hero-ticks { left: 50%; right: auto; transform: translateX(-50%); }
 }
@@ -4548,7 +4548,7 @@ body[data-page="home"] .hero .hero-card.hero-50 .ev-year { margin: 0 0 10px; fon
 /* PC 메인(981px 이상): 1번 배너 글씨 크기 · 위치를 2 ~ 4번 배너와 똑같이
    - 제목 '50'(1.18배 글씨)이 줄 높이를 키워 설명 글이 4 ~ 6px 아래로 밀리던 것 → '50' 줄 높이를 0으로 해서 다른 제목과 같은 줄 높이
    - 숫자 줄: 큰 글 줄 높이 1.1, 큰 글 ↔ 작은 설명 간격(6px 더), 작은 설명 굵기 400 → 2 ~ 4번 숫자 줄과 같게 */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body[data-page="home"] .hero .hero-card.hero-50 .hero-words em { line-height: 0; }
   body[data-page="home"] .hero .hero-card.hero-50 .ev-chips li { gap: 6px; }
   body[data-page="home"] .hero .hero-card.hero-50 .ev-chips li b { line-height: 1.1; }
@@ -4567,7 +4567,7 @@ html[lang="en"] .hero-card.hero-50 { background-image: url("../images/hd/main/he
    - 사진 왼쪽 아래에 '1차 | 하도' 단계 이름표 (루프가드와 같은 모양)
    - 사진 아래 '← 이전 · 다음 단계 →' 단추 줄은 뺌 (오른쪽 목록 · 사진 누르기로 넘김) */
 .pv-tabs-wide { display: none; }
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .pv-tabs.pv-tabs-wide { display: flex; align-items: flex-end; gap: 0; margin: 0 0 30px; border-bottom: 1px solid var(--line); }
   .pv-tabs-wide button { position: relative; padding: 9px 26px 8px; border: 0; border-radius: 0; background: #eceef2; color: #5f6472; font-size: 15px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; cursor: pointer; transition: background .15s, color .15s; }
   .pv-tabs-wide button:first-child { border-top-left-radius: 18px; }
@@ -4591,10 +4591,10 @@ html[lang="en"] .hero-card.hero-50 { background-image: url("../images/hd/main/he
   /* 이전 · 다음 단추 줄 뺌, 사진 위 '하도  1 / 6' 제목줄도 뺌 (단계 이름은 사진 이름표 · 오른쪽 목록에 있음) */
   .procview:not(.pc-card) .pv-nav, .procview:not(.pc-card) .pv-cap { display: none; }
 }
-@media (min-width: 981px) and (prefers-reduced-motion: reduce) { .pv-tabs-wide.sw button[aria-selected="true"]::after { animation: none; } }
+@media (min-width: 761px) and (prefers-reduced-motion: reduce) { .pv-tabs-wide.sw button[aria-selected="true"]::after { animation: none; } }
 
 /* PC(981px 이상) 시공 과정 · 루프가드 말고 다른 공법(월터가드 등): 오른쪽 단계 목록에서 지금 단계 칸만 펼쳐져 아래에 설명 한두 줄 (루프가드처럼) */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .procview:not(.pc-card) .pv-steps { display: flex; flex-direction: column; }
   .procview:not(.pc-card) .pv-steps li { flex: 1 1 auto; display: flex; }
   .procview:not(.pc-card) .pv-steps li > button { flex: 1; align-content: center; row-gap: 6px; }
@@ -4605,7 +4605,7 @@ html[lang="en"] .hero-card.hero-50 { background-image: url("../images/hd/main/he
   .procview:not(.pc-card) .pv-steps.few li > button { padding-top: 16px; padding-bottom: 16px; }   /* 단계가 5개 이하: 칸 여백 30px → 16px */
   .procview:not(.pc-card) .pv-steps button[aria-current="step"] .lb { font-weight: 800; color: #171c61; }
 }
-@media (min-width: 981px) and (max-width: 1200px) {   /* 좁은 PC: 사진이 낮아지므로 칸 · 설명을 줄여 사진 높이 안에 */
+@media (min-width: 761px) and (max-width: 1200px) {   /* 좁은 PC: 사진이 낮아지므로 칸 · 설명을 줄여 사진 높이 안에 */
   .procview:not(.pc-card) .pv-steps li > button, .procview:not(.pc-card) .pv-steps.few li > button { padding-top: 5px; padding-bottom: 5px; row-gap: 3px; }
   .procview:not(.pc-card) .pv-steps button[aria-current="step"], .procview:not(.pc-card) .pv-steps:not(.few) button[aria-current="step"] { padding-top: 8px; padding-bottom: 8px; }
   .procview:not(.pc-card) .pv-steps .ds { font-size: 13px; line-height: 1.45; }
@@ -4614,14 +4614,14 @@ html[lang="en"] .hero-card.hero-50 { background-image: url("../images/hd/main/he
 @media (prefers-reduced-motion: reduce) { .procview:not(.pc-card) .pv-steps .ds { animation: none; } }
 
 /* PC(981px 이상) 시공 과정 · 루프가드 말고 다른 공법: 루프가드와 같은 좌우 순서 — 단계 목록 왼쪽, 사진 오른쪽 (분류 탭은 위 한 줄 그대로) */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   .procview:not(.pc-card) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
   .procview:not(.pc-card) > .pv-steps { order: -1; }
 }
 
 /* 태블릿 세로(PC 화면을 1024px 폭으로 줄여 보여 줌) 같은 세로로 긴 화면: 배너가 화면 높이를 따라 너무 길어지지 않게 폭 기준 상한
    (1440 × 900 같은 보통 PC 화면에서는 상한에 안 걸려 그대로) */
-@media (min-width: 981px) {
+@media (min-width: 761px) {
   body[data-page="home"] .hero .hero-card { max-height: calc(100vw * .72); }
   body[data-page] .page-head, body[data-page] .page-head.slim { max-height: min(900px, calc(100vw * .62)); }
 }
@@ -4641,4 +4641,30 @@ html[lang="en"] .hero-card.hero-50 { background-image: url("../images/hd/main/he
   .foot ul a { display: inline-block; padding: 10px 0; margin: -10px 0; }
   .hx-tab { padding-top: 0; padding-bottom: 0; }
   .hx-tab a { display: block; padding: 11px 0; }
+}
+
+/* 좁힌 PC 창(761 ~ 1023px, 화면 전체를 --z 배로 줄여 보임): 화면 높이 · 폭(vh · vw)으로 정한 배너 높이도 같이 줄어들어 첫 화면 아래가 비므로 --z 로 나눠 되돌림
+   (보통 PC · 태블릿 · 휴대폰은 --z = 1 이라 그대로) */
+@media (min-width: 761px) {
+  body[data-page="home"] .hero .hero-card { height: calc(100svh / var(--z, 1) - var(--head-h) - var(--hq-h) - 12px); max-height: calc(100vw / var(--z, 1) * .72); }
+  body[data-page] .page-head, body[data-page] .page-head.slim { height: calc(100svh / var(--z, 1) - var(--head-h) - 96px); max-height: min(900px, calc(100vw / var(--z, 1) * .62)); }
+}
+
+/* PC 같은 비율(--pz): 1440px 화면에서 다듬은 크기를 기준으로, 그보다 넓은 화면(예: 1920px → 1.33배, 최대 1.35배)에서는 배너 아래 구역 · 하위 페이지 내용 · 바닥글을
+   통째로 같은 비율로 키움 (예전에는 1320px 상자에 갇혀 양옆이 크게 비었음). 1440px 이하는 --pz = 1 이라 그대로. 메인 첫 배너는 따로 --hs 배율로 맞춰 둠.
+   커진 구역 안의 따라오는 막대(sticky) · 첫 화면 높이는 --pz 로 나눠 머리글 바로 아래 · 화면 높이에 그대로 맞춤 */
+@media (min-width: 761px) {
+  main > section:not(.hero):not(.page-head), main > nav, body[data-page] .page-head > .wrap, footer.foot { zoom: var(--pz, 1); }
+  .toc, #videoFilter { top: calc(var(--head-h) / var(--pz, 1)); }
+  .finder-tabs { top: calc(var(--head-h) / var(--pz, 1) + 24px); }
+  .timeline-side { top: calc(var(--head-h) / var(--pz, 1) + 70px); }
+  .tv-ms { top: calc(var(--head-h) / var(--pz, 1) + 96px); }
+  .hx-tab { top: calc(var(--head-h) / var(--pz, 1) + 100px); }
+  #about.sec { min-height: calc(100svh / var(--pz, 1)); }
+  html { scroll-padding-top: calc(var(--head-h) + 64px * var(--pz, 1)); }   /* 목차 누르면 커진 목차 띠 아래로 */
+}
+
+/* 휴대폰: 고객지원(견적 문의) 배너 제목 — PC용 줄바꿈을 빼서 '상담으로' 한 단어만 따로 떨어지지 않게 (현장에 맞는 정확한 상담으로 / 최적의 시공 해법을 제안합니다 → 글 폭대로 자연스럽게) */
+@media (max-width: 760px) {
+  body[data-page="contact"] .page-head h1 br { display: none; }
 }

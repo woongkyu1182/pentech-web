@@ -355,19 +355,19 @@ function tocSpy() {
       if (banner) { var b = banner.getBoundingClientRect(); vis = Math.max(0, Math.min(b.bottom, window.innerHeight) - Math.max(b.top, 0)); }
       which = vis > room / 2 ? techBtn : curBtn;   // 화면에서 배너가 본문보다 크게 보이면 공법 이름 쪽
     }
-    var cell = which === techBtn ? tech : curBtn, r = cell.getBoundingClientRect(), w = ind.parentNode.getBoundingClientRect();   // 글자가 아니라 칸 폭에 맞춤
-    ind.style.width = Math.round(r.width) + 'px';
-    ind.style.transform = 'translateX(' + Math.round(r.left - w.left) + 'px)';
+    var cell = which === techBtn ? tech : curBtn, r = cell.getBoundingClientRect(), w = ind.parentNode.getBoundingClientRect(), k = ind.currentCSSZoom || 1;   /* k: 화면 비율에 맞춰 키운 배율, 잰 값을 나눠 되돌림 */   // 글자가 아니라 칸 폭에 맞춤
+    ind.style.width = Math.round(r.width / k) + 'px';
+    ind.style.transform = 'translateX(' + Math.round((r.left - w.left) / k) + 'px)';
     if (!ind.classList.contains('ready')) requestAnimationFrame(function () { ind.classList.add('ready'); });   // 처음 자리 잡을 때는 미끄러지지 않게
   }
-  function alignList() { if (drop && curLab) drop.style.setProperty('--cur-x', Math.round(curLab.getBoundingClientRect().left - drop.getBoundingClientRect().left) + 'px'); }
+  function alignList() { if (drop && curLab) drop.style.setProperty('--cur-x', Math.round((curLab.getBoundingClientRect().left - drop.getBoundingClientRect().left) / (drop.currentCSSZoom || 1)) + 'px'); }
   function setOpen(v) {
     if (!drop) return;
     if (v) alignList();
     drop.classList.toggle('open', v); curBtn.setAttribute('aria-expanded', v); if (v) setTech(false); placeInd(); }
   function setTech(v) {
     if (!tech) return;
-    if (v) drop.style.setProperty('--tech-x', Math.round(techBtn.querySelector('span').getBoundingClientRect().left - drop.getBoundingClientRect().left) + 'px');   // 공법 목록 글자도 공법 이름 글자 바로 아래에서 시작
+    if (v) drop.style.setProperty('--tech-x', Math.round((techBtn.querySelector('span').getBoundingClientRect().left - drop.getBoundingClientRect().left) / (drop.currentCSSZoom || 1)) + 'px');   // 공법 목록 글자도 공법 이름 글자 바로 아래에서 시작
     tech.classList.toggle('open', v); techBtn.setAttribute('aria-expanded', v); if (v) setOpen(false); placeInd(); }
   if (curBtn) {
     curBtn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!drop.classList.contains('open')); });
@@ -382,7 +382,7 @@ function tocSpy() {
   }
   function on() {
     var y = window.scrollY + window.innerHeight * 0.3, cur = first;
-    secs.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
+    secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top + window.scrollY <= y) cur = i;   /* 화면에 보이는 실제 위치로 (화면 비율에 맞춰 키운 구역도 맞게) */ });
     links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
     if (curLab && links[cur]) { curLab.textContent = links[cur].textContent; alignList(); }   // 휴대폰 펼침 목차: 지금 항목 이름
     placeInd();

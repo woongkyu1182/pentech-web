@@ -62,15 +62,16 @@ function initHero() {
   var tickBox = $('.hero-ticks');
   // PC 1번 배너: 칩 · 버튼이 오른쪽 사진(배경 그림 가로 42.5% 지점부터)에 닿지 않게 폭 제한,
   // '무료 진단 신청하기' 오른쪽 끝을 위 '1차 서비스 무료' 칩 오른쪽 끝에 맞춤 (그러면 사진에 닿을 때는 맞추지 않음)
-  var ev50 = $('.hero-50'), evBtn = $('.hero-50 .btn-ev'), evPlay = $('.hero-50 .btn-play'), evChip = $$('.hero-50 .ev-chips li')[1], PCW = window.matchMedia('(min-width: 981px)');
+  var ev50 = $('.hero-50'), evBtn = $('.hero-50 .btn-ev'), evPlay = $('.hero-50 .btn-play'), evChip = $$('.hero-50 .ev-chips li')[1], PCW = window.matchMedia('(min-width: 761px)');
   function fitEv() {
     if (!ev50 || !evBtn || !evChip) return;
     evBtn.style.width = ''; ev50.style.removeProperty('--ev-max');
     if (!PCW.matches) return;
-    var cr = ev50.getBoundingClientRect(); if (!cr.width) return;
+    var K = ev50.currentCSSZoom || 1, cr0 = ev50.getBoundingClientRect(); if (!cr0.width) return;   // K: 좁힌 PC 창에서 화면 전체를 줄인 배율 → 잰 값을 나눠 되돌림
+    var cr = { left: cr0.left / K, width: cr0.width / K, height: cr0.height / K };
     var IW = 2560, IH = 1600, sc = Math.max(cr.width / IW, cr.height / IH);   // background-size: cover, 가로 가운데
     var photo = cr.width / 2 - (0.5 - 0.425) * IW * sc;   // 카드 왼쪽에서 사진 시작까지
-    var left = evChip.parentNode.getBoundingClientRect().left - cr.left, max = Math.max(240, Math.round(photo - left - 18));
+    var left = evChip.parentNode.getBoundingClientRect().left / K - cr.left, max = Math.max(240, Math.round(photo - left - 18));
     ev50.style.setProperty('--ev-max', max + 'px');
     // 재생 버튼: 배경 그림 속 썸네일(그림 가로 1086 ~ 2416, 세로 552 ~ 1118 / 2560 × 1600) 왼쪽 아래 모서리 좌표
     var ox = (cr.width - IW * sc) / 2, oy = (cr.height - IH * sc) * 0.52;
@@ -78,13 +79,14 @@ function initHero() {
     ev50.style.setProperty('--thumb-b', Math.round(cr.height - (oy + 1118 * sc)) + 'px');
     ev50.style.setProperty('--thumb-h', Math.round((1118 - 552) * sc) + 'px');
     if (!evBtn.offsetWidth) return;   // PC는 버튼 없음
-    var w = evChip.getBoundingClientRect().right - evBtn.getBoundingClientRect().left;
+    var w = (evChip.getBoundingClientRect().right - evBtn.getBoundingClientRect().left) / K;
     if (w > evBtn.offsetWidth && w + 10 + evPlay.offsetWidth <= max) evBtn.style.width = Math.round(w) + 'px';
   }
   // PC 메인 배너 배율(--hs): 1440 × 900 화면을 1로 두고, 폭 · 높이 비율 중 작은 값. 0.85 ~ 1.2배 (1920 × 1080 에서 멈춤)
   // 배너 안 글씨 · 간격 · 버튼, 아래 바로가기 상자가 모두 이 배율 하나로 함께 커지고 줄어듦 (css 'PC 메인 배율')
   function setScale() {
-    var s = Math.min(window.innerWidth / 1440, window.innerHeight / 900);
+    var z = parseFloat(document.documentElement.style.getPropertyValue('--z')) || 1;   // 좁힌 PC 창(화면 전체를 z배로 줄임)에서는 줄이기 전 크기로 계산
+    var s = Math.min(window.innerWidth / z / 1440, window.innerHeight / z / 900);
     document.documentElement.style.setProperty('--hs', Math.max(.85, Math.min(1.2, s)).toFixed(4));
     // --hr: 간격 · 바로가기 상자용 배율(최소 0.6). 글씨는 0.85배 아래로 안 줄지만, 낮은 화면에서는 간격을 더 줄여 첫 화면에 맞춤
     document.documentElement.style.setProperty('--hr', Math.max(.6, Math.min(1.2, s)).toFixed(4));
@@ -97,10 +99,10 @@ function initHero() {
     if (!c1 || !other) return;
     var copy = c1.querySelector('.hero-copy');
     copy.style.setProperty('--s1-shift', '0px'); copy.style.setProperty('--s1-line', '0px');
-    if (!window.matchMedia('(min-width: 981px)').matches) return;
+    if (!window.matchMedia('(min-width: 761px)').matches) return;
     var first = c1.querySelector('.ev-year') || c1.querySelector('.hero-words'); // 2027이 제목 첫 줄
     var ch = c1.querySelector('.ev-chips'), st = other.querySelector('.hero-stats');
-    var top = function (el, card) { return el.getBoundingClientRect().top - card.getBoundingClientRect().top; };
+    var top = function (el, card) { return (el.getBoundingClientRect().top - card.getBoundingClientRect().top) / (card.currentCSSZoom || 1); };
     var shift = 0, line = 0;
     // 숫자 줄 간격을 먼저 맞추면 글 묶음 높이가 바뀌므로 두 번 반복해 제목 · 숫자 줄을 모두 맞춤
     for (var k = 0; k < 2; k++) {
@@ -113,7 +115,7 @@ function initHero() {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitEv);
   new MutationObserver(fitEv).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });   // 영어로 바꾸면 칩 길이가 바뀜
   // 휴대폰 · PC: 지금 막대가 다 차면(7초) 다음 화면. 태블릿은 예전처럼 7초 타이머
-  var FILL = window.matchMedia('(max-width: 760px), (min-width: 981px)');
+  var FILL = window.matchMedia('(max-width: 760px), (min-width: 761px)');
   if (tickBox) tickBox.addEventListener('animationend', function (e) { if (e.animationName === 'heroFill' && FILL.matches && !reduce) go(i + 1); });
   function hold(on) { vp.classList.toggle('hold', on); }
   vp.addEventListener('touchstart', function () { hold(true); }, { passive: true });
@@ -198,10 +200,10 @@ function initHero() {
   var photo = box.querySelector('.about-photo'), text = box.querySelector(':scope > div:not(.about-photo)');
   var h2 = text && text.querySelector('.h2'), last = text && text.querySelector('.btn');
   if (!photo || !h2 || !last) return;
-  function pageTop(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }   // 나타나기 움직임(transform)에 영향받지 않는 위치
+  function pageTop(el) { var y = 0; while (el) { y += el.offsetTop * (el.currentCSSZoom || 1); el = el.offsetParent; } return y; }   // 나타나기 움직임(transform)에 영향받지 않는 위치
   function fit() {
     photo.style.marginTop = ''; photo.style.marginBottom = '';
-    if (window.innerWidth <= 980) return;
+    if (window.innerWidth <= 760) return;
     var t0 = pageTop(text);
     photo.style.marginTop = Math.max(0, pageTop(h2) - t0) + 'px';
     photo.style.marginBottom = Math.max(0, (t0 + text.offsetHeight) - (pageTop(last) + last.offsetHeight)) + 'px';

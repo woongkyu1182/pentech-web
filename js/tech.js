@@ -150,12 +150,12 @@ function fitWhy() {
   var phs = [].slice.call(box.querySelectorAll('.ph')), imgs = phs.map(function (p) { return p.querySelector('img'); });
   box.style.width = ''; box.style.marginTop = ''; box.style.gridTemplateColumns = '';
   imgs.forEach(function (m) { m.style.height = ''; m.style.objectFit = ''; });
-  if (window.innerWidth <= 980) return;
+  if (window.innerWidth <= 760) return;
   if (imgs.some(function (m) { return !m.naturalWidth; })) return;          // 사진을 다 받은 뒤에 계산
   var n = phs.length, sumR = 0;
   imgs.forEach(function (m) { sumR += m.naturalHeight / m.naturalWidth; });
   var cs = getComputedStyle(box), gapY = (parseFloat(cs.rowGap) || 0) * (n - 1), gapX = parseFloat(cs.columnGap) || 0;
-  function pageTop(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }   // 나타나기 움직임(transform)에 영향받지 않는 위치
+  function pageTop(el) { var y = 0; while (el) { y += el.offsetTop * (el.currentCSSZoom || 1); el = el.offsetParent; } return y; }   // 나타나기 움직임(transform)에 영향받지 않는 위치
   function caps() { var c = 0; phs.forEach(function (p, i) { c += p.offsetHeight - imgs[i].offsetHeight; }); return c; }
   box.style.width = '100%';
   var cw = box.offsetWidth, top = pageTop(list) - pageTop(box), target = list.offsetHeight;
@@ -222,7 +222,7 @@ function initProc(t) {
      이 방식에서는 사진 위 예전 제목줄 · 이전/다음 · 선택창을 CSS로 숨김. PC에서는 pv-stage · pv-pic 이 display: contents 라 예전 그대로 */
   var OVL = true, PHONE = window.matchMedia('(max-width: 760px)');
   /* PC(981px 이상) 시안 · 지금은 루프가드만: 왼쪽도 휴대폰과 같은 카드, 오른쪽 단계 목록에 작은 사진. 태블릿(761~980)은 예전 그대로 */
-  var PCCARD = false, WIDE = window.matchMedia('(min-width: 981px)');   // 12-14: 루프가드도 다른 공법(월터가드)과 같은 PC 배치로 (예전 루프가드 전용 카드는 t.id === 'roof' 로 되돌리면 다시 켜짐)
+  var PCCARD = false, WIDE = window.matchMedia('(min-width: 761px)');   // 12-14: 루프가드도 다른 공법(월터가드)과 같은 PC 배치로 (예전 루프가드 전용 카드는 t.id === 'roof' 로 되돌리면 다시 켜짐)
   function cardOn() { return PHONE.matches || (PCCARD && WIDE.matches); }
   var ARR = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function stepName(s) {   // '1차 공정 | 단계 이름' (완료 사진은 '시공 완료')
@@ -265,7 +265,8 @@ function initProc(t) {
     var pv = box.querySelector('.procview'), ind = pv && pv.querySelector('.pv-ind'), cur = pv && pv.querySelector('.pv-steps button[aria-current="step"]');
     if (!ind) return;
     if (!cur || !pcOn()) { ind.style.display = 'none'; return; }
-    var pr = pv.getBoundingClientRect(), r = cur.getBoundingClientRect(), last = !cur.parentNode.nextElementSibling;
+    var k = pv.currentCSSZoom || 1, pr0 = pv.getBoundingClientRect(), r0 = cur.getBoundingClientRect(), last = !cur.parentNode.nextElementSibling;   // k: 화면 비율에 맞춰 키운 배율 → 잰 값을 나눠 되돌림
+    var r = { left: r0.left / k, top: r0.top / k, width: r0.width / k, height: r0.height / k }, pr = { left: pr0.left / k, top: pr0.top / k };
     ind.style.display = ''; ind.style.left = (r.left - pr.left) + 'px'; ind.style.width = r.width + 'px';
     ind.style.top = (r.top - pr.top) + 'px'; ind.style.height = r.height + 'px'; ind.style.borderRadius = last ? '0 0 22px 22px' : '0';
     if (from && ind.animate && !CALM.matches) ind.animate([{ top: from.top + 'px', height: from.h + 'px' }, { top: (r.top - pr.top) + 'px', height: r.height + 'px' }], { duration: 340, easing: 'cubic-bezier(.3,.7,.2,1)' });
@@ -366,8 +367,8 @@ function initProc(t) {
     fixNote();
     if (!steps || !photo) return;
     steps.style.marginTop = ''; steps.style.height = ''; steps.style.alignSelf = ''; steps.style.gridAutoRows = '';
-    if (window.innerWidth <= 980) return;
-    function top(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
+    if (window.innerWidth <= 760) return;
+    function top(el) { var y = 0; while (el) { y += el.offsetTop * (el.currentCSSZoom || 1); el = el.offsetParent; } return y; }
     steps.style.alignSelf = 'start';
     steps.style.marginTop = Math.max(0, top(photo) - top(steps)) + 'px';
     steps.style.height = photo.offsetHeight + 'px';
@@ -478,8 +479,8 @@ function fitMethod() {
   var left = m.children[0], right = m.children[1], list = left.querySelector('.checks, .steps-list'), cap = right.querySelector('.strata-cap');
   if (!list || !cap) return;
   right.style.paddingTop = '';
-  if (window.innerWidth <= 980) return;
-  function pageTop(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
+  if (window.innerWidth <= 760) return;
+  function pageTop(el) { var y = 0; while (el) { y += el.offsetTop * (el.currentCSSZoom || 1); el = el.offsetParent; } return y; }
   var capH = cap.offsetHeight + (parseFloat(getComputedStyle(cap).marginBottom) || 0);
   right.style.paddingTop = Math.max(0, pageTop(list) - pageTop(left) - capH) + 'px';
 }
