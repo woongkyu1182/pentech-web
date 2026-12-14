@@ -4612,3 +4612,9 @@ html[lang="en"] .hero-card.hero-50 { background-image: url("../images/hd/main/he
 }
 @keyframes pvDsIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .procview:not(.pc-card) .pv-steps .ds { animation: none; } }
+
+/* PC(981px 이상) 시공 과정 · 루프가드 말고 다른 공법: 루프가드와 같은 좌우 순서 — 단계 목록 왼쪽, 사진 오른쪽 (분류 탭은 위 한 줄 그대로) */
+@media (min-width: 981px) {
+  .procview:not(.pc-card) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
+  .procview:not(.pc-card) > .pv-steps { order: -1; }
+}
