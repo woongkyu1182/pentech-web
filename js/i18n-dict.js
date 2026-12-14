@@ -306,6 +306,7 @@ window.EN_DICT = {
 "루프가드": "Roof Guard",
 "월터가드": "Wallter Guard",
 "펜터가드 · 로드가드": "Penter Guard · Road Guard",
+"펜터가드 · 로드가드 · 폴리우레아": "Penter Guard · Road Guard · Polyurea",
 "경험 위에 데이터를, 보수 위에 책임을": "Data on top of experience, responsibility on top of repair",
 "경험 위에 데이터를,": "Data on top of experience,",
 "보수 위에 책임을": "responsibility on top of repair",

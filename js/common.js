@@ -404,7 +404,13 @@ document.addEventListener('DOMContentLoaded', function () {
   reveal();
   tocSpy();
   // 다른 페이지에서 #구역 으로 들어왔을 때, 내용이 그려진 뒤 다시 맞춰 이동
-  if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 60); }
+  // 12-14: 부드러운 스크롤은 페이지를 막 그리는 중에 끊겨 맨 위에 머무는 일이 있어 바로(instant) 이동 + 사진까지 다 뜬 뒤 한 번 더 (그 사이 사용자가 직접 움직였으면 그대로 둠)
+  if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) {
+    var moved = false, go = function () { if (moved) return; var cs = getComputedStyle(document.documentElement), pad = parseFloat(cs.scrollPaddingTop) || 0, mg = parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
+      window.scrollTo({ top: Math.max(0, t.getBoundingClientRect().top + window.scrollY - pad - mg), behavior: 'instant' }); };
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { moved = true; }, { once: true, passive: true }); });
+    setTimeout(go, 60); window.addEventListener('load', function () { setTimeout(go, 30); });
+  } }
 });
 
 
