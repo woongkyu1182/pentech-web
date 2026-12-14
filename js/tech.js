@@ -82,7 +82,7 @@ window.initPage = function () {
 
   /* 시공 과정: 큰 사진 하나 + 차수 목록. 사진을 누르면 다음 단계로 넘어간다 */
   h += '<section class="sec alt" id="process"><div class="wrap"><div class="sec-head rv"><div>' + eb('시공 과정') +
-    '<h2 class="h2">사진을 눌러 공정을 따라가 보세요</h2><p class="lead">차수를 고르거나, 사진을 누르면 다음 단계로 넘어갑니다. 마지막은 시공 완료입니다.</p></div></div>' +
+    '<h2 class="h2">시공 과정</h2><p class="lead">차수를 고르거나, 사진을 누르면 다음 단계로 넘어갑니다. 마지막은 시공 완료입니다.</p></div></div>' +
     '<div id="procBox" class="rv"></div></div></section>';
 
   /* 적용 사례 */
