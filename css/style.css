@@ -4663,6 +4663,6 @@ body.tech-all .sec-head { margin-bottom: 22px; }
 body.tech-all .co-row { margin-top: clamp(36px, 4.4vw, 60px); scroll-margin-top: 24px; }   /* 목차 누르면 목차 띠 바로 아래로 (html 의 scroll-padding 에 더해짐) */
 body.tech-all .co-close { margin-top: clamp(44px, 5.4vw, 68px); padding-top: 32px; }
 @media (max-width: 760px) {
-  body.tech-all .page-head { padding: calc(var(--head-h) + 28px) 0 48px; }
+  body.tech-all .page-head { padding: calc(var(--head-h) + 28px) 0 48px; background-image: url("../images/hd/main/hero-wall-m.webp?v=1"); background-position: center 60%; }   /* 휴대폰: 메인 휴대폰 배너와 같은 세로 사진 (가로 사진은 가운데 흰 벽이 글 뒤로 옴) */
   body.tech-all .sec { padding: 56px 0; }
 }
