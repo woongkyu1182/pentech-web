@@ -344,11 +344,12 @@ function tocSpy() {
   /* 휴대폰 기술공법 목차: 공법 이름 · 구역 이름 아래를 오가는 파란 밑줄 하나.
      누르면 누른 쪽, 안 누른 상태에서는 배너가 화면을 더 차지하면 공법 이름 아래, 본문으로 내려가면 구역 이름 아래로 미끄러짐 */
   var ind = null, banner = document.querySelector('.page-head');
-  if (drop && curBtn && techBtn) { ind = document.createElement('span'); ind.className = 'toc-ind'; ind.setAttribute('aria-hidden', 'true'); drop.querySelector('.wrap').appendChild(ind); }
+  if (drop && curBtn) { ind = document.createElement('span'); ind.className = 'toc-ind'; ind.setAttribute('aria-hidden', 'true'); drop.querySelector('.wrap').appendChild(ind); }
   function placeInd() {
-    if (!ind || !techBtn.offsetWidth) return;
+    if (!ind || !(techBtn || curBtn).offsetWidth) return;
     var which;
-    if (tech.classList.contains('open')) which = techBtn;
+    if (!techBtn) which = curBtn;   // 전체 공법(휴대폰): 칸이 하나뿐
+    else if (tech.classList.contains('open')) which = techBtn;
     else if (drop.classList.contains('open')) which = curBtn;
     else {
       var top = drop.getBoundingClientRect().top, vis = 0, room = window.innerHeight - top;
@@ -384,7 +385,9 @@ function tocSpy() {
     var y = window.scrollY + window.innerHeight * 0.3, cur = first;
     secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top + window.scrollY <= y) cur = i;   /* 화면에 보이는 실제 위치로 (화면 비율에 맞춰 키운 구역도 맞게) */ });
     links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
-    if (curLab && links[cur]) { curLab.textContent = links[cur].textContent; alignList(); }   // 휴대폰 펼침 목차: 지금 항목 이름
+    if (curLab && links[cur]) { curLab.textContent = links[cur].textContent; alignList(); }
+    var lg = drop && drop.querySelector('.toc-logo img'), ln = links[cur] && links[cur].getAttribute('data-logo');   // 전체 공법(휴대폰): 로고도 지금 공법 것으로
+    if (lg && ln && lg.getAttribute('src') !== 'images/tech-logo/logo' + ln + '.svg') lg.setAttribute('src', 'images/tech-logo/logo' + ln + '.svg');   // 휴대폰 펼침 목차: 지금 항목 이름
     placeInd();
     var act = links[cur]; if (act && act.parentNode.parentNode.scrollWidth > act.parentNode.parentNode.clientWidth) {
       var ul = act.parentNode.parentNode; var ar = act.getBoundingClientRect(), ur = ul.getBoundingClientRect(); ul.scrollLeft += (ar.left + ar.width / 2) - (ur.left + ur.width / 2);   // 지금 항목(누른 항목)을 바 가운데로

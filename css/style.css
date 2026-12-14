@@ -4669,3 +4669,11 @@ body.tech-all .co-close { margin-top: clamp(44px, 5.4vw, 68px); padding-top: 32p
 @media (max-width: 760px) {
   body[data-page="home"] .hero-viewport:not(.measure) .hero-card.hero-50 .hero-copy .ev-year { margin-top: -12px; }
 }
+
+/* 12-15: 전체 공법 목차 — 휴대폰은 공법 페이지처럼 '지금 공법 로고 │ 공법 이름 ∨' 두 칸 (누르면 다섯 공법 목록, 파란 밑줄은 이름 칸 아래). PC는 로고 없이 탭 줄 그대로 */
+@media (min-width: 761px) { .tech-all .toc-drop .toc-logo { display: none; } }
+@media (max-width: 760px) {
+  .tech-all .toc-drop .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tech-all .toc-drop .toc-cur { font-weight: 800; color: var(--ink); }
+  .tech-all .toc-drop .toc-cur::before { content: none; }
+}
