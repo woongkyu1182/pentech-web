@@ -222,7 +222,7 @@ function initProc(t) {
      이 방식에서는 사진 위 예전 제목줄 · 이전/다음 · 선택창을 CSS로 숨김. PC에서는 pv-stage · pv-pic 이 display: contents 라 예전 그대로 */
   var OVL = true, PHONE = window.matchMedia('(max-width: 760px)');
   /* PC(981px 이상) 시안 · 지금은 루프가드만: 왼쪽도 휴대폰과 같은 카드, 오른쪽 단계 목록에 작은 사진. 태블릿(761~980)은 예전 그대로 */
-  var PCCARD = t.id === 'roof', WIDE = window.matchMedia('(min-width: 981px)');
+  var PCCARD = false, WIDE = window.matchMedia('(min-width: 981px)');   // 12-14: 루프가드도 다른 공법(월터가드)과 같은 PC 배치로 (예전 루프가드 전용 카드는 t.id === 'roof' 로 되돌리면 다시 켜짐)
   function cardOn() { return PHONE.matches || (PCCARD && WIDE.matches); }
   var ARR = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function stepName(s) {   // '1차 공정 | 단계 이름' (완료 사진은 '시공 완료')
