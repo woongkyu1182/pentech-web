@@ -1032,8 +1032,6 @@ body[data-page="home"] .head .wrap { display: grid; grid-template-columns: 1fr a
 body[data-page="home"] .head nav { margin: 0; justify-self: center; }
 body[data-page="home"] .head-cta { margin: 0; justify-self: end; }
 body[data-page="home"] .gnb > li > a { font-weight: 500; }
-body[data-page="home"] .tel-pill { background: #f1f3f6; color: var(--ink); height: 44px; padding: 0 20px; font-size: 15.5px; }
-body[data-page="home"] .tel-pill:hover { background: #e4e8ef; }
 
 /* 첫 화면: 헤더 아래부터 화면 맨 아래까지 둥근 사진이 꽉 참 */
 .hero { display: block; min-height: 0; padding: 0 12px 12px; background: none; overflow: visible; color: #fff; }
@@ -2094,8 +2092,6 @@ body[data-page="about"] .metric b { color: var(--ink); }
 .tel-pill:hover { background: #2b3445; }
 .head.is-top .tel-pill, body[data-page="home"] .head.is-top .tel-pill { background: #fff; color: var(--ink); }
 .head.is-top .tel-pill:hover, body[data-page="home"] .head.is-top .tel-pill:hover { background: #eef0f4; }
-body[data-page="home"] .head:not(.is-top) .tel-pill { background: #f1f3f6; color: var(--ink); }
-body[data-page="home"] .head:not(.is-top) .tel-pill:hover { background: #e4e8ef; }
 
 /* 특허 카드 동그라미: '특허' 글자 → 특허청 로고(정부 상징 + 특허청) */
 .patent { grid-template-columns: 62px 1fr; }
@@ -4666,3 +4662,5 @@ body.tech-all .co-close { margin-top: clamp(44px, 5.4vw, 68px); padding-top: 32p
   body.tech-all .page-head { padding: calc(var(--head-h) + 28px) 0 48px; background-image: url("../images/hd/main/hero-wall-m.webp?v=1"); background-position: center 60%; }   /* 휴대폰: 메인 휴대폰 배너와 같은 세로 사진 (가로 사진은 가운데 흰 벽이 글 뒤로 옴) */
   body.tech-all .sec { padding: 56px 0; }
 }
+
+/* 12-14: 머리글 '견적 · 협약 문의' 버튼 — 메인도 다른 페이지와 같은 남색 버튼 (메인만 쓰던 연회색 버튼 규칙은 지움) */
