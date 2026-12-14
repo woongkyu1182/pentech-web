@@ -4650,19 +4650,6 @@ html[lang="en"] .hero-card.hero-50 { background-image: url("../images/hd/main/he
   body[data-page] .page-head, body[data-page] .page-head.slim { height: calc(100svh / var(--z, 1) - var(--head-h) - 96px); max-height: min(900px, calc(100vw / var(--z, 1) * .62)); }
 }
 
-/* PC 같은 비율(--pz): 1440px 화면에서 다듬은 크기를 기준으로, 그보다 넓은 화면(예: 1920px → 1.33배, 최대 1.35배)에서는 배너 아래 구역 · 하위 페이지 내용 · 바닥글을
-   통째로 같은 비율로 키움 (예전에는 1320px 상자에 갇혀 양옆이 크게 비었음). 1440px 이하는 --pz = 1 이라 그대로. 메인 첫 배너는 따로 --hs 배율로 맞춰 둠.
-   커진 구역 안의 따라오는 막대(sticky) · 첫 화면 높이는 --pz 로 나눠 머리글 바로 아래 · 화면 높이에 그대로 맞춤 */
-@media (min-width: 761px) {
-  main > section:not(.hero):not(.page-head), main > nav, body[data-page] .page-head > .wrap, footer.foot { zoom: var(--pz, 1); }
-  .toc, #videoFilter { top: calc(var(--head-h) / var(--pz, 1)); }
-  .finder-tabs { top: calc(var(--head-h) / var(--pz, 1) + 24px); }
-  .timeline-side { top: calc(var(--head-h) / var(--pz, 1) + 70px); }
-  .tv-ms { top: calc(var(--head-h) / var(--pz, 1) + 96px); }
-  .hx-tab { top: calc(var(--head-h) / var(--pz, 1) + 100px); }
-  #about.sec { min-height: calc(100svh / var(--pz, 1)); }
-  html { scroll-padding-top: calc(var(--head-h) + 64px * var(--pz, 1)); }   /* 목차 누르면 커진 목차 띠 아래로 */
-}
 
 /* 휴대폰: 고객지원(견적 문의) 배너 제목 — PC용 줄바꿈을 빼서 '상담으로' 한 단어만 따로 떨어지지 않게 (현장에 맞는 정확한 상담으로 / 최적의 시공 해법을 제안합니다 → 글 폭대로 자연스럽게) */
 @media (max-width: 760px) {
