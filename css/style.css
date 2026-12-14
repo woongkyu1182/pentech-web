@@ -4664,3 +4664,8 @@ body.tech-all .co-close { margin-top: clamp(44px, 5.4vw, 68px); padding-top: 32p
 }
 
 /* 12-14: 머리글 '견적 · 협약 문의' 버튼 — 메인도 다른 페이지와 같은 남색 버튼 (메인만 쓰던 연회색 버튼 규칙은 지움) */
+
+/* 12-15: 휴대폰 메인 1번 배너(에어레카 프로젝트 50) — 2027 · 제목 · 설명을 24px 아래로 (영상 사진 위 빈 곳이 줄어듦). 높이를 재는 동안(.measure)에는 그대로 */
+@media (max-width: 760px) {
+  body[data-page="home"] .hero-viewport:not(.measure) .hero-card.hero-50 .hero-copy .ev-year { margin-top: -12px; }
+}
