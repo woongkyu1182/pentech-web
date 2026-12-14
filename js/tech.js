@@ -345,7 +345,7 @@ function initProc(t) {
       '<button class="btn btn-ink btn-sm" data-next>' + (last ? '처음으로' : '다음 단계 →') + '</button></div></div>' +
       (PCCARD ? tabsHtml() : '') + '<ol class="pv-steps' + (items.length <= 5 ? ' few' : '') + '">' + items.map(function (s, si) {
         return '<li class="' + (s.done ? 'done' : '') + (si < i ? ' past' : '') + '"><button data-i="' + si + '"' + (si === i ? ' aria-current="step"' : '') + '>' + (PCCARD ? '<img class="st" src="' + esc(s.imgs[0]) + '" alt="">' : '') + '<span class="tg">' + esc(s.tag) + '</span><span class="lb">' + esc(s.label) + '</span>' +
-          (PCCARD && si === i && t.stepNotes && t.stepNotes[s.done ? '완료' : s.label] ? '<span class="ds">' + esc(t.stepNotes[s.done ? '완료' : s.label]) + '</span>' : '') + '</button></li>';
+          (si === i && t.stepNotes && t.stepNotes[s.done ? '완료' : s.label] ? '<span class="ds">' + esc(t.stepNotes[s.done ? '완료' : s.label]) + '</span>' : '') + '</button></li>';
       }).join('') + '</ol>' + (PCCARD ? '<div class="pv-ind" aria-hidden="true"></div>' : '') + '</div>';
     fitProc();
     placeInd(oldInd); crossFade(oldSrc); fixNote();
@@ -372,6 +372,7 @@ function initProc(t) {
     steps.style.marginTop = Math.max(0, top(photo) - top(steps)) + 'px';
     steps.style.height = photo.offsetHeight + 'px';
     steps.style.gridAutoRows = '1fr';
+    if (!pv.classList.contains('pc-card') && steps.scrollHeight > steps.clientHeight + 1) steps.style.height = 'auto';   // 좁은 PC에서 단계가 많아 설명까지 안 들어가면 목록을 사진보다 조금 길게 (잘리지 않게)
     placeInd();
   }
   window.__fitProc = fitProc;

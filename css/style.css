@@ -4592,3 +4592,23 @@ html[lang="en"] .hero-card.hero-50 { background-image: url("../images/hd/main/he
   .procview:not(.pc-card) .pv-nav, .procview:not(.pc-card) .pv-cap { display: none; }
 }
 @media (min-width: 981px) and (prefers-reduced-motion: reduce) { .pv-tabs-wide.sw button[aria-selected="true"]::after { animation: none; } }
+
+/* PC(981px 이상) 시공 과정 · 루프가드 말고 다른 공법(월터가드 등): 오른쪽 단계 목록에서 지금 단계 칸만 펼쳐져 아래에 설명 한두 줄 (루프가드처럼) */
+@media (min-width: 981px) {
+  .procview:not(.pc-card) .pv-steps { display: flex; flex-direction: column; }
+  .procview:not(.pc-card) .pv-steps li { flex: 1 1 auto; display: flex; }
+  .procview:not(.pc-card) .pv-steps li > button { flex: 1; align-content: center; row-gap: 6px; }
+  .procview:not(.pc-card) .pv-steps .ds { display: block; grid-column: 2 / -1; font-size: 14px; font-weight: 500; line-height: 1.6; color: var(--ink-2); letter-spacing: -.02em; word-break: keep-all; animation: pvDsIn .25s ease-out; }
+  .procview:not(.pc-card) .pv-steps button[aria-current="step"] { padding-top: 16px; padding-bottom: 16px; }
+  .procview:not(.pc-card) .pv-steps:not(.few) li > button { padding-top: 8px; padding-bottom: 8px; }   /* 단계가 6~7개면 칸을 낮춰 설명이 펼쳐져도 사진 높이 안에 */
+  .procview:not(.pc-card) .pv-steps:not(.few) button[aria-current="step"] { padding-top: 12px; padding-bottom: 12px; }
+  .procview:not(.pc-card) .pv-steps.few li > button { padding-top: 16px; padding-bottom: 16px; }   /* 단계가 5개 이하: 칸 여백 30px → 16px */
+  .procview:not(.pc-card) .pv-steps button[aria-current="step"] .lb { font-weight: 800; color: #171c61; }
+}
+@media (min-width: 981px) and (max-width: 1200px) {   /* 좁은 PC: 사진이 낮아지므로 칸 · 설명을 줄여 사진 높이 안에 */
+  .procview:not(.pc-card) .pv-steps li > button, .procview:not(.pc-card) .pv-steps.few li > button { padding-top: 5px; padding-bottom: 5px; row-gap: 3px; }
+  .procview:not(.pc-card) .pv-steps button[aria-current="step"], .procview:not(.pc-card) .pv-steps:not(.few) button[aria-current="step"] { padding-top: 8px; padding-bottom: 8px; }
+  .procview:not(.pc-card) .pv-steps .ds { font-size: 13px; line-height: 1.45; }
+}
+@keyframes pvDsIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .procview:not(.pc-card) .pv-steps .ds { animation: none; } }
