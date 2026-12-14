@@ -4397,9 +4397,9 @@ main > .sec.tight.cases-body { padding-top: 64px; }
 /* PC 1번 배너(981px 이상): 칩 세 개 → 2번 배너 숫자 줄처럼 글 아래 선으로만 구분(큰 글 + 작은 설명),
    그 아래 '무료 진단 신청하기' 버튼 하나(영상 버튼은 썸네일 위 재생 버튼으로 대신), 오른쪽 출범식 썸네일 왼쪽 아래에 재생 버튼 */
 @media (min-width: 981px) {
-  /* 버튼 크기 · 칩과의 간격도 화면 크기(--hs 글자 배율, --hr 높이 배율)에 맞춰 늘고 줄게: 1440x900 → 높이 54px · 간격 40px,
-     1920 → 58px · 48px, 1366x700 같은 낮은 화면 → 46px · 31px (배너 아래 끝과 붙지 않게) */
-  body[data-page="home"] .hero .hero-card.hero-50 .btns { --evh: min(58px, max(46px, calc(54px * var(--hs, 1)))); display: flex; margin-top: calc(40px * var(--hr, 1)); }
+  /* 버튼 크기 · 칩과의 간격도 화면 크기(--hs 글자 배율, --hr 높이 배율)에 맞춰 늘고 줄게: 1440x900 → 높이 54px · 간격 36px,
+     1920 → 58px · 43px, 1366x700 같은 낮은 화면 → 46px · 28px (배너 아래 끝과 붙지 않게) */
+  body[data-page="home"] .hero .hero-card.hero-50 .btns { --evh: min(58px, max(46px, calc(54px * var(--hs, 1)))); display: flex; margin-top: calc(36px * var(--hr, 1)); }
   body[data-page="home"] .hero .hero-card.hero-50 .btns .btn-ev { height: var(--evh); min-height: 0; padding-left: min(24px, calc(22px * var(--hs, 1))); font-size: min(18px, max(15px, calc(17px * var(--hs, 1)))); }
   body[data-page="home"] .hero .hero-card.hero-50 .btns .btn-ev .arr { width: var(--evh); margin-left: min(18px, calc(16px * var(--hs, 1))); font-size: min(19px, calc(18px * var(--hs, 1))); }
   body[data-page="home"] .hero .hero-card.hero-50 .btns .btn-play { display: none; }
@@ -4543,4 +4543,14 @@ body[data-page="home"] .hero .hero-card.hero-50 .ev-year { margin: 0 0 10px; fon
 @media (min-width: 981px) {
   body[data-page="home"] .hero .hero-card .hero-tag-ev { background: linear-gradient(135deg, #f5ca61 0%, #f3af2e 50%, #ec962f 100%); }
   body[data-page="home"] .hero-ticks { left: 50%; right: auto; transform: translateX(-50%); }
+}
+
+/* PC 메인(981px 이상): 1번 배너 글씨 크기 · 위치를 2 ~ 4번 배너와 똑같이
+   - 제목 '50'(1.18배 글씨)이 줄 높이를 키워 설명 글이 4 ~ 6px 아래로 밀리던 것 → '50' 줄 높이를 0으로 해서 다른 제목과 같은 줄 높이
+   - 숫자 줄: 큰 글 줄 높이 1.1, 큰 글 ↔ 작은 설명 간격(6px 더), 작은 설명 굵기 400 → 2 ~ 4번 숫자 줄과 같게 */
+@media (min-width: 981px) {
+  body[data-page="home"] .hero .hero-card.hero-50 .hero-words em { line-height: 0; }
+  body[data-page="home"] .hero .hero-card.hero-50 .ev-chips li { gap: 6px; }
+  body[data-page="home"] .hero .hero-card.hero-50 .ev-chips li b { line-height: 1.1; }
+  body[data-page="home"] .hero .hero-card.hero-50 .ev-chips li span { font-weight: 400; }
 }
