@@ -319,10 +319,25 @@ function initArticle() {
 /* ── 고객지원: 폼 · FAQ · 제안서 ── */
 function initContact() {
   // 견적 문의 폼 (시안: 아무것도 보내지 않음)
-  var sel = $('#f-tech');
-  sel.innerHTML = '<option value="">공법을 고르세요 (모르면 비워 두세요)</option>' + TECH.map(function (t) { return '<option value="' + t.id + '">' + t.name + ' — ' + t.area + '</option>'; }).join('') + '<option value="etc">잘 모르겠어요 · 진단 요청</option>';
-  var m = /[?&]tech=(\w+)/.exec(location.search); if (m) sel.value = m[1];
-  if (/[?&]kind=/.test(decodeURIComponent(location.search)) && /kind=협약/.test(decodeURIComponent(location.search))) { var kr = document.querySelector('input[name="kind"][value="협약"]'); if (kr) kr.checked = true; }
+  // 12-16: 관심 공법 고르기 대신 '어디가 문제인가요?' 칸. 공법 페이지에서 ?tech=roof 처럼 오면 그 부위를 미리 골라 둠
+  var PART = { roof: 'roof', wall: 'wall', penter: 'parking', road: 'road', poly: 'tank' };
+  var m = /[?&]tech=(\w+)/.exec(location.search), pc = m && PART[m[1]] && document.querySelector('input[name="part"][value="' + PART[m[1]] + '"]'); if (pc) pc.checked = true;
+  var km = /[?&]kind=([^&#]+)/.exec(decodeURIComponent(location.search)), kr = km && document.querySelector('input[name="kind"][value="' + km[1] + '"]'); if (kr) kr.checked = true;   // ?kind=협약 · ?kind=진단
+  // 무료 진단 신청이면 단지 이름, '이메일로 연락'이면 이메일을 꼭 받음 (별표 · '선택' 글씨도 바꿈)
+  function setReq(f, on) { if (on) f.setAttribute('data-req', ''); else { f.removeAttribute('data-req'); f.classList.remove('bad'); } $('.req', f).hidden = !on; $('.opt-label', f).hidden = on; }
+  function syncReq() {
+    var kind = document.querySelector('input[name="kind"]:checked'), how = document.querySelector('input[name="contact"]:checked');
+    setReq($('#orgField'), kind && kind.value === '진단');
+    setReq($('#mailField'), how && how.value === 'mail');
+  }
+  syncReq();
+  $('#inqForm').addEventListener('change', function (e) { if (e.target.name === 'kind' || e.target.name === 'contact') syncReq(); });
+  // 사진 · 도면 첨부: 고른 파일 이름 보여 주기
+  var fileIn = $('#f-file'), fileName = $('#f-file-name');
+  fileIn.addEventListener('change', function () {
+    var n = fileIn.files.length;
+    fileName.textContent = !n ? T('고른 파일 없음') : n === 1 ? fileIn.files[0].name : window.LANG === 'en' ? fileIn.files[0].name + ' and ' + (n - 1) + ' more' : fileIn.files[0].name + ' 외 ' + (n - 1) + '개';
+  });
   /* 입력 검사: 빈 칸 · 이메일 형식 · 전화번호 자릿수 · 동의 체크. 틀린 칸에 'bad' 를 달고 첫 틀린 칸을 돌려줌 */
   function validate(scope) {
     var first = null;
@@ -335,6 +350,8 @@ function initContact() {
       f.classList.toggle('bad', bad);
       if (bad && !first) first = inp;
     });
+    var mf = $('#mailField', scope), mi = mf && $('input', mf);   // 이메일을 안 받아도, 적었다면 형식은 확인
+    if (mi && !mf.hasAttribute('data-req') && mi.value.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mi.value.trim())) { mf.classList.add('bad'); if (!first) first = mi; }
     return first;
   }
   function demoDone(msg) {

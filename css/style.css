@@ -4695,3 +4695,29 @@ body.tech-all .co-close { margin-top: clamp(44px, 5.4vw, 68px); padding-top: 32p
 
 /* 12-15: 휴대폰 메인 '공법 찾기' 사진 — 21:9 로 위아래가 잘리던 것을 사진 원래 비율(1800×903, 다섯 장 모두 같음)대로 다 보이게 */
 @media (max-width: 760px) { body[data-page="home"] .finder-panel .fp-top > img { aspect-ratio: 1800 / 903; height: auto; } }
+
+/* 12-16: 견적 · 협약 문의서 — 사용자 문의서 항목(문제 부위 · 증상 · 건물 종류 · 연락 방법 · 첨부)을 펜테크 문의서 모양으로.
+   여러 개 고르는 칸은 흰 둥근 네모 단추(고르면 남색), 문의 종류 · 연락 방법은 기존 남색 세그먼트 */
+.field .opt-label { margin-left: 6px; font-size: 14px; font-weight: 500; color: var(--ink-3); }
+.field .flabel { font-weight: 700; font-size: 15.5px; }
+.field .picks { display: flex; flex-wrap: wrap; gap: 8px; }
+.field .picks label { position: relative; display: block; }
+.field .picks input, .field .file-pick input { position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; border: 0; pointer-events: none; }
+.field .picks span { display: block; padding: 12px 18px; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; font-size: 15.5px; font-weight: 600; line-height: 1.35; color: var(--ink-2, #3a4256); cursor: pointer; word-break: keep-all; transition: background .15s, border-color .15s, color .15s; }
+.field .picks label:hover span { border-color: #b9c0d0; }
+.field .picks input:checked + span { background: #171c61; border-color: #171c61; color: #fff; }
+.field .picks input:focus-visible + span, .field .file-pick input:focus-visible + .fbtn { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg-sm span { padding: 12px; }
+.seg-3 label { display: flex; }
+.seg-3 span { flex: 1; display: flex; align-items: center; justify-content: center; }   /* 글이 두 줄인 칸이 있어도 세 칸 높이를 같게 */
+.field .file-pick { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+.field .file-pick .fbtn { display: inline-flex; align-items: center; height: 50px; padding: 0 22px; background: #fff; border: 1.5px solid #171c61; border-radius: 12px; color: #171c61; font-size: 15.5px; font-weight: 700; cursor: pointer; transition: background .15s; }
+.field .file-pick .fbtn:hover { background: var(--navy-soft, #eef0f8); }
+.field .file-name { min-width: 0; color: var(--ink-3); font-size: 15px; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .seg-3 { gap: 6px; }
+  .seg-3 span { padding: 13px 4px; font-size: min(15.5px, 4vw); line-height: 1.3; word-break: keep-all; }
+  .field .picks { gap: 6px; }
+  .field .picks span { padding: 10px 14px; font-size: 15px; }
+  .field .file-pick .fbtn { height: 48px; padding: 0 18px; }
+}
