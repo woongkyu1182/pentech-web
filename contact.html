@@ -8,7 +8,7 @@
 <title>고객지원 — (주)펜테크 | 리디자인 시안</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="css/style.css?v=20261216-m287">
+<link rel="stylesheet" href="css/style.css?v=20261216-m288">
 </head>
 <body data-page="contact">
 <main>
@@ -40,13 +40,25 @@
       <form class="form rv" id="inqForm" novalidate>
         <fieldset class="field full" data-req>
           <legend>문의 종류 <span class="req">*</span></legend>
-          <div class="seg seg-3">
+          <div class="seg">
             <label><input type="radio" name="kind" value="견적" checked><span>견적 문의</span></label>
             <label><input type="radio" name="kind" value="협약"><span>협약 문의</span></label>
-            <label><input type="radio" name="kind" value="진단"><span>무료 진단 신청</span></label>
           </div>
           <span class="err">문의 종류를 골라 주세요.</span>
         </fieldset>
+        <div class="field full case-only ev-offer" id="evOffer">
+          <div class="ev-offer-txt">
+            <p class="ev-offer-tag">진행 중인 이벤트</p>
+            <p class="ev-offer-t"><span>에어레카 프로젝트</span> <em>50</em></p>
+            <p class="ev-offer-d"><span>드론과 AI로 외벽 균열을 찾아 드리는 에어레카 1차 서비스를</span> <span>선정된 50개 단지에 무료로 제공합니다.</span></p>
+            <ul class="ev-offer-chips">
+              <li>드론 + AI 외벽 진단</li>
+              <li>1차 서비스 무료</li>
+              <li>50개 단지 한정</li>
+            </ul>
+          </div>
+          <label class="ev-offer-check"><input type="checkbox" name="event" value="aireka50" id="f-event"><span>에어레카 무료 진단도 함께 신청할게요</span></label>
+        </div>
         <fieldset class="field full case-only">
           <legend>어디가 문제인가요? <span class="opt-label">여러 개 골라도 돼요</span></legend>
           <div class="picks"><label><input type="checkbox" name="part" value="roof"><span>지붕 · 옥상</span></label><label><input type="checkbox" name="part" value="wall"><span>외벽</span></label><label><input type="checkbox" name="part" value="parking"><span>지하주차장 바닥</span></label><label><input type="checkbox" name="part" value="road"><span>미끄러운 바닥</span></label><label><input type="checkbox" name="part" value="tank"><span>수조 · 특수 시설</span></label><label><input type="checkbox" name="part" value="unknown"><span>잘 모르겠음</span></label></div>
@@ -117,11 +129,11 @@
 
 </main>
 
-<script src="js/data.js?v=20261216-m287"></script>
-<script src="js/common.js?v=20261216-m287"></script>
-<script src="js/pages.js?v=20261216-m287"></script>
-<script src="js/i18n-dict.js?v=20261216-m287"></script>
-<script src="js/i18n-dict-content.js?v=20261216-m287"></script>
-<script src="js/i18n.js?v=20261216-m287"></script>
+<script src="js/data.js?v=20261216-m288"></script>
+<script src="js/common.js?v=20261216-m288"></script>
+<script src="js/pages.js?v=20261216-m288"></script>
+<script src="js/i18n-dict.js?v=20261216-m288"></script>
+<script src="js/i18n-dict-content.js?v=20261216-m288"></script>
+<script src="js/i18n.js?v=20261216-m288"></script>
 </body>
 </html>

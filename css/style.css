@@ -4722,3 +4722,29 @@ body.tech-all .co-close { margin-top: clamp(44px, 5.4vw, 68px); padding-top: 32p
   .field .file-pick .fbtn { height: 48px; padding: 0 18px; }
 }
 .field[hidden] { display: none; }   /* 12-16: 협약 문의일 때 숨기는 칸 (.field 의 grid 가 hidden 을 덮지 않게) */
+
+/* 12-16: 견적 문의서 안 에어레카 프로젝트 50 이벤트 상자 (메인 1번 배너와 같은 남색 · 노랑→주황). 협약 문의면 숨김 */
+.ev-offer { display: flex; align-items: center; gap: 20px 28px; padding: 26px 28px; border-radius: 18px; background: linear-gradient(120deg, #171c61 0%, #1f2a86 100%); color: #fff; }
+.ev-offer-txt { flex: 1 1 auto; min-width: 0; }
+.ev-offer-tag { display: inline-block; margin: 0 0 8px; padding: 4px 11px; border-radius: 99px; background: rgba(255,197,61,.16); color: #ffc53d; font-size: 13px; font-weight: 700; }
+.ev-offer-t { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.01em; line-height: 1.25; }
+.ev-offer-t em { font-style: normal; background: linear-gradient(135deg, #efc04e 0%, #eba41c 48%, #e38a1e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ev-offer-d { margin: 8px 0 0; color: rgba(255,255,255,.82); font-size: 15.5px; line-height: 1.6; word-break: keep-all; }
+.ev-offer-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+.ev-offer-chips li { padding: 5px 12px; border-radius: 99px; border: 1px solid rgba(255,255,255,.3); font-size: 13.5px; font-weight: 600; }
+.ev-offer-check { position: relative; flex: 0 0 auto; display: block; }
+.ev-offer-check input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.ev-offer-check span { display: flex; align-items: center; gap: 10px; padding: 15px 20px; border-radius: 14px; background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.35); color: #fff; font-size: 15.5px; font-weight: 700; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+.ev-offer-check span::before { content: ''; flex: 0 0 auto; width: 20px; height: 20px; border-radius: 6px; border: 2px solid rgba(255,255,255,.7); background: transparent center / 14px no-repeat; }
+.ev-offer-check:hover span { background: rgba(255,255,255,.16); }
+.ev-offer-check input:checked + span { background: linear-gradient(135deg, #efc04e 0%, #eba41c 48%, #e38a1e 100%); border-color: transparent; color: #0e1247; }
+.ev-offer-check input:checked + span::before { border-color: #0e1247; background-color: #0e1247; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23ffc53d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.ev-offer-check input:focus-visible + span { outline: 2px solid #ffc53d; outline-offset: 3px; }
+@media (max-width: 1100px) { .ev-offer { flex-direction: column; align-items: stretch; } }
+@media (max-width: 760px) {
+  .ev-offer { padding: 22px 20px; border-radius: 16px; }
+  .ev-offer-t { font-size: 21px; }
+  .ev-offer-d { font-size: 14.5px; }
+  .ev-offer-d span { display: inline; }
+  .ev-offer-check span { padding: 14px 16px; font-size: 15px; }
+}

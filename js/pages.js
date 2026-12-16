@@ -322,8 +322,14 @@ function initContact() {
   // 12-16: 관심 공법 고르기 대신 '어디가 문제인가요?' 칸. 공법 페이지에서 ?tech=roof 처럼 오면 그 부위를 미리 골라 둠
   var PART = { roof: 'roof', wall: 'wall', penter: 'parking', road: 'road', poly: 'tank' };
   var m = /[?&]tech=(\w+)/.exec(location.search), pc = m && PART[m[1]] && document.querySelector('input[name="part"][value="' + PART[m[1]] + '"]'); if (pc) pc.checked = true;
-  var km = /[?&]kind=([^&#]+)/.exec(decodeURIComponent(location.search)), kr = km && document.querySelector('input[name="kind"][value="' + km[1] + '"]'); if (kr) kr.checked = true;   // ?kind=협약 · ?kind=진단
-  // 무료 진단 신청이면 단지 이름, '이메일로 연락'이면 이메일을 꼭 받음 (별표 · '선택' 글씨도 바꿈)
+  var km = /[?&]kind=([^&#]+)/.exec(decodeURIComponent(location.search)), kr = km && document.querySelector('input[name="kind"][value="' + km[1] + '"]'); if (kr) kr.checked = true;   // ?kind=협약
+  // 에어레카 프로젝트 50 이벤트: 메인 배너(?event=aireka)나 예전 주소(?kind=진단)로 오면 '함께 신청'을 미리 고름. 고르면 '외벽'도 같이 골라 줌
+  var evBox = $('#f-event');
+  if (/[?&](event=aireka|kind=%EC%A7%84%EB%8B%A8|kind=진단)/.test(location.search)) evBox.checked = true;
+  function evWall() { var w = document.querySelector('input[name="part"][value="wall"]'); if (evBox.checked && w) w.checked = true; }
+  evWall();
+  evBox.addEventListener('change', evWall);
+  // 에어레카 무료 진단을 함께 신청하거나 협약 문의면 회사 · 단지 이름, '이메일로 연락'이면 이메일을 꼭 받음 (별표 · '선택' 글씨도 바꿈)
   function setReq(f, on) { if (on) f.setAttribute('data-req', ''); else { f.removeAttribute('data-req'); f.classList.remove('bad'); } $('.req', f).hidden = !on; $('.opt-label', f).hidden = on; }
   // 협약 문의(함께 시공할 업체)는 건물 문제를 묻는 세 칸(부위 · 증상 · 건물 종류)을 숨기고, 회사명과 '문의 내용'을 꼭 받음
   var MSG_PH = { case: '면적, 원하는 시기 등 편하게 적어 주세요.', partner: '회사 소개, 시공 가능한 공법 · 지역, 원하시는 협약 내용을 적어 주세요.' };
@@ -331,14 +337,14 @@ function initContact() {
     var kind = document.querySelector('input[name="kind"]:checked'), how = document.querySelector('input[name="contact"]:checked');
     var partner = !!kind && kind.value === '협약', msgF = $('#msgField');
     $$('.case-only', $('#inqForm')).forEach(function (f) { f.hidden = partner; });
-    setReq($('#orgField'), !!kind && kind.value !== '견적');
+    setReq($('#orgField'), partner || evBox.checked);
     setReq($('#mailField'), !!how && how.value === 'mail');
     setReq(msgF, partner);
     $('.lab-case', msgF).hidden = partner; $('.lab-partner', msgF).hidden = !partner;
     $('#f-msg').placeholder = T(partner ? MSG_PH.partner : MSG_PH.case);
   }
   syncReq();
-  $('#inqForm').addEventListener('change', function (e) { if (e.target.name === 'kind' || e.target.name === 'contact') syncReq(); });
+  $('#inqForm').addEventListener('change', function (e) { if (e.target.name === 'kind' || e.target.name === 'contact' || e.target.name === 'event') syncReq(); });
   // 사진 · 도면 첨부: 고른 파일 이름 보여 주기
   var fileIn = $('#f-file'), fileName = $('#f-file-name');
   fileIn.addEventListener('change', function () {
