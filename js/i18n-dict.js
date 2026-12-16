@@ -1430,5 +1430,6 @@ window.EN_DICT = {
 "선택 · 사진이나 PDF": "Optional · Photos or PDF",
 "파일 고르기": "Choose files",
 "고른 파일 없음": "No file chosen",
+"회사 소개, 시공 가능한 공법 · 지역, 원하시는 협약 내용을 적어 주세요.": "Tell us about your company, the methods and regions you cover, and the partnership you have in mind.",
 "특허청": "KIPO"
 };

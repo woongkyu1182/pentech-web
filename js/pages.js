@@ -325,10 +325,17 @@ function initContact() {
   var km = /[?&]kind=([^&#]+)/.exec(decodeURIComponent(location.search)), kr = km && document.querySelector('input[name="kind"][value="' + km[1] + '"]'); if (kr) kr.checked = true;   // ?kind=협약 · ?kind=진단
   // 무료 진단 신청이면 단지 이름, '이메일로 연락'이면 이메일을 꼭 받음 (별표 · '선택' 글씨도 바꿈)
   function setReq(f, on) { if (on) f.setAttribute('data-req', ''); else { f.removeAttribute('data-req'); f.classList.remove('bad'); } $('.req', f).hidden = !on; $('.opt-label', f).hidden = on; }
+  // 협약 문의(함께 시공할 업체)는 건물 문제를 묻는 세 칸(부위 · 증상 · 건물 종류)을 숨기고, 회사명과 '문의 내용'을 꼭 받음
+  var MSG_PH = { case: '면적, 원하는 시기 등 편하게 적어 주세요.', partner: '회사 소개, 시공 가능한 공법 · 지역, 원하시는 협약 내용을 적어 주세요.' };
   function syncReq() {
     var kind = document.querySelector('input[name="kind"]:checked'), how = document.querySelector('input[name="contact"]:checked');
-    setReq($('#orgField'), kind && kind.value === '진단');
-    setReq($('#mailField'), how && how.value === 'mail');
+    var partner = !!kind && kind.value === '협약', msgF = $('#msgField');
+    $$('.case-only', $('#inqForm')).forEach(function (f) { f.hidden = partner; });
+    setReq($('#orgField'), !!kind && kind.value !== '견적');
+    setReq($('#mailField'), !!how && how.value === 'mail');
+    setReq(msgF, partner);
+    $('.lab-case', msgF).hidden = partner; $('.lab-partner', msgF).hidden = !partner;
+    $('#f-msg').placeholder = T(partner ? MSG_PH.partner : MSG_PH.case);
   }
   syncReq();
   $('#inqForm').addEventListener('change', function (e) { if (e.target.name === 'kind' || e.target.name === 'contact') syncReq(); });
