@@ -422,10 +422,10 @@ document.addEventListener('click', function (e) {
   if (b && b.getAttribute('aria-pressed') !== 'true') setLang(b.getAttribute('data-l'));
 });
 
-/* 배너 사진(--banner)이 상대 주소면 css/ 폴더 기준으로 풀려서 안 보임 → 페이지 기준 절대 주소로 바꿔 둔다 */
+/* 배너 사진: HTML 에 style="--banner:url(상대 주소)" 로 두면 브라우저가 먼저 css/ 폴더 기준으로 찾아 404 가 났음(12-17).
+   그래서 주소는 data-banner 에만 적어 두고, 여기서 페이지 기준 절대 주소로 바꿔 --banner 에 넣는다 */
 (function () {
-  document.querySelectorAll('[style*="--banner"]').forEach(function (el) {
-    var m = /url\(['"]?([^'")]+)/.exec(el.style.getPropertyValue('--banner'));
-    if (m && !/^[a-z][a-z0-9+.-]*:/i.test(m[1])) el.style.setProperty('--banner', "url('" + new URL(m[1], location.href).href + "')");
+  document.querySelectorAll('[data-banner]').forEach(function (el) {
+    el.style.setProperty('--banner', "url('" + new URL(el.getAttribute('data-banner'), location.href).href + "')");
   });
 })();
